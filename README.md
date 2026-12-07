@@ -27,20 +27,20 @@ backgrounds. Pick whichever route fits; all three need no build step.
 
 ```sh
 # GitHub release tarball (no registry, no token)
-npm i https://github.com/autere/aurora/releases/download/v0.2.0/autere-aurora-0.2.0.tgz
+npm i https://github.com/randomcodemonkey/aurora/releases/download/vX.Y.Z/randomcodemonkey-aurora-X.Y.Z.tgz
 
 # or straight from the repository at a tag
-npm i github:autere/aurora#v0.2.0
+npm i github:randomcodemonkey/aurora#vX.Y.Z
 ```
 
 ```js
-import '@autere/aurora/aurora.css';
-import '@autere/aurora';              // side-effect script, window.aurora
-import '@autere/aurora/fontawesome.css';   // optional: icons
+import '@randomcodemonkey/aurora/aurora.css';
+import '@randomcodemonkey/aurora';              // side-effect script, window.aurora
+import '@randomcodemonkey/aurora/fontawesome.css';   // optional: icons
 ```
 
 Without a bundler, copy `aurora.css`, `aurora.js`, `fontawesome.css`, the `fa/`
-and `bg/` folders out of `node_modules/@autere/aurora/catalog/assets/` and use
+and `bg/` folders out of `node_modules/@randomcodemonkey/aurora/catalog/assets/` and use
 `<link>` + `<script>`. Keep `bg/` beside the CSS: every theme points
 `--c-page-image` at `bg/<theme>.jpg`; keep `fa/` beside `fontawesome.css` for the
 same reason. The urls are relative, so the files follow the stylesheet into any
@@ -52,7 +52,7 @@ well - the HTML-only rewriting most servers do misses them, and the symptom is
 missing theme images and icon glyphs that render as empty boxes.
 Override `--c-page-image` (or `--c-page-veil`) to bring your own backdrop.
 
-Sass consumers can import the sources instead: `@use '@autere/aurora/scss/aurora.scss'`.
+Sass consumers can import the sources instead: `@use '@randomcodemonkey/aurora/scss/aurora.scss'`.
 
 ## Build and view
 

@@ -19,15 +19,15 @@ and a catalog that shows everything live.
 - Built CSS + catalog: `~/code/aurora/catalog/`
 - Catalog (local): `http://localhost:38080/`
 
-Install as a package (`@autere/aurora`, MIT) - `aurora.css`, `aurora.js` and the
+Install as a package (`@randomcodemonkey/aurora`, MIT) - `aurora.css`, `aurora.js` and the
 theme backgrounds in `bg/`, or the SCSS sources under `scss/`:
 
 ```sh
-npm i github:autere/aurora#v0.2.0        # or the release tarball, see README
+npm i github:randomcodemonkey/aurora#vX.Y.Z        # or the release tarball, see README
 ```
 ```js
-import '@autere/aurora/aurora.css';
-import '@autere/aurora';                 // side-effect script, window.aurora
+import '@randomcodemonkey/aurora/aurora.css';
+import '@randomcodemonkey/aurora';                 // side-effect script, window.aurora
 ```
 
 ## Build and run
@@ -50,7 +50,7 @@ The build also copies Font Awesome Free out of `node_modules`, so run
 | Login page | `.login`, `.login-main`, `.login-header`, `.login-title`, `.login-desc`, `.login-box`, `.login-actions`, `.login-alt` | `references/chrome.md` |
 | Components | `.btn`, `.badge`, `.card`, `.data-table` (+ `.table-toolbar`/`.table-footer`/`.pagination`), `.alert`/`.toast` (icon + title + body, `.toast-stack--top-center`), `.modal`, `.field`, `.dropdown`, `.menu` (`<details>`), `.tabs`, `.list`, `.timeline`, `.crumbs`, `.typeahead`, `[data-copy]`, ... | `references/components.md` |
 | Patterns | card dashboard, responsive table, split page (deep linked), master/detail, dialog form, editable list, alerts and toasts | `references/patterns.md` |
-| Icons | Font Awesome Free (solid), bundled: `@autere/aurora/fontawesome.css` | `references/components.md` |
+| Icons | Font Awesome Free (solid), bundled: `@randomcodemonkey/aurora/fontawesome.css` | `references/components.md` |
 | Themes | `system` (default), `dawn`, `day`, `dusk`, `night` | `references/themes.md` |
 
 ## Golden rules

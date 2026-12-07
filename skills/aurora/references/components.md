@@ -617,7 +617,7 @@ Font Awesome Free ships with the library - the solid face only, no CDN, no extra
 package for the consumer:
 
 ```html
-<link rel="stylesheet" href="@autere/aurora/fontawesome.css">
+<link rel="stylesheet" href="@randomcodemonkey/aurora/fontawesome.css">
 <i class="fa-solid fa-bars" aria-hidden="true"></i>
 ```
 
