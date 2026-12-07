@@ -570,9 +570,11 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 
   // The context actions keep the rail, as they had it when the whole context
   // lived there: stacked, full width, one step smaller, above the nav.
+  // Stacking ladder in the rail: paint 0 < tabs 1 < this band 2, so a menu
+  // opened from here covers the tabs instead of hiding under them.
   .chrome--sidebar .chrome-context-actions {
     grid-area: ctxact;
-    z-index: 1;
+    z-index: 2;
     flex-direction: column;
     align-items: stretch;
     min-width: 0;
@@ -588,6 +590,16 @@ body.is-resizing { cursor: col-resize; user-select: none; }
       justify-content: flex-start;
       width: 100%;
       font-size: var(--a-fs-sm);
+    }
+
+    // A dropdown in the band fills it too; its toggle is one level deeper, so
+    // it needs the same width and start alignment as the plain buttons.
+    > .dropdown { min-width: 0; }
+
+    > .dropdown > .dropdown-toggle {
+      justify-content: flex-start;
+      width: 100%;
+      min-width: 0;
     }
   }
 

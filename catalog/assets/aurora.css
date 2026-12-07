@@ -1152,7 +1152,7 @@ body.is-resizing {
   }
   .chrome--sidebar .chrome-context-actions {
     grid-area: ctxact;
-    z-index: 1;
+    z-index: 2;
     flex-direction: column;
     align-items: stretch;
     min-width: 0;
@@ -1168,6 +1168,14 @@ body.is-resizing {
     justify-content: flex-start;
     width: 100%;
     font-size: var(--a-fs-sm);
+  }
+  .chrome--sidebar .chrome-context-actions > .dropdown {
+    min-width: 0;
+  }
+  .chrome--sidebar .chrome-context-actions > .dropdown > .dropdown-toggle {
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
   }
   .chrome--sidebar .chrome-nav {
     grid-area: nav;

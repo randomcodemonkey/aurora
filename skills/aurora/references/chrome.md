@@ -195,7 +195,10 @@ width, so it ellipsizes long before the header actions.
 The context actions stay in the rail, above the tabs, as they always did: a
 vertical stack one step smaller, inset by the rail's padding, spaced by
 `--a-context-actions-gap`, with a rule under it (an empty actions container
-renders nothing). On mobile the whole context
+renders nothing). A `.dropdown` in the band fills it like a button, label
+ellipsized. The band sits one level above the tabs in the rail's stacking order,
+so a menu opened from it (a picker, a menu) covers the tabs instead of losing
+the click to them. On mobile the whole context
 moves into the drawer between the header items and the nav tabs, where it
 stacks.
 
