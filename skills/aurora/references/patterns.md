@@ -3,13 +3,27 @@
 Patterns are compositions of the components. No extra CSS is required; the
 markup below is the whole recipe.
 
+## 0. Page header row
+
+Title on the left, actions on the right. The strip is one control tall with or
+without actions, so a page without any lines up with one that has them; it has
+the container inset and the bottom margin built in.
+
+```html
+<div class="header-row">
+  <h2 class="header-title">Stacks</h2>
+  <div class="header-actions">
+    <button class="btn btn-primary">New stack</button>
+  </div>
+</div>
+```
+
 ## 1. Card dashboard
 
 Side column of status cards next to one large work area. The column is
 `.cards-column` (max `--a-cards-width`); the work area is a card that scrolls
 inside the height it is given.
 
-```html
 <div class="row" style="align-items: stretch">
   <div class="cards-column">
     <div class="card">

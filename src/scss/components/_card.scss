@@ -100,6 +100,28 @@
   > * { min-width: 0; }
 }
 
+// Footer strip: the actions of a card. margin-top: auto pins it to the bottom,
+// so cards of unequal body height (a grid row, a list) still line up.
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-space-2);
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--c-border);
+}
+
+// Only a card with a footer becomes a column, so its body may grow: every
+// other card keeps plain block flow.
+.card:has(> .card-footer) {
+  display: flex;
+  flex-direction: column;
+}
+
+// Body and footer are two parts of one card: keep them apart by a hair.
+.card:has(> .card-footer) > .card-body { margin-bottom: 0.5rem; }
+
 // -- columns and grids ---------------------------------------------------------
 // Vertical stack of cards (side rail / dashboard column).
 .cards-column {

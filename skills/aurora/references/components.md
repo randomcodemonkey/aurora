@@ -100,6 +100,8 @@ badge and status pill inherit the same value.
   highlight the card with a coloured border and a faint tint of the same hue -
   the active or attention-needing panel. Both sides are mixed from the theme's
   own state colour (`--c-success`, ...), so the variants read in every theme.
+- Footer: `.card-footer` holds a card's actions and is pinned to the bottom
+  (`margin-top: auto`), so action rows line up across cards of different heights.
 - Layouts: `.cards-column` (max `--a-cards-width`), `.grid-2`, `.grid-3`,
   `.grid-auto` (auto-fill, min 16rem), `.grid-auto--wide` (min 22rem, for cards
   holding a row of controls). Grids collapse to one column on mobile.

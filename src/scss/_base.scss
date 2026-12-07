@@ -56,6 +56,44 @@ a { color: var(--c-link); }
 
 // -- utilities -----------------------------------------------------------------
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-space-2); }
+
+// Page header row: a title or summary on the left, actions on the right. The
+// row keeps the height of one control whether or not it carries actions, so
+// pages do not shift against each other, and it brings its own margins: inset
+// from the container sides and clear of the content below. Its content is
+// centred, so a title and a button share one line.
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--a-space-3);
+  min-height: var(--a-control-height);
+  margin-bottom: var(--a-space-3);
+}
+
+// Inside a spaced stack the gap is the spacing: a header row's own bottom margin
+// would double it.
+.stack-lg > .header-row,
+.stack > .header-row {
+  margin-bottom: 0;
+}
+
+.header-title {
+  margin: 0;
+  font-size: var(--a-fs-md);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+// Actions keep the right edge; they wrap under the title when it is tight.
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-space-2);
+  margin-left: auto;
+}
 // A row of labelled fields with a trailing control: the label sits above the
 // control, so centre alignment puts a button beside the label. Bottom-align
 // instead, and give the button the control height of the inputs.

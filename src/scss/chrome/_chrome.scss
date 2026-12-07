@@ -361,6 +361,15 @@ $group-open: ':is(.is-open, :has(.is-active), :has([aria-current="page"]))';
   border-radius: var(--a-radius);
 }
 
+// Tab navigation puts the sheet edge right against the view, so the sheet keeps
+// a standard padding and nothing touches its border. The sidebar keeps the
+// flush surface: its rail already separates the content from the frame.
+@media (min-width: #{$bp-mobile + 1px}) {
+  .chrome:not(.chrome--sidebar) .chrome-content {
+    padding: var(--a-space-4);
+  }
+}
+
 // A document view inside a pinned frame scrolls the whole sheet instead of
 // clipping: the card grows and the content area takes the scroll. Views that
 // are panes (chat, a split editor, a table with its own fixed header) keep the
