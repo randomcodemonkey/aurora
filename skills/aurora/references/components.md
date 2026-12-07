@@ -101,7 +101,8 @@ badge and status pill inherit the same value.
   the active or attention-needing panel. Both sides are mixed from the theme's
   own state colour (`--c-success`, ...), so the variants read in every theme.
 - Layouts: `.cards-column` (max `--a-cards-width`), `.grid-2`, `.grid-3`,
-  `.grid-auto` (auto-fill, min 16rem). Grids collapse to one column on mobile.
+  `.grid-auto` (auto-fill, min 16rem), `.grid-auto--wide` (min 22rem, for cards
+  holding a row of controls). Grids collapse to one column on mobile.
 
 ## Stats, progress, detail rows
 

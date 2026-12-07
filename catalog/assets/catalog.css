@@ -31,6 +31,10 @@
 
 .doc-section:last-child { border-bottom: 0; }
 
+/* The sheet is a bare surface (aurora pads nothing); the catalog pages want a
+   gutter of their own around the docs and the demo content. */
+.chrome-content { padding: 1.25rem; }
+
 /* Section views: only the selected one is shown. */
 .doc-section[hidden] { display: none; }
 

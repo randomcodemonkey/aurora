@@ -1,6 +1,6 @@
 {
   "name": "@autere/aurora",
-  "version": "0.9.6",
+  "version": "0.9.13",
   "description": "Themeable UI pattern library: SCSS sources, one compiled CSS entry point and a dependency-free behaviour script.",
   "type": "module",
   "license": "MIT",

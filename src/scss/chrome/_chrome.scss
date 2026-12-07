@@ -348,20 +348,18 @@ $group-open: ':is(.is-open, :has(.is-active), :has([aria-current="page"]))';
   padding: var(--a-space-1) 1.25rem var(--a-space-2);
 }
 
-// Page content: the sheet that fills the main area.
+// Page content: the sheet that fills the main area. It is a surface, not a
+// padded box: what sits in it (a card, a table, a pane) owns its own edges, so
+// a view that should fill the sheet needs no negative margins.
 .chrome-content {
   display: flex;
   flex-direction: column;
   flex: 1;
   gap: var(--a-space-4);
   width: 100%;
-  // Same gutter as .chrome-main, .chrome-context and .chrome-nav.
-  padding: 1.25rem;
   background: var(--c-content-bg);
   border-radius: var(--a-radius);
 }
-
-.chrome-content--flush { padding: 0; }
 
 // A document view inside a pinned frame scrolls the whole sheet instead of
 // clipping: the card grows and the content area takes the scroll. Views that
@@ -472,16 +470,38 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 
 // ---- Nav mode 2: primary nav as a sidebar ------------------------------------
 @media (min-width: $bp-mobile + 1px) {
-  // The rail spans the page height (footer sits beside it, not under it) and
-  // the context travels at its top, above the nav tabs.
+  // The rail spans the page height (footer sits beside it, not under it). Its
+  // column leaves the top row width to spare, so the page context rides there
+  // next to the brand instead of eating rail height.
   .chrome--sidebar {
     position: relative;
-    grid-template-columns: var(--a-nav-width) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: var(--a-nav-width) minmax(0, 1fr) auto;
+    grid-template-rows: minmax(var(--a-header-height), auto) minmax(0, 1fr) auto;
     grid-template-areas:
-      'header header'
-      'nav    main'
-      'nav    footer';
+      'brand   context actions'
+      'nav     main    main'
+      'nav     footer  footer';
+  }
+
+  // The top row is one band: unpacking the wrappers puts the brand, the context
+  // and the app actions side by side.
+  .chrome--sidebar .chrome-top,
+  .chrome--sidebar .chrome-header,
+  .chrome--sidebar .chrome-nav-region { display: contents; }
+
+  .chrome--sidebar .chrome-brand {
+    grid-area: brand;
+    align-self: center;
+    z-index: 1;
+    min-width: 0;
+    padding-left: var(--a-space-3);
+  }
+
+  .chrome--sidebar .chrome-actions {
+    grid-area: actions;
+    align-self: center;
+    z-index: 1;
+    padding-right: var(--a-space-3);
   }
 
   // Drag the right border to resize the rail (aurora.js); keyboard: arrows.
@@ -525,7 +545,23 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     pointer-events: none;
   }
 
-  .chrome--sidebar .chrome-nav-region {
+  // In the top row the context is bare text beside the brand: no bar of its own.
+  .chrome--sidebar .chrome-context {
+    grid-area: context;
+    align-self: center;
+    z-index: 1;
+    min-width: 0;
+    gap: var(--a-space-2);
+    margin: 0;
+    // Inset on both sides: the rail edge on the left, the header actions on the
+    // right, so the two button groups never touch.
+    padding: 0 var(--a-space-2);
+    background: transparent;
+    border-radius: 0;
+  }
+
+  // The rail is the nav alone, in the same box the region used to fill.
+  .chrome--sidebar .chrome-nav {
     grid-area: nav;
     z-index: 1;
     display: flex;
@@ -534,62 +570,13 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     top: 0;
     align-self: start;
     height: calc(100dvh - var(--a-header-height));
-    padding: var(--a-space-2);
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  // Context sits on top of the rail: no bar of its own.
-  .chrome--sidebar .chrome-context {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--a-space-2);
-    margin: 0 0 var(--a-space-3);
-    padding: 0 0 var(--a-space-3);
-    background: transparent;
-    border-radius: 0;
-    border-bottom: 1px solid var(--c-border);
-  }
-
-  // The rail is narrow: title over description, each on one line.
-  .chrome--sidebar .chrome-context-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.1rem;
-    width: 100%;
-  }
-
-  .chrome--sidebar .chrome-context-title {
-    max-width: 100%;
-    font-size: var(--a-fs-lg);
-  }
-
-  .chrome--sidebar .chrome-context-desc { width: 100%; }
-
-  // In the rail the actions stack and fill its width (the rail's own padding
-  // keeps them off the edges); their labels are a touch smaller than in a row.
-  .chrome--sidebar .chrome-context-actions {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    margin-left: 0;
-    gap: 2px;
-  }
-
-  .chrome--sidebar .chrome-context-actions > * {
-    justify-content: flex-start;
-    width: 100%;
-    font-size: var(--a-fs-sm);
-  }
-
-  .chrome--sidebar .chrome-nav {
-    flex-direction: column;
     gap: 2px;
     margin: 0;
-    padding: 0;
+    padding: var(--a-space-2);
     background: transparent;
     border-radius: 0;
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .chrome--sidebar .chrome-tab {
@@ -623,7 +610,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   // the frame owns the height (and iOS reports dvh inside the safe area, which
   // is why the pinned frame itself never uses one). It fills its grid area and
   // scrolls its own overflow instead.
-  .chrome--pinned.chrome--sidebar .chrome-nav-region {
+  .chrome--pinned.chrome--sidebar .chrome-nav {
     position: relative;
     top: auto;
     align-self: stretch;
@@ -641,7 +628,17 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     backdrop-filter: blur(10px) saturate(120%);
   }
 
-  .chrome--sticky-header.chrome--sidebar .chrome-nav-region {
+  // The top row is unpacked in this mode, so pin its three parts instead.
+  .chrome--sticky-header.chrome--sidebar :is(.chrome-brand, .chrome-context, .chrome-actions) {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--c-nav-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(10px) saturate(120%);
+  }
+
+  .chrome--sticky-header.chrome--sidebar .chrome-nav {
     top: var(--a-header-height);
   }
 }
@@ -1003,7 +1000,6 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   }
 
   .chrome-content {
-    padding: var(--a-space-2);
     gap: var(--a-space-2);
   }
 }

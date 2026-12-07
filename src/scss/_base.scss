@@ -55,7 +55,7 @@ a { color: var(--c-link); }
 [contenteditable]:focus-visible { box-shadow: none; }
 
 // -- utilities -----------------------------------------------------------------
-.row { display: flex; align-items: center; gap: var(--a-space-2); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a-space-2); }
 // A row of labelled fields with a trailing control: the label sits above the
 // control, so centre alignment puts a button beside the label. Bottom-align
 // instead, and give the button the control height of the inputs.

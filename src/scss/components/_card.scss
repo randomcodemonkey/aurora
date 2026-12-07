@@ -94,6 +94,10 @@
   flex-direction: column;
   gap: 0.6rem;
   min-width: 0;
+
+  // A child keeps the card's width: content wraps or ellipsizes inside it
+  // instead of sticking out of a fixed-width card.
+  > * { min-width: 0; }
 }
 
 // -- columns and grids ---------------------------------------------------------
@@ -124,6 +128,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--a-space-4);
+
+  // Wide variant for cards that hold a row of controls or several badges:
+  // the track grows before the contents have to wrap.
+  &--wide { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); }
 }
 
 @media (max-width: 768px) {

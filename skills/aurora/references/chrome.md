@@ -42,7 +42,7 @@ as at the bottom. Every bar background is a theme variable (see `themes.md`).
       </div>
     </header>
 
-    <div class="chrome-nav-region">           <!-- holds context + nav; the rail in sidebar mode -->
+    <div class="chrome-nav-region">           <!-- context + nav; both leave it on desktop -->
       <div class="chrome-context">
         <div class="chrome-context-main">
           <h1 class="chrome-context-title">Overview</h1>
@@ -74,8 +74,9 @@ as at the bottom. Every bar background is a theme variable (see `themes.md`).
 ```
 
 `.chrome-top` and `.chrome-nav-region` are `display: contents` on desktop, so
-their children are the grid rows. They exist for the drawer (stacking) and for
-sidebar mode (context + nav travel together in the rail).
+their children are the grid rows. They exist for the drawer (stacking); in
+sidebar mode the header unpacks too, so the brand, the context and the header
+actions become three items of one top row.
 
 ## Rows and backgrounds
 
@@ -184,12 +185,13 @@ Three sections:
 - `.chrome-context-actions` - same button vocabulary as the header, aligned to
   the end.
 
-In nav mode 2 (`.chrome--sidebar`) the context moves to the top of the rail
-above the tabs. The rail is narrow, so there the title goes over the
-description, the actions stack and stretch to the rail's width (a step smaller,
-inset by the rail's padding), the background is transparent (the rail paints it)
-with a bottom border. On mobile it moves into the drawer between the header items and
-the nav tabs.
+In nav mode 2 (`.chrome--sidebar`) the context rides the top row instead of
+getting a band of its own: brand, title, description and actions sit side by
+side at the height of `--a-header-height`, and the rail below is the nav alone.
+There is no bar look there - transparent, no padding of its own, one small
+inset from the rail's edge. The description takes the leftover width, so it
+ellipsizes long before the actions. On mobile the context moves into the drawer
+between the header items and the nav tabs, where it stacks.
 
 A `.crumbs` row fits above the title (or in place of the description) when the
 page sits somewhere in a path.
@@ -208,9 +210,9 @@ rule on the left edge of the active item. The rail is `--a-nav-width` wide
 to the frame that drags the right border (pointer, or arrow keys / Home on the
 handle) between 180 and 480 px and remembers the width in
 `localStorage['aurora-nav-width']`. Labels that no longer fit truncate with an
-ellipsis rather than running into the rail edge. The rail column is painted for the whole page height
-(`--c-sidebar-bg` plus a right border), and `.chrome-nav-region` is pinned to the
-viewport and scrolls its own content (context + tabs) when it overflows. The
+ellipsis rather than running into the rail edge. The rail column is painted for
+the whole page height (`--c-sidebar-bg` plus a right border), and `.chrome-nav`
+is pinned to the viewport and scrolls its own tabs when they overflow. The
 footer sits in the content column, so it never runs under the rail.
 
 ## Second-level navigation (sidebar only)
@@ -264,12 +266,11 @@ sidebar.
   grows and the whole sheet scrolls, so nothing is clipped at the fold. Panes
   that scroll inside themselves (a chat transcript, a split editor, a table
   with a pinned header) leave it off.
-- `.chrome-content--flush`: drop the sheet padding when it holds a table or a
-  split pane that should reach the edge.
-- `.chrome-content`: the sheet, full width inside the frame margins, `1.25rem`
-  padding (the same gutter as `.chrome-main`, `.chrome-context` and
-  `.chrome-nav`), vertical gaps. Modifier: `--flush` (no padding). On mobile the
-  gutter shrinks to `--a-space-2` (see Mobile).
+- `.chrome-content`: the sheet, full width inside the frame margins, rounded
+  surface with vertical gaps and **no padding**. What sits in it owns its own
+  edges: a card, a table or a pane fills the sheet edge to edge, so a view needs
+  no negative margins and the sheet is never a second frame. Loose content (a
+  heading over cards, a form) adds its own padding.
 - `.chrome-footer`: flex row that wraps; `.chrome-footer-end` pushes an item
   right. Just text: no border, no background. Not pinned: it sits after the
   content and is reached by scrolling.
@@ -295,8 +296,7 @@ width. The context is not constrained by the rail width: its title and
 description wrap, and its actions become full-width rows.
 
 A phone has no room to spare, so the frame margins drop to `--a-space-1` beside
-and below the sheet and the sheet gutter to `--a-space-2`; a page that wants the
-last pixel uses `.chrome-content--flush` and supplies its own small padding.
+and below the sheet.
 
 ### Full screen on a phone (iOS standalone)
 

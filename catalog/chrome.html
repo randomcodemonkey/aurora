@@ -90,6 +90,7 @@
     &lt;/header&gt;
     &lt;div class="chrome-nav-region"&gt;          context + nav travel together
       &lt;div class="chrome-context"&gt;           title + description start, actions end
+                                                                 (sidebar: same row as the brand)
         &lt;div class="chrome-context-main"&gt;
           &lt;h1 class="chrome-context-title"&gt;Overview&lt;/h1&gt;
           &lt;p class="chrome-context-desc"&gt;Workspace and running jobs&lt;/p&gt;
@@ -166,10 +167,13 @@
           <h2 class="doc-h2">Navigation mode 2 - sidebar</h2>
           <p class="doc-text">
             Same markup plus <code>chrome--sidebar</code> on the frame. The
-            context and the primary navigation move into a left rail that runs
-            the full page height, stays in view while the page scrolls and gets
-            its own scrollbar when it outgrows the viewport. The footer moves
-            into the content column, so it never runs under the rail. Drag the
+            primary navigation moves into a left rail that runs the full page
+            height, stays in view while the page scrolls and gets its own
+            scrollbar when it outgrows the viewport. The context leaves the rail
+            for the top row, where the brand, the page title, its description
+            and the page actions sit side by side - the rail column leaves width
+            to spare up there. The footer moves into the content column, so it
+            never runs under the rail. Drag the
             rail's right border to resize it (arrow keys work on the handle too,
             Home resets); the width persists and starts at
             <code>--a-nav-width</code> (12.5rem). Best for many sections or deep
@@ -505,7 +509,7 @@
             <div class="card">
               <div class="card-header"><span class="card-title">.chrome-content</span></div>
               <div class="card-body">
-                <p class="doc-text">Flex column that fills the width and grows with the page; <code>--flush</code> drops the padding.</p>
+                <p class="doc-text">Flex column that fills the width and grows with the page. A surface, not a padded box: the card or pane inside owns its own edges.</p>
                 <code>&lt;div class="chrome-content"&gt;</code>
               </div>
             </div>
@@ -535,7 +539,7 @@
                 <tr><td data-label="Class"><code>.chrome-nav-group</code></td><td data-label="Role">A tab plus its second-level list; <code>.is-open</code> opens it (also opens automatically when the current page is inside).</td></tr>
                 <tr><td data-label="Class"><code>.chrome-subnav</code>, <code>.chrome-subnav-item</code></td><td data-label="Role">Second navigation level - vertical navigation only (sidebar mode, mobile drawer); hidden in tabs mode.</td></tr>
                 <tr><td data-label="Class"><code>.chrome-main</code></td><td data-label="Role">Content viewport: fills remaining height, scrolls.</td></tr>
-                <tr><td data-label="Class"><code>.chrome-content</code></td><td data-label="Role">The page sheet: padding, vertical rhythm, rounded, borderless by default.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-content</code></td><td data-label="Role">The page sheet: rounded surface, vertical rhythm, no padding, borderless by default.</td></tr>
                 <tr><td data-label="Class"><code>.login</code>, <code>.login-main</code></td><td data-label="Role">Standalone page: viewport-tall column, form centred both ways, footer last.</td></tr>
                 <tr><td data-label="Class"><code>.login-header</code>, <code>.login-title</code>, <code>.login-desc</code></td><td data-label="Role">Centred header and description above the box.</td></tr>
                 <tr><td data-label="Class"><code>.login-box</code>, <code>.login-actions</code>, <code>.login-alt</code></td><td data-label="Role">Form box (add <code>card</code> for the surface); 20rem wide, full width minus 1.25rem on mobile.</td></tr>
