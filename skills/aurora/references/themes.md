@@ -19,6 +19,7 @@ Two layers:
 | `--a-nav-width` | 12.5rem | sidebar chrome rail (drag to override), `.page-split-side` |
 | `--a-cards-width` | 18rem | `.cards-column` |
 | `--a-sidebar-width` | 17rem | mobile drawer |
+| `--a-context-actions-gap` | 0.25rem | gap between the stacked context actions in the sidebar rail |
 | `--a-z-dropdown` | 100 | menus |
 | `--a-z-drawer` | 900 | mobile drawer (scrim = 899) |
 | `--a-z-modal` | 1000 | dialogs |

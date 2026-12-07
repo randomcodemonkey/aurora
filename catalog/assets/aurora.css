@@ -19,6 +19,7 @@
   --a-radius-pill: 999px;
   --a-header-height: 2.6rem;
   --a-nav-width: 12.5rem;
+  --a-context-actions-gap: 0.25rem;
   --a-cards-width: 18rem;
   --a-sidebar-width: 17rem;
   --a-z-dropdown: 100;
@@ -1085,12 +1086,13 @@ body.is-resizing {
   .chrome--sidebar {
     position: relative;
     grid-template-columns: var(--a-nav-width) minmax(0, 1fr) auto;
-    grid-template-rows: minmax(var(--a-header-height), auto) minmax(0, 1fr) auto;
-    grid-template-areas: "brand   context actions" "nav     main    main" "nav     footer  footer";
+    grid-template-rows: minmax(var(--a-header-height), auto) auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand   context actions" "ctxact  main    main" "nav     main    main" "nav     footer  footer";
   }
   .chrome--sidebar .chrome-top,
   .chrome--sidebar .chrome-header,
-  .chrome--sidebar .chrome-nav-region {
+  .chrome--sidebar .chrome-nav-region,
+  .chrome--sidebar .chrome-context {
     display: contents;
   }
   .chrome--sidebar .chrome-brand {
@@ -1140,16 +1142,32 @@ body.is-resizing {
     z-index: 0;
     pointer-events: none;
   }
-  .chrome--sidebar .chrome-context {
+  .chrome--sidebar .chrome-context-main {
     grid-area: context;
     align-self: center;
     z-index: 1;
     min-width: 0;
     gap: var(--a-space-2);
-    margin: 0;
     padding: 0 var(--a-space-2);
-    background: transparent;
-    border-radius: 0;
+  }
+  .chrome--sidebar .chrome-context-actions {
+    grid-area: ctxact;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    gap: var(--a-context-actions-gap);
+    margin: 0;
+    padding: var(--a-space-2) var(--a-space-2) var(--a-space-3);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .chrome--sidebar .chrome-context-actions:empty {
+    display: none;
+  }
+  .chrome--sidebar .chrome-context-actions > * {
+    justify-content: flex-start;
+    width: 100%;
+    font-size: var(--a-fs-sm);
   }
   .chrome--sidebar .chrome-nav {
     grid-area: nav;
@@ -1213,7 +1231,7 @@ body.is-resizing {
     -webkit-backdrop-filter: blur(10px) saturate(120%);
     backdrop-filter: blur(10px) saturate(120%);
   }
-  .chrome--sticky-header.chrome--sidebar :is(.chrome-brand, .chrome-context, .chrome-actions) {
+  .chrome--sticky-header.chrome--sidebar :is(.chrome-brand, .chrome-context-main, .chrome-actions) {
     position: sticky;
     top: 0;
     z-index: 3;

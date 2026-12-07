@@ -90,7 +90,8 @@
     &lt;/header&gt;
     &lt;div class="chrome-nav-region"&gt;          context + nav travel together
       &lt;div class="chrome-context"&gt;           title + description start, actions end
-                                                                 (sidebar: same row as the brand)
+                                                                 (sidebar: title and description in the top row,
+                                                                  actions above the rail's tabs)
         &lt;div class="chrome-context-main"&gt;
           &lt;h1 class="chrome-context-title"&gt;Overview&lt;/h1&gt;
           &lt;p class="chrome-context-desc"&gt;Workspace and running jobs&lt;/p&gt;
@@ -169,11 +170,12 @@
             Same markup plus <code>chrome--sidebar</code> on the frame. The
             primary navigation moves into a left rail that runs the full page
             height, stays in view while the page scrolls and gets its own
-            scrollbar when it outgrows the viewport. The context leaves the rail
-            for the top row, where the brand, the page title, its description
-            and the page actions sit side by side - the rail column leaves width
-            to spare up there. The footer moves into the content column, so it
-            never runs under the rail. Drag the
+            scrollbar when it outgrows the viewport. The page title and its
+            description leave the rail for the top row, where they sit beside
+            the brand - the rail column leaves width to spare up there - while
+            the context actions stay at the top of the rail, above the tabs.
+            The footer moves into the content column, so it never runs under
+            the rail. Drag the
             rail's right border to resize it (arrow keys work on the handle too,
             Home resets); the width persists and starts at
             <code>--a-nav-width</code> (12.5rem). Best for many sections or deep

@@ -75,8 +75,8 @@ as at the bottom. Every bar background is a theme variable (see `themes.md`).
 
 `.chrome-top` and `.chrome-nav-region` are `display: contents` on desktop, so
 their children are the grid rows. They exist for the drawer (stacking); in
-sidebar mode the header unpacks too, so the brand, the context and the header
-actions become three items of one top row.
+sidebar mode the header unpacks too, so the brand, the context title/description
+and the header actions become one top row and the context actions join the rail.
 
 ## Rows and backgrounds
 
@@ -185,13 +185,19 @@ Three sections:
 - `.chrome-context-actions` - same button vocabulary as the header, aligned to
   the end.
 
-In nav mode 2 (`.chrome--sidebar`) the context rides the top row instead of
-getting a band of its own: brand, title, description and actions sit side by
-side at the height of `--a-header-height`, and the rail below is the nav alone.
-There is no bar look there - transparent, no padding of its own, one small
-inset from the rail's edge. The description takes the leftover width, so it
-ellipsizes long before the actions. On mobile the context moves into the drawer
-between the header items and the nav tabs, where it stacks.
+In nav mode 2 (`.chrome--sidebar`) the title and the description ride the top
+row instead of getting a band of their own: the brand, then the title, then the
+description, then the header actions, all at the height of
+`--a-header-height`. There is no bar look there - transparent, no padding of its
+own, one small inset from the rail's edge. The description takes the leftover
+width, so it ellipsizes long before the header actions.
+
+The context actions stay in the rail, above the tabs, as they always did: a
+vertical stack one step smaller, inset by the rail's padding, spaced by
+`--a-context-actions-gap`, with a rule under it (an empty actions container
+renders nothing). On mobile the whole context
+moves into the drawer between the header items and the nav tabs, where it
+stacks.
 
 A `.crumbs` row fits above the title (or in place of the description) when the
 page sits somewhere in a path.

@@ -480,23 +480,26 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 // ---- Nav mode 2: primary nav as a sidebar ------------------------------------
 @media (min-width: $bp-mobile + 1px) {
   // The rail spans the page height (footer sits beside it, not under it). Its
-  // column leaves the top row width to spare, so the page context rides there
-  // next to the brand instead of eating rail height.
+  // column leaves the top row width to spare, so the page title rides there
+  // next to the brand; the context actions stay at the top of the rail.
   .chrome--sidebar {
     position: relative;
     grid-template-columns: var(--a-nav-width) minmax(0, 1fr) auto;
-    grid-template-rows: minmax(var(--a-header-height), auto) minmax(0, 1fr) auto;
+    grid-template-rows: minmax(var(--a-header-height), auto) auto minmax(0, 1fr) auto;
     grid-template-areas:
       'brand   context actions'
+      'ctxact  main    main'
       'nav     main    main'
       'nav     footer  footer';
   }
 
   // The top row is one band: unpacking the wrappers puts the brand, the context
-  // and the app actions side by side.
+  // and the app actions side by side, and lifts the context actions into the
+  // rail column above the tabs.
   .chrome--sidebar .chrome-top,
   .chrome--sidebar .chrome-header,
-  .chrome--sidebar .chrome-nav-region { display: contents; }
+  .chrome--sidebar .chrome-nav-region,
+  .chrome--sidebar .chrome-context { display: contents; }
 
   .chrome--sidebar .chrome-brand {
     grid-area: brand;
@@ -554,19 +557,38 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     pointer-events: none;
   }
 
-  // In the top row the context is bare text beside the brand: no bar of its own.
-  .chrome--sidebar .chrome-context {
+  // In the top row the title and description are bare text beside the brand:
+  // no bar of its own, inset from the rail edge and from the header actions.
+  .chrome--sidebar .chrome-context-main {
     grid-area: context;
     align-self: center;
     z-index: 1;
     min-width: 0;
     gap: var(--a-space-2);
-    margin: 0;
-    // Inset on both sides: the rail edge on the left, the header actions on the
-    // right, so the two button groups never touch.
     padding: 0 var(--a-space-2);
-    background: transparent;
-    border-radius: 0;
+  }
+
+  // The context actions keep the rail, as they had it when the whole context
+  // lived there: stacked, full width, one step smaller, above the nav.
+  .chrome--sidebar .chrome-context-actions {
+    grid-area: ctxact;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    gap: var(--a-context-actions-gap);
+    margin: 0;
+    padding: var(--a-space-2) var(--a-space-2) var(--a-space-3);
+    border-bottom: 1px solid var(--c-border);
+
+    // Nothing to show: no empty band, no stray rule.
+    &:empty { display: none; }
+
+    > * {
+      justify-content: flex-start;
+      width: 100%;
+      font-size: var(--a-fs-sm);
+    }
   }
 
   // The rail is the nav alone, in the same box the region used to fill.
@@ -637,8 +659,8 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     backdrop-filter: blur(10px) saturate(120%);
   }
 
-  // The top row is unpacked in this mode, so pin its three parts instead.
-  .chrome--sticky-header.chrome--sidebar :is(.chrome-brand, .chrome-context, .chrome-actions) {
+  // The top row is unpacked in this mode, so pin its parts instead.
+  .chrome--sticky-header.chrome--sidebar :is(.chrome-brand, .chrome-context-main, .chrome-actions) {
     position: sticky;
     top: 0;
     z-index: 3;
