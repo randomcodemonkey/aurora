@@ -604,7 +604,7 @@ marks the button `.is-copied` for 1.5s.
 | `.stack`, `.stack-lg` | flex column with small / large gap |
 | `.grow` | `flex: 1; min-width: 0; min-height: 0` |
 | `.truncate` | ellipsis, no wrap |
-| `.mono`, `.muted`, `.faint` | monospace font / muted / faintest text |
+| `.mono`, `.muted`, `.faint` | monospace font (beats `.input`/`.textarea`/`.select`) / muted / faintest text |
 | `.eyebrow` | small uppercase section label |
 | `.text-default`, `.text-muted|faint`, `.text-success|danger|warning|info|live` | text colour |
 | `.bg-default`, `.bg-success|danger|warning|info|live` | state tint as background **plus** its text colour, so the element is readable on its own |

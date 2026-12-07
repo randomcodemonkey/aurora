@@ -32,6 +32,8 @@
   border: 1px solid var(--c-border-2);
   border-radius: var(--a-radius-sm);
   color: var(--c-text-2);
+  // Controls do not inherit the page font on their own - without this an
+  // input renders in the browser's control font. `.mono` overrides it.
   font-family: inherit;
   font-size: 0.85rem;
   // One line box and one height for every control, so a select sits exactly

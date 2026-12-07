@@ -512,7 +512,7 @@ a {
 }
 
 .mono {
-  font-family: var(--a-font-mono);
+  font-family: var(--a-font-mono) !important;
 }
 
 .muted {

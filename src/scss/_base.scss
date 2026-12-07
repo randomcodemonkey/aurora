@@ -104,7 +104,8 @@ a { color: var(--c-link); }
 .stack-lg { display: flex; flex-direction: column; gap: var(--a-space-4); }
 .grow { flex: 1; min-width: 0; min-height: 0; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mono { font-family: var(--a-font-mono); }
+// A utility, so it beats a component's own font: `.textarea.mono` is mono.
+.mono { font-family: var(--a-font-mono) !important; }
 .muted { color: var(--c-text-ghost); }
 .faint { color: var(--c-text-dimmest); }
 
