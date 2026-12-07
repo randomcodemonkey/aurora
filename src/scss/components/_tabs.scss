@@ -1,0 +1,49 @@
+// aurora - in-content tabs (the chrome nav has its own .chrome-tab).
+// <div class="tabs"><button class="tab is-active">…</button></div>
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  border-bottom: 1px solid var(--c-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab {
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--c-muted);
+  font-family: inherit;
+  font-size: var(--a-fs-md);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { color: var(--c-text-muted); }
+
+  &.is-active, &[aria-current='page'] {
+    color: var(--c-text);
+    border-bottom-color: var(--c-accent);
+  }
+
+  .badge { margin-left: 0.3rem; }
+}
+
+// Pill variant for filters/toggles.
+.tabs--pills {
+  border-bottom: 0;
+  gap: 0.25rem;
+
+  .tab {
+    border: 1px solid var(--c-border);
+    border-radius: var(--a-radius-sm);
+
+    &.is-active {
+      background: var(--c-border);
+      border-color: var(--c-border-2);
+      color: var(--c-text);
+    }
+  }
+}

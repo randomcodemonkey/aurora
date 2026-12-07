@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora - patterns</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Aurora</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="index.html">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">aurora</span>
+          <span class="chrome-brand-sub">pattern library</span>
+        </a>
+        <div class="chrome-actions">
+          <button class="chrome-action" data-modal-open="about-modal">About</button>
+          <div class="dropdown chrome-theme-menu">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Theme: <span data-option-label>System</span> <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Theme</span>
+              <button class="dropdown-item" data-option="system">System</button>
+              <button class="dropdown-item" data-option="dawn">Dawn</button>
+              <button class="dropdown-item" data-option="day">Day</button>
+              <button class="dropdown-item" data-option="dusk">Dusk</button>
+              <button class="dropdown-item" data-option="night">Night</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">Patterns</h1>
+            <p class="chrome-context-desc">Compositions built from the components</p>
+          </div>
+          <div class="chrome-context-actions">
+            <a class="chrome-action" href="assets/aurora.css" download>Download CSS</a>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Catalog">
+          <a class="chrome-tab" href="index.html">Overview</a>
+          <a class="chrome-tab" href="chrome.html">Chrome</a>
+          <a class="chrome-tab" href="components.html">Components</a>
+          <a class="chrome-tab" href="patterns.html" aria-current="page">Patterns</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <section class="doc-section">
+          <span class="eyebrow">Patterns</span>
+          <h1 class="doc-h2">Compositions</h1>
+          <p class="doc-lead">
+            Patterns are the recipes: which components to combine, in what order,
+            and how they behave when the viewport narrows. Each one is plain
+            markup plus the library classes - no extra CSS.
+          </p>
+        </section>
+
+        <div class="page-split">
+          <div class="page-split-side" data-section-rail></div>
+          <div class="page-split-main">
+        <!-- cards dashboard ---------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">1. Card dashboard</h2>
+          <p class="doc-text">
+            A side column of small status cards next to one large work area. The
+            column is <code>.cards-column</code> (max <code>--a-cards-width</code>);
+            the main area is any card with <code>.card--scroll</code>. On mobile
+            the column stacks above the work area.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="row" style="align-items:stretch; gap:.75rem">
+                <div class="cards-column" style="max-width:13rem">
+                  <div class="card">
+                    <div class="card-header"><span class="card-title">Status</span></div>
+                    <div class="card-body">
+                      <div class="row"><span class="connection-dot dot-green"></span><span class="doc-text">connected</span></div>
+                      <div class="stat-value stat-value--compact">3</div>
+                      <div class="stat-label">running jobs</div>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <div class="card-header"><span class="card-title">Quota</span><span class="badge warning">80%</span></div>
+                    <div class="card-body"><div class="progress-bar"><div class="progress-fill progress-fill--warning" style="width:80%"></div></div></div>
+                  </div>
+                </div>
+                <div class="card grow" style="min-height:12rem">
+                  <div class="card-header"><span class="card-title">Editor</span></div>
+                  <div class="card-body"><p class="doc-text">The work area: editor or detail view. It fills the height the column leaves over.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="row" style="align-items:stretch"&gt;
+  &lt;div class="cards-column"&gt;
+    &lt;div class="card"&gt;...status...&lt;/div&gt;
+    &lt;div class="card"&gt;...usage...&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card card--scroll grow"&gt;
+    &lt;div class="card-header"&gt;&lt;span class="card-title"&gt;Editor&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="card-body"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- responsive table --------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">2. Responsive record table</h2>
+          <p class="doc-text">
+            Desktop: a real table with a right-aligned actions column. Mobile: each
+            row becomes a card, each cell a labeled field, the actions fold to the
+            end. Markup rule: one <code>data-label</code> per cell, matching the
+            column header.
+          </p>
+          <div class="doc-grid">
+            <div class="demo">
+              <div class="demo-head">desktop &rarr; shrinks</div>
+              <div class="demo-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead><tr><th>Task</th><th>State</th><th class="data-table-actions">Actions</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Task">nightly-backup</td>
+                        <td data-label="State"><span class="badge success">on</span></td>
+                        <td data-label="Actions" class="data-table-actions"><button class="btn btn-sm">Run</button><button class="btn btn-sm btn-danger">Stop</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="demo-code">
+<pre class="pre">&lt;div class="table-responsive"&gt;
+  &lt;table class="data-table"&gt;
+    &lt;thead&gt;&lt;tr&gt;
+      &lt;th&gt;Task&lt;/th&gt;&lt;th&gt;State&lt;/th&gt;
+      &lt;th class="data-table-actions"&gt;Actions&lt;/th&gt;
+    &lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;
+      &lt;td data-label="Task"&gt;nightly-backup&lt;/td&gt;
+      &lt;td data-label="State"&gt;&lt;span class="badge success"&gt;on&lt;/span&gt;&lt;/td&gt;
+      &lt;td data-label="Actions" class="data-table-actions"&gt;...&lt;/td&gt;
+    &lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+              </div>
+            </div>
+            <div class="phone" style="justify-self:center">
+              <iframe class="phone-screen" style="height:28rem" src="demo.html?layout=sidebar" title="Table on mobile"></iframe>
+              <div class="phone-caption">same table at 390px: rows become cards</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- page with rail ----------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">3. Split page</h2>
+          <p class="doc-text">
+            One page cut into sections, with a sticky rail that says where you are
+            and switches what <code>.page-split-main</code> shows:
+            <code>.page-split</code> holds <code>.page-split-side</code> and the
+            main column. Below 768px the rail turns into a pill row, so the content
+            keeps the full width; if the pills do not fit the row, it becomes a
+            dropdown with the same items.
+          </p>
+          <p class="doc-text">
+            Deep link it. Give every section an id and keep the open one in the URL
+            (<code>#notifications</code>), restoring it on load - a split page
+            without deep links cannot be shared, bookmarked or reloaded onto the
+            same spot. Switching which section is shown stays app logic; the rail
+            only owns the active state. These docs do the same: every section on
+            this page, the components and the chrome page is linked by its heading.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="page-split">
+                <div class="page-split-side">
+                  <div class="page-nav">
+                    <button class="page-nav-item is-active">General</button>
+                    <button class="page-nav-item">Integrations</button>
+                    <button class="page-nav-item">Notifications</button>
+                  </div>
+                </div>
+                <div class="page-split-main">
+                  <div class="card">
+                    <div class="card-header">
+                      <span class="card-title">General</span>
+                      <div class="card-actions"><button class="btn btn-sm btn-primary">Save</button></div>
+                    </div>
+                    <div class="card-body">
+                      <div class="field">
+                        <label class="field-label" for="p-name">Display name</label>
+                        <input class="input" id="p-name" value="Nimbus">
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="p-lang">Language</label>
+                        <select class="select" id="p-lang"><option>English</option><option>Suomi</option></select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="page-split"&gt;
+  &lt;div class="page-split-side"&gt;
+    &lt;div class="page-nav"&gt;
+      &lt;button class="page-nav-item is-active"&gt;General&lt;/button&gt;
+      &lt;button class="page-nav-item"&gt;Integrations&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="page-split-main"&gt;
+    &lt;div class="card"&gt;...section form...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- master detail ------------------------------------------------------ -->
+        <section class="doc-section">
+          <h2 class="doc-h2">4. Master / detail</h2>
+          <p class="doc-text">
+            A scrollable list beside a scrollable detail pane, both inside one
+            bordered frame (<code>.split-pane</code>). Each side scrolls on its own.
+            On mobile the list stacks above the detail.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="split-pane" style="height:14rem">
+                <div class="split-pane-side">
+                  <ul class="list" style="padding:.5rem">
+                    <li class="list-item is-active"><span class="list-item-main"><span class="list-item-title">src/app.ts</span><span class="list-item-meta">modified</span></span></li>
+                    <li class="list-item"><span class="list-item-main"><span class="list-item-title">src/styles.scss</span><span class="list-item-meta">new</span></span></li>
+                  </ul>
+                </div>
+                <div class="split-pane-main">
+                  <div style="padding:.75rem">
+                    <pre class="pre" style="border:0; background:transparent">export const app = createApp({
+  theme: 'night',
+});</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="split-pane"&gt;
+  &lt;div class="split-pane-side"&gt;...list or table...&lt;/div&gt;
+  &lt;div class="split-pane-main"&gt;...detail...&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- dialog form -------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">5. Dialog form</h2>
+          <p class="doc-text">
+            A modal with a form body and a right-aligned action footer. Keep the
+            submit button last; cancel is a plain <code>.btn</code> that closes
+            via <code>data-modal-close</code>.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row" data-canvas="page">
+              <button class="btn btn-primary" data-modal-open="pattern-modal">New task</button>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="modal-overlay" id="task-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h3&gt;New task&lt;/h3&gt;
+      &lt;button class="modal-close" data-modal-close&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;
+      &lt;div class="form-section"&gt;
+        &lt;div class="field"&gt;&lt;label class="field-label"&gt;Name&lt;/label&gt;&lt;input class="input"&gt;&lt;/div&gt;
+        &lt;div class="field"&gt;&lt;label class="field-label"&gt;Schedule&lt;/label&gt;&lt;input class="input"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button class="btn" data-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-primary"&gt;Create&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- editable list ------------------------------------------------------ -->
+        <section class="doc-section">
+          <h2 class="doc-h2">6. Editable list</h2>
+          <p class="doc-text">
+            Rows with a drag handle, an inline input and a remove button, plus an
+            add row underneath. Drag-and-drop itself is app behaviour; the library
+            styles the idle, <code>.dragging</code> and <code>.drag-over</code> states.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="sortable-list">
+                <div class="sortable-list-item">
+                  <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                  <input class="sortable-list-input" value="/work/alpha">
+                  <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                </div>
+                <div class="sortable-list-item drag-over">
+                  <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                  <input class="sortable-list-input" value="/work/beta">
+                  <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                </div>
+              </div>
+              <div class="sortable-list-add">
+                <input class="sortable-list-input" placeholder="Add a path">
+                <button class="btn btn-sm" style="align-self:flex-start">Add</button>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="sortable-list"&gt;
+  &lt;div class="sortable-list-item"&gt;
+    &lt;span class="sortable-list-drag-handle"&gt;&amp;#8942;&amp;#8942;&lt;/span&gt;
+    &lt;input class="sortable-list-input" value="/work/alpha"&gt;
+    &lt;button class="sortable-list-remove"&gt;&amp;times;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="sortable-list-add"&gt;
+  &lt;input class="sortable-list-input" placeholder="Add a path"&gt;
+  &lt;button class="btn btn-sm"&gt;Add&lt;/button&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- alerts and toasts -------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">7. Alerts and toasts</h2>
+          <p class="doc-text">
+            Same anatomy, two delivery slots: an icon for the severity, a title,
+            and the body under it. Use <code>.alert</code> when the message is
+            about the page the user is looking at; use a toast when the thing
+            happened elsewhere and the page keeps working.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="alert danger">
+                <span class="alert-icon" data-icon="danger" aria-hidden="true"></span>
+                <div class="alert-body">
+                  <span class="alert-title">Provider unreachable</span>
+                  Webhook delivery failed three times. Retrying in 30 s.
+                </div>
+              </div>
+              <div class="alert info">
+                <span class="alert-icon" data-icon="info" aria-hidden="true"></span>
+                <div class="alert-body">
+                  <span class="alert-title">Queue paused</span>
+                  Three scheduled tasks are waiting; resume the queue to run them.
+                </div>
+              </div>
+              <div class="row" data-canvas="page">
+                <button class="btn btn-sm" data-demo-toast="success">Success toast</button>
+                <button class="btn btn-sm" data-demo-toast="danger">Danger toast</button>
+                <button class="btn btn-sm" data-demo-toast="sticky">Sticky toast</button>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="alert danger"&gt;
+  &lt;span class="alert-icon" data-icon="danger"&gt;&lt;/span&gt;
+  &lt;div class="alert-body"&gt;
+    &lt;span class="alert-title"&gt;Provider unreachable&lt;/span&gt;
+    Webhook delivery failed three times.
+  &lt;/div&gt;
+&lt;/div&gt;
+
+aurora.toast('Webhook delivery failed.', {
+  variant: 'danger', title: 'Provider unreachable',
+});</pre>
+            </div>
+          </div>
+        </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>aurora 0.1.0</span>
+      <span class="chrome-footer-end">one css file &middot; one small script &middot; four themes</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+
+  <div class="modal-overlay" id="pattern-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>New task</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <div class="field">
+            <label class="field-label" for="m-name">Name</label>
+            <input class="input" id="m-name" placeholder="nightly-backup">
+          </div>
+          <div class="field">
+            <label class="field-label" for="m-cron">Schedule</label>
+            <input class="input" id="m-cron" value="0 3 * * *">
+            <span class="field-hint">Standard five-field cron, server local time.</span>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" checked> Enabled</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" data-modal-close>Create</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

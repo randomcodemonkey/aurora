@@ -1,0 +1,178 @@
+// aurora - form fields and controls.
+// .field wraps label + control + hint/error. Controls: .input, .textarea,
+// .select. Boolean: .toggle (switch) or .checkbox-row (native checkbox).
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: var(--a-fs-md);
+  color: var(--c-text-soft);
+}
+
+.field-hint {
+  font-size: var(--a-fs-sm);
+  color: var(--c-text-dimmer);
+}
+
+.field-error {
+  font-size: var(--a-fs-sm);
+  color: var(--c-danger);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: var(--c-muted-bg);
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--a-radius-sm);
+  color: var(--c-text-2);
+  font-family: inherit;
+  font-size: 0.85rem;
+  // One line box and one height for every control, so a select sits exactly
+  // as tall as a text input next to it.
+  line-height: 1.5;
+  min-height: var(--a-control-height);
+  outline: none;
+  transition: border-color var(--a-transition);
+
+  &::placeholder { color: var(--c-text-dimmest); }
+  &:focus { border-color: var(--c-text-dimmer); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 2.5rem;
+}
+
+.select {
+  padding: 0.5rem 1.6rem 0.5rem 0.75rem;
+  appearance: none;
+  cursor: pointer;
+  // Native select has no visible caret on dark backgrounds - draw one.
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--c-muted) 50%),
+    linear-gradient(135deg, var(--c-muted) 50%, transparent 50%);
+  background-position: calc(100% - 0.85rem) center, calc(100% - 0.55rem) center;
+  background-size: 0.3rem 0.3rem, 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+  background-color: var(--c-muted-bg);
+  font-size: var(--a-fs-md);
+}
+
+// Compact variant for toolbar rows - matches .btn-sm / .typeahead--sm.
+.input--sm {
+  min-height: 1.4rem;
+  padding: 0.15rem 0.45rem;
+  font-size: var(--a-fs-sm);
+}
+
+.select--sm {
+  min-height: 1.4rem;
+  padding: 0 1.4rem 0 0.4rem;
+  font-size: var(--a-fs-sm);
+  line-height: 1.4;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-space-3);
+
+  > .field { flex: 1 1 12rem; }
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--a-fs-md);
+  color: var(--c-muted);
+  cursor: pointer;
+  user-select: none;
+
+  input { accent-color: var(--c-accent); cursor: pointer; }
+}
+
+// Switch - 36x20 track, checkbox stays inside for form semantics.
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--c-border-2);
+  border-radius: 10px;
+  transition: background 0.2s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 2px;
+    bottom: 2px;
+    background: var(--c-text-muted);
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+}
+
+.toggle input:checked + .toggle-slider {
+  background: var(--c-success);
+
+  &::before { transform: translateX(16px); }
+}
+
+.toggle input:focus-visible + .toggle-slider { box-shadow: var(--a-focus-ring); }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--a-space-2);
+  margin-top: var(--a-space-2);
+}
+
+// Section inside a form/dialog.
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-3);
+
+  & + & { margin-top: var(--a-space-4); }
+}
+
+.form-section-title {
+  font-size: var(--a-fs-lg);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.form-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a-space-2);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--c-border);
+}

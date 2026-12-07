@@ -1,0 +1,5 @@
+[
+  "api-gateway", "api-gateway-2", "billing-worker", "search-index",
+  "nightly-backup", "digest-mailer", "metrics-collector", "log-rotator",
+  "cache-warmer", "index-rebuilder", "report-generator", "webhook-sender"
+]

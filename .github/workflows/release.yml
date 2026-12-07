@@ -1,0 +1,42 @@
+name: release
+
+# Tag vX.Y.Z -> build, pack, and attach the tarball to the GitHub release.
+# Installable without a registry:
+#   npm i https://github.com/autere/aurora/releases/download/v0.2.0/autere-aurora-0.2.0.tgz
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  tarball:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # A tarball named 0.2.0 published from a v0.2.1 tag cannot be resolved later.
+      - name: Tag matches package.json
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Build and pack
+        run: |
+          npm install --no-save sass@1
+          SASS=./node_modules/.bin/sass npm pack
+          ls -l *.tgz
+
+      - name: Attach the tarball
+        uses: softprops/action-gh-release@v2
+        with:
+          files: '*.tgz'
+          generate_release_notes: true

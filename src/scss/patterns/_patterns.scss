@@ -1,0 +1,135 @@
+// aurora - layout patterns composed from the components.
+// Docs: skills/aurora/references/patterns.md
+
+// -- page with a section rail (settings-style) ---------------------------------
+.page-split {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a-space-3);
+  min-height: 0;
+}
+
+.page-split-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-2);
+  width: var(--a-nav-width);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  // A long rail scrolls inside the viewport instead of running off it.
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.page-split-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.page-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.page-nav-item {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-sm);
+  // Card surface, so the rail reads as a column of small panels.
+  background: var(--c-panel-bg, var(--c-surface-2));
+  color: var(--nav-item-fg, var(--c-muted));
+  font-family: inherit;
+  font-size: var(--a-fs-md);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--a-transition), color var(--a-transition);
+
+  &:hover { background: var(--c-surface-3); color: var(--c-text-muted); }
+
+  &.is-active, &[aria-current='page'] {
+    background: var(--c-border);
+    border-color: var(--c-border-2);
+    color: var(--c-text);
+  }
+}
+
+// Falls back to a menu when the pills do not fit the collapsed row; aurora.js
+// builds it and flips between the two (hidden attribute, both styled here).
+.page-nav[hidden],
+.page-nav-collapsed[hidden] { display: none; }
+
+.page-nav-collapsed .dropdown-toggle {
+  width: 100%;
+  justify-content: space-between;
+}
+
+// A section rail can be long: the menu scrolls rather than the page.
+.page-nav-collapsed .dropdown-menu {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .page-split { flex-direction: column; align-items: stretch; }
+
+  .page-split-side {
+    width: 100%;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  // The rail becomes a row of pills; if they do not fit, aurora.js swaps in the
+  // .page-nav-collapsed dropdown.
+  .page-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .page-nav-item { white-space: nowrap; }
+}
+
+// -- master/detail split --------------------------------------------------------
+// List/table on the left, detail pane on the right. Both scroll on their own.
+.split-pane {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-lg);
+  overflow: hidden;
+  background: var(--c-panel-bg, var(--c-surface-2));
+}
+
+.split-pane-side {
+  display: flex;
+  flex-direction: column;
+  width: 22rem;
+  max-width: 45%;
+  min-width: 0;
+  flex-shrink: 0;
+  border-right: 1px solid var(--c-border);
+  overflow: auto;
+}
+
+.split-pane-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .split-pane { flex-direction: column; }
+  .split-pane-side { width: 100%; max-width: none; max-height: 40%; border-right: 0; border-bottom: 1px solid var(--c-border); }
+}

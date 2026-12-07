@@ -1,0 +1,91 @@
+// "Night" - dark blue-charcoal surfaces, moonlight-cool text, a teal-cyan
+// accent. The base palette: it is what you get with no data-theme on a dark
+// system, and what an explicit data-theme="night" inherits.
+:root {
+  color-scheme: dark;
+
+  // surfaces (deepest first)
+  --c-surface-deep: #12141c;
+  --c-surface: #161923;
+  --c-surface-2: #1e2230;
+  --c-surface-3: #232839;
+  --c-muted-bg: #1a1e2b;
+  --c-surface-tinted: #14202b;
+  --c-surface-tinted-2: #1b3847;
+  --c-input-bg: #262b3d;
+  --c-panel-bg: #1a1e2b; // panels read one step off the sheet, not above it
+
+  // Chrome surfaces. The header is transparent by default; the context row,
+  // the nav bar and the sidebar are subtly translucent over the page image.
+  --c-header-bg: transparent;
+  --c-context-bg: rgba(30, 34, 48, 0.42);
+  --c-nav-bg: rgba(30, 34, 48, 0.5);
+  --c-sidebar-bg: rgba(22, 25, 35, 0.76);
+  --c-footer-bg: transparent;
+  --c-content-bg: rgba(18, 20, 28, 0.92);
+
+  // Fixed page image (colored veil first) and its strength.
+  --c-page-image: image-set(
+    url('bg/night.jpg') 1x,
+    url('bg/night@2x.jpg') 2x
+  );
+  --c-page-veil: rgba(18, 20, 28, 0.38);
+
+  // borders
+  --c-border: #2e3548;
+  --c-border-2: #3f4862;
+
+  // text (bright to faint)
+  --c-text: #e7eaf3;
+  --c-text-2: #dde1ec;
+  --c-text-muted: #c6ccdb;
+  --c-text-dim: #b6bdd0;
+  --c-text-soft: #a7afc4;
+  --c-text-faint: #939bb2;
+  --c-text-ghost: #8189a2;
+  --c-text-ghost-2: #7f879e;
+  --c-text-dimmer: #767e95;
+  --c-text-dimmest: #6b7389;
+
+  // overlays and hover tints
+  --c-overlay-dark: rgba(0, 0, 0, 0.85);
+  --c-overlay: rgba(0, 0, 0, 0.5);
+  --c-overlay-2: rgba(0, 0, 0, 0.4);
+  --c-overlay-3: rgba(0, 0, 0, 0.6);
+  --c-hover-tint: rgba(255, 255, 255, 0.06);
+  --c-hover-tint-2: rgba(255, 255, 255, 0.08);
+  --c-hover-tint-3: rgba(255, 255, 255, 0.1);
+  --c-hover-tint-7: rgba(255, 255, 255, 0.04);
+
+  // status families
+  --c-success: #4ade80;
+  --c-success-bg: #0a3322;
+  --c-success-border: #2a5a3a;
+  --c-success-bright: #86efac;
+  --c-danger: #f87171;
+  --c-danger-bg: #3b1216;
+  --c-danger-border: #5c1a1a;
+  --c-danger-bright: #fca5a5;
+  --c-danger-strong: #f44336;
+  --c-warning: #fbbf24;
+  --c-warning-bg: #3d3000;
+  --c-warning-bright: #fde68a;
+  --c-info: #60a5fa;
+  --c-info-bg: #1e293b;
+  --c-info-bright: #93c5fd;
+  --c-link: #93c5fd;
+  --c-amber: #d97706;
+
+  // accent (teal-blue) and gold family
+  --c-accent: #3b6ea5;
+  --c-accent-contrast: #ffffff; // text on a solid accent fill
+  --c-accent-ring: rgba(59, 110, 165, 0.4);
+  --c-accent-dim: #1e3a5f;
+  --c-accent-deep: #1a2332;
+  --c-accent-border: #2a4060;
+  --c-gold: #f0b429;
+  --c-gold-bg: #4a3a00;
+  --c-gold-bg-3: #2a2200;
+  --c-gold-border: #1f1900;
+  --c-brown-bg: #33291d;
+}

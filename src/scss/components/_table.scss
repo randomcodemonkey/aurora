@@ -1,0 +1,209 @@
+// aurora - tabular data with a mobile card collapse.
+// Markup: .table-responsive > table.data-table > thead th + tbody td[data-label].
+// Below 768px the header row disappears and every row becomes a labeled card;
+// data-label renders as the field name, so every td needs one.
+.table-responsive {
+  overflow-x: auto;
+  margin-top: 0.35rem;
+  min-width: 0;
+}
+
+.card .table-responsive {
+  margin: 0.5rem 0;
+  width: auto;
+}
+
+.data-table {
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  width: 100%;
+
+  th, td {
+    padding: 0.3rem 0.55rem;
+    text-align: left;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  th {
+    color: var(--c-text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td input[type='checkbox'] {
+    accent-color: var(--c-accent);
+    display: block;
+  }
+
+  tbody tr {
+    &:hover, &:focus-within { background: var(--c-hover-tint); }
+  }
+
+  @media (max-width: 768px) {
+    border-collapse: separate;
+
+    thead { display: none; }
+
+    tbody tr {
+      display: block;
+      margin-bottom: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--c-border);
+      border-radius: 6px;
+    }
+
+    td {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      min-width: 0;
+      padding: 0.3rem 0;
+      white-space: normal;
+      // Card mode has the whole width to itself: a value wraps instead of
+      // being cut off (long paths, ids, sentences). `anywhere`, not
+      // `break-word`: it also shrinks the min-content width, so one long path
+      // cannot stretch the card past the viewport.
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid var(--c-muted-bg);
+
+      > * { min-width: 0; overflow-wrap: anywhere; }
+
+      // .truncate is for the desktop grid, where a value gets one line and an
+      // ellipsis. In a card that same nowrap line stretches the whole card and
+      // pushes the value out of view, so let it wrap here.
+      > .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
+
+      &:last-child { border-bottom: none; }
+
+      // The field name is a label, not content: one line, ellipsized when the
+      // column name is long.
+      &[data-label]::before {
+        content: attr(data-label);
+        color: var(--c-text-faint);
+        font-weight: 600;
+        white-space: nowrap;
+        min-width: 0;
+        max-width: 55%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        // Push every value to the end. Unlike justify-content: space-between,
+        // this keeps several values (badges, buttons) grouped together.
+        margin-right: auto;
+      }
+
+      &.data-table-actions {
+        justify-content: flex-end;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+
+        &::before { margin-right: auto; }
+      }
+
+      &[colspan] { display: block; width: 100%; padding: 0.35rem 0; }
+    }
+  }
+}
+
+// Actions column: right aligned, buttons keep their intrinsic width.
+@media (min-width: 769px) {
+  .data-table td.data-table-actions,
+  .data-table th.data-table-actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .data-table-actions .btn + .btn { margin-left: 0.5rem; }
+}
+
+// -- toolbar and footer strips --------------------------------------------------
+// Sit above / below the table inside the same card: filters and bulk actions on
+// top, counts and pagination below.
+// A row of controls above a panel or list: a search field on the left, actions
+// on the right. .table-toolbar is the table-sized variant (labelled fields, a
+// bottom border, stacked on mobile); this one stays a single light row.
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  flex-wrap: wrap;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.75rem;
+
+  > .grow { flex: 1 1 8rem; }
+}
+
+.toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  margin-left: auto;
+}
+
+.table-toolbar,
+.table-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  flex-wrap: wrap;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+// Toolbar layout: filter fields (label above the control) start at the left,
+// the actions sit at the right edge. Align to the bottom so a labelled field and
+// a bare button line up.
+.table-toolbar {
+  align-items: flex-end;
+  gap: var(--a-space-3);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.table-filters {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--a-space-3);
+  min-width: 0;
+}
+
+.table-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  margin-left: auto;
+}
+
+// Below the mobile breakpoint the fields stack and the actions keep the right
+// edge, so nothing gets squeezed into an unreadable row.
+@media (max-width: 767px) {
+  .table-toolbar,
+  .table-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-toolbar-end { justify-content: flex-end; }
+}
+
+.table-footer {
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text-dim);
+
+  // controls hug the right edge, counts stay left
+  > :last-child { margin-left: auto; }
+}
+
+.table-count { font-variant-numeric: tabular-nums; }
+
+// -- pagination -----------------------------------------------------------------
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  white-space: nowrap;
+}
+
+.pagination-page { color: var(--c-text-soft); font-variant-numeric: tabular-nums; }

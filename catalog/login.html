@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora login page</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+</head>
+<body>
+  <div class="login">
+    <main class="login-main">
+      <header class="login-header">
+        <h1 class="login-title">Sign in to Nimbus</h1>
+        <p class="login-desc">Use your workspace account to continue.</p>
+      </header>
+
+      <form class="card login-box" onsubmit="return false">
+        <div class="field">
+          <label class="field-label" for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" autocomplete="username" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label class="field-label" for="login-password">Password</label>
+          <input class="input" id="login-password" type="password" autocomplete="current-password">
+        </div>
+        <label class="checkbox-row"><input type="checkbox" checked> Keep me signed in</label>
+        <div class="login-actions">
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          <button class="btn btn-ghost btn-block" type="button">Forgot password?</button>
+        </div>
+        <p class="login-alt">No account yet? Ask your workspace admin.</p>
+      </form>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>Nimbus console</span>
+      <span class="chrome-footer-end">v1.4.0</span>
+    </footer>
+  </div>
+</body>
+</html>

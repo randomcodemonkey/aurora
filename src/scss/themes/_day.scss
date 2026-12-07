@@ -1,0 +1,90 @@
+// "Day" - light mode: airy cool paper surfaces, graphite text. Also the
+// palette a light system gets when no data-theme is set.
+@mixin day-palette {
+  color-scheme: light;
+
+  --c-surface-deep: #e9ecf3;
+  --c-surface: #f7f8fb;
+  --c-surface-2: #f2f4f9;
+  --c-surface-3: #e3e7ef;
+  --c-muted-bg: #e7eaf1;
+  --c-surface-tinted: #e7eef4;
+  --c-surface-tinted-2: #d2e3ec;
+  --c-panel-bg: var(--c-surface-2);
+  --c-input-bg: #ffffff;
+
+  --c-border: #ccd2df;
+  --c-border-2: #b3bacb;
+
+  --c-text: #161b26;
+  --c-text-2: #222837;
+  --c-text-muted: #333a4c;
+  --c-text-dim: #454d61;
+  --c-text-soft: #565e73;
+  --c-text-faint: #67708a;
+  --c-text-ghost: #8089a0;
+  --c-text-ghost-2: #8f98ad;
+  --c-text-dimmer: #9ca5b6;
+  --c-text-dimmest: #b8bec9;
+
+  --c-overlay-dark: rgba(15, 18, 28, 0.72);
+  --c-overlay: rgba(15, 18, 28, 0.4);
+  --c-overlay-2: rgba(15, 18, 28, 0.32);
+  --c-overlay-3: rgba(15, 18, 28, 0.48);
+  --c-hover-tint: rgba(16, 20, 32, 0.05);
+  --c-hover-tint-2: rgba(16, 20, 32, 0.08);
+  --c-hover-tint-3: rgba(16, 20, 32, 0.1);
+  --c-hover-tint-7: rgba(16, 20, 32, 0.03);
+
+  --c-success: #15803d;
+  --c-success-bg: #ddf3e3;
+  --c-success-border: #9fd4af;
+  --c-success-bright: #1da54d;
+  --c-danger: #dc2626;
+  --c-danger-bg: #fce4e4;
+  --c-danger-border: #efa9a9;
+  --c-danger-bright: #ef6a6a;
+  --c-danger-strong: #dc2626;
+  --c-warning: #b45309;
+  --c-warning-bg: #fdf0d5;
+  --c-warning-bright: #d97706;
+  --c-info: #1d6fb8;
+  --c-info-bg: #e3edfa;
+  --c-info-bright: #2d86d8;
+  --c-link: #1d6fb8;
+  --c-amber: #b45309;
+
+  --c-accent: #15808f;
+  --c-accent-contrast: #ffffff; // text on a solid accent fill
+  --c-accent-ring: rgba(21, 128, 143, 0.35);
+  --c-accent-dim: #124e58;
+  --c-accent-deep: #d9eef1;
+  --c-accent-border: #a5dbe3;
+
+  --c-gold: #d97706;
+  --c-gold-bg: #fdeecd;
+  --c-gold-bg-3: #fbe9c8;
+  --c-gold-border: #e5c884;
+  --c-brown-bg: #fdf3de;
+
+  --btn-bg: #d7dce7; // the default button sits a step above --c-border
+  // Rail labels sit on a light panel: muted text reads as disabled there.
+  --nav-item-fg: var(--c-text-soft);
+  --c-header-bg: transparent;
+  --c-context-bg: rgba(255, 255, 255, 0.55);
+  --c-nav-bg: rgba(255, 255, 255, 0.62);
+  --c-sidebar-bg: rgba(247, 248, 251, 0.8);
+  --c-footer-bg: transparent;
+  --c-page-image: image-set(
+    url('bg/day.jpg') 1x,
+    url('bg/day@2x.jpg') 2x
+  );
+  --c-page-veil: rgba(233, 236, 243, 0.45);
+  --c-content-bg: rgba(247, 249, 252, 1);
+}
+
+html[data-theme='day'] { @include day-palette; }
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) { @include day-palette; }
+}

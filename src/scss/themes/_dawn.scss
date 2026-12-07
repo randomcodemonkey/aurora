@@ -1,0 +1,98 @@
+// "Dawn" - light mode in greens: pale misted paper over the same forest image,
+// deep green text, moss accent.
+html[data-theme='dawn'] {
+  color-scheme: light;
+
+  --c-surface-deep: #dde8d7;
+  --c-surface: #f3f8ef;
+  --c-surface-2: #edf4e8;
+  --c-surface-3: #e1ebdb;
+  --c-muted-bg: #e4eede;
+  --c-surface-tinted: #e6f0e0;
+  --c-surface-tinted-2: #d2e4ca;
+  --c-panel-bg: var(--c-surface-2);
+  --c-input-bg: #ffffff;
+
+  --c-border: #c6d5bf;
+  --c-border-2: #acbfa4;
+
+  --c-text: #16220f;
+  --c-text-2: #1f2e17;
+  --c-text-muted: #2f4024;
+  --c-text-dim: #43553a;
+  --c-text-soft: #556a4a;
+  --c-text-faint: #64785a;
+  --c-text-ghost: #77896c;
+  --c-text-ghost-2: #84957a;
+  --c-text-dimmer: #93a389;
+  --c-text-dimmest: #b0bca8;
+
+  --c-overlay-dark: rgba(14, 24, 10, 0.72);
+  --c-overlay: rgba(14, 24, 10, 0.4);
+  --c-overlay-2: rgba(14, 24, 10, 0.32);
+  --c-overlay-3: rgba(14, 24, 10, 0.48);
+  --c-hover-tint: rgba(20, 34, 14, 0.05);
+  --c-hover-tint-2: rgba(20, 34, 14, 0.08);
+  --c-hover-tint-3: rgba(20, 34, 14, 0.1);
+  --c-hover-tint-7: rgba(20, 34, 14, 0.03);
+
+  --c-success: #2c7a37;
+  --c-success-bg: #ddf1d5;
+  --c-success-border: #a5d29a;
+  --c-success-bright: #3f9a45;
+  --c-danger: #b3261e;
+  --c-danger-bg: #fbe3e0;
+  --c-danger-border: #eaa9a2;
+  --c-danger-bright: #cf4a3e;
+  --c-danger-strong: #b3261e;
+  --c-warning: #8a6210;
+  --c-warning-bg: #f8eecb;
+  --c-warning-bright: #a87a12;
+  --c-info: #1f6b4f;
+  --c-info-bg: #dcefe4;
+  --c-info-bright: #2a8161;
+  --c-link: #1f6b4f;
+  --c-amber: #8a6210;
+
+  --c-accent: #3f7d3a;
+  --c-accent-contrast: #ffffff; // text on a solid accent fill
+  --c-accent-ring: rgba(63, 125, 58, 0.35);
+  --c-accent-dim: #245422;
+  --c-accent-deep: #dcecd4;
+  --c-accent-border: #a8cfa0;
+
+  --c-gold: #a87a12;
+  --c-gold-bg: #f8eecb;
+  --c-gold-bg-3: #f5e9c2;
+  --c-gold-border: #e2cb8c;
+  --c-brown-bg: #f6f0dd;
+
+  // Rail labels sit on a light panel: muted text reads as disabled there.
+  --nav-item-fg: var(--c-text-soft);
+  --c-header-bg: transparent;
+  --c-context-bg: rgba(246, 250, 242, 0.62);
+  --c-nav-bg: rgba(246, 250, 242, 0.68);
+  --c-sidebar-bg: rgba(243, 248, 239, 0.84);
+  --c-footer-bg: transparent;
+  --c-page-image: image-set(
+    url('bg/dawn.jpg') 1x,
+    url('bg/dawn@2x.jpg') 2x
+  );
+  // The image itself is the light one; no veil needed.
+  --c-page-veil: rgba(226, 236, 219, 0);
+  --c-content-bg: rgba(244, 249, 240, 0.94);
+}
+
+// The header is transparent over the misted forest, where the page's own text
+// scale is too light to read: darken it inside the header only.
+html[data-theme='dawn'] .chrome-header {
+  --c-text: #0b1407;
+  --c-text-muted: #17240f;
+  --c-text-ghost: #33452a;
+  --c-text-ghost-2: #2c3d24;
+}
+
+// The footer sits on the sheet; the ghost tone is too light to read in green.
+html[data-theme='dawn'] .chrome-footer {
+  --c-text-ghost-2: #2c3d24;
+}

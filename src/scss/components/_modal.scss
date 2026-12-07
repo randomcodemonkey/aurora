@@ -1,0 +1,79 @@
+// aurora - modal dialog.
+// <div class="modal-overlay open"><div class="modal">…</div></div>
+// Sizes: .modal-sm / .modal-lg / .modal-xl. chrome.js opens via
+// data-modal-open="<id>", closes via [data-modal-close] and Escape.
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--a-z-modal);
+  padding: var(--a-space-4);
+  background: var(--c-overlay-3);
+  justify-content: center;
+  align-items: center;
+
+  &.open { display: flex; }
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--a-radius-lg);
+  box-shadow: 0 10px 40px var(--c-overlay-2);
+}
+
+.modal-sm { max-width: 360px; }
+.modal-lg { max-width: 720px; }
+.modal-xl { max-width: 1000px; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a-space-2);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--c-border);
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--c-text);
+  }
+}
+
+.modal-close {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0.4rem;
+  color: var(--c-text-ghost-2);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { color: var(--c-text-2); }
+}
+
+.modal-body {
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  color: var(--c-muted);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--a-space-2);
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--c-border);
+}

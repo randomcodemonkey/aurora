@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora - components</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Aurora</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="index.html">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">aurora</span>
+          <span class="chrome-brand-sub">pattern library</span>
+        </a>
+        <div class="chrome-actions">
+          <button class="chrome-action" data-modal-open="about-modal">About</button>
+          <div class="dropdown chrome-theme-menu">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Theme: <span data-option-label>System</span> <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Theme</span>
+              <button class="dropdown-item" data-option="system">System</button>
+              <button class="dropdown-item" data-option="dawn">Dawn</button>
+              <button class="dropdown-item" data-option="day">Day</button>
+              <button class="dropdown-item" data-option="dusk">Dusk</button>
+              <button class="dropdown-item" data-option="night">Night</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">Components</h1>
+            <p class="chrome-context-desc">Every building block, live and documented</p>
+          </div>
+          <div class="chrome-context-actions">
+            <a class="chrome-action" href="assets/aurora.css" download>Download CSS</a>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Catalog">
+          <a class="chrome-tab" href="index.html">Overview</a>
+          <a class="chrome-tab" href="chrome.html">Chrome</a>
+          <a class="chrome-tab" href="components.html" aria-current="page">Components</a>
+          <a class="chrome-tab" href="patterns.html">Patterns</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <section class="doc-section">
+          <span class="eyebrow">Components</span>
+          <h1 class="doc-h2">Building blocks</h1>
+          <p class="doc-lead">
+            Every component is a single class vocabulary. Colour always comes from
+            variables, so all of them follow the active theme. Pick a component in
+            the rail - each one is shown on the page canvas, and again inside a
+            card body wherever the component can live in one.
+          </p>
+        </section>
+
+        <div class="page-split">
+          <div class="page-split-side" data-section-rail></div>
+          <div class="page-split-main">
+        <!-- badges ------------------------------------------------------------ -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Badges and status</h2>
+          <p class="doc-text">
+            Pill label; colour variants are modifiers. <code>.pulse</code> animates
+            for live states. Both pill families borrow the button palette: each
+            variant resolves to the same background, border and text as
+            <code>.btn-success</code> and friends, through
+            <code>--badge-bg|-border|-fg</code> (status pills:
+            <code>--status-bg|-border|-fg</code>), so a theme can retune them
+            without touching the buttons.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row">
+              <span class="badge">default</span>
+              <span class="badge success">success</span>
+              <span class="badge danger">danger</span>
+              <span class="badge warning">warning</span>
+              <span class="badge info">info</span>
+              <span class="badge success pulse">live</span>
+            </div>
+            <div class="demo-body demo-body--row">
+              <span class="connection-dot dot-green"></span><span class="connection-dot dot-yellow"></span>
+              <span class="connection-dot dot-amber"></span><span class="connection-dot dot-blue"></span>
+              <span class="connection-dot dot-gray"></span><span class="connection-dot dot-red"></span>
+              <span class="divider" style="height:1.2rem"></span>
+              <span class="status-badge status-connected"><span class="connection-dot dot-green"></span>connected</span>
+              <span class="status-badge status-streaming"><span class="connection-dot dot-yellow"></span>streaming</span>
+              <span class="status-badge status-idle"><span class="connection-dot dot-gray"></span>idle</span>
+              <span class="status-badge status-loading"><span class="connection-dot dot-blue"></span>loading</span>
+              <span class="status-badge status-disconnected"><span class="connection-dot dot-red"></span>offline</span>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;span class="badge success"&gt;3&lt;/span&gt;
+&lt;span class="badge warning pulse"&gt;live&lt;/span&gt;
+
+&lt;span class="connection-dot dot-green"&gt;&lt;/span&gt;
+&lt;span class="status-badge status-streaming"&gt;&lt;span class="connection-dot dot-yellow"&gt;&lt;/span&gt;streaming&lt;/span&gt;</pre>
+            </div>
+          </div>
+          <p class="doc-text">Dots: <code>dot-green|yellow|amber|blue|gray|red</code>. Status pills: <code>status-connected|streaming|idle|loading|disconnected</code>.</p>
+        </section>
+
+        <!-- buttons ----------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Buttons</h2>
+          <p class="doc-text">
+            <code>.btn</code> is the neutral inline button. Variants: primary, success,
+            info, danger, warning (soft tinted) and ghost. Sizes: <code>btn-sm</code>,
+            <code>btn-lg</code>; <code>btn-block</code> fills its container,
+            <code>btn-icon</code> is square, <code>btn-group</code> lays out a row.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="btn-group">
+                <button class="btn">Default</button>
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-info">Info</button>
+                <button class="btn btn-warning">Warning</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn" disabled>Disabled</button>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm">Small</button>
+                <button class="btn">Default size</button>
+                <button class="btn btn-lg btn-primary">Large</button>
+                <button class="btn btn-icon" aria-label="Settings">&#9881;</button>
+                <button class="btn btn-icon btn-sm" aria-label="Close">&times;</button>
+                <button class="btn btn-primary"><span aria-hidden="true">&#43;</span> With icon</button>
+              </div>
+              <button class="btn btn-primary btn-block">Block button</button>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;button class="btn"&gt;Default&lt;/button&gt;
+&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-danger btn-sm"&gt;Danger, small&lt;/button&gt;
+&lt;button class="btn btn-icon" aria-label="Settings"&gt;&amp;#9881;&lt;/button&gt;
+&lt;div class="btn-group"&gt;...buttons...&lt;/div&gt;
+&lt;button class="btn btn-primary btn-block"&gt;Block&lt;/button&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- cards ------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Cards</h2>
+          <p class="doc-text">
+            <code>.card</code> is any panel. A <code>.card-header</code> holds the
+            uppercase <code>.card-title</code> and optional <code>.card-actions</code>;
+            <code>.card-body</code> gives content vertical rhythm. Add
+            <code>.card--flush</code> when the card holds a table or split pane,
+            <code>.card--scroll</code> to scroll inside instead of the page.
+            <code>.card-success|warning|danger|info|accent</code> highlight a card
+            with a coloured border and a faint tint of the same hue.
+          </p>
+          <p class="doc-text">
+            Cards never nest. A <code>.card</code> inside a
+            <code>.card-body</code> doubles the frame, the padding and the shadow
+            and says nothing extra - split the card body into sections, or put the
+            parts side by side with a <code>.page-split</code>. That is why card
+            demos here render on the page canvas only.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-header">
+                    <span class="card-title">Usage <span class="badge info">7d</span></span>
+                    <div class="card-actions">
+                      <button class="btn btn-sm">Details</button>
+                      <button class="card-toggle" aria-expanded="true" aria-label="Collapse">&#9662;</button>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row"><span class="stat-value stat-value--compact">2.4M</span><span class="muted">tokens</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+                  </div>
+                </div>
+                <div class="card collapsed">
+                  <div class="card-header">
+                    <span class="card-title">Collapsed</span>
+                    <button class="card-toggle" aria-expanded="false" aria-label="Expand">&#9662;</button>
+                  </div>
+                  <div class="card-body"><p class="doc-text">Hidden while collapsed.</p></div>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="card"><div class="card-body">One</div></div>
+                <div class="card"><div class="card-body">Two</div></div>
+                <div class="card"><div class="card-body">Three</div></div>
+              </div>
+              <div class="grid-auto">
+                <div class="card card-success"><div class="card-body">Healthy</div></div>
+                <div class="card card-warning"><div class="card-body">Degraded</div></div>
+                <div class="card card-danger"><div class="card-body">Failed</div></div>
+                <div class="card card-info"><div class="card-body">In progress</div></div>
+                <div class="card card-accent"><div class="card-body">Active</div></div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="card"&gt;
+  &lt;div class="card-header"&gt;
+    &lt;span class="card-title"&gt;Usage &lt;span class="badge info"&gt;7d&lt;/span&gt;&lt;/span&gt;
+    &lt;div class="card-actions"&gt;
+      &lt;button class="btn btn-sm"&gt;Details&lt;/button&gt;
+      &lt;button class="card-toggle" aria-expanded="true"&gt;&amp;#9662;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="grid-2"&gt;...cards...&lt;/div&gt;
+&lt;div class="grid-3"&gt;...cards...&lt;/div&gt;
+&lt;div class="grid-auto"&gt;...auto-fill cards, min 16rem...&lt;/div&gt;
+
+&lt;div class="card card-success"&gt;...&lt;/div&gt;   &lt;!-- healthy --&gt;
+&lt;div class="card card-warning"&gt;...&lt;/div&gt;   &lt;!-- degraded --&gt;
+&lt;div class="card card-danger"&gt;...&lt;/div&gt;    &lt;!-- failed --&gt;
+&lt;div class="card card-info"&gt;...&lt;/div&gt;      &lt;!-- in progress --&gt;
+&lt;div class="card card-accent"&gt;...&lt;/div&gt;    &lt;!-- active --&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- stats ------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Stats, progress and detail rows</h2>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="stat-grid">
+                <div><div class="stat-value">1 284</div><div class="stat-label">requests</div></div>
+                <div><div class="stat-value">98.2%</div><div class="stat-label">success rate</div></div>
+              </div>
+              <div>
+                <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+                <div class="stat-label">72% of quota</div>
+              </div>
+              <div class="progress-bar progress-bar--thin"><div class="progress-fill progress-fill--warning" style="width:88%"></div></div>
+              <div>
+                <div class="detail-row"><span class="detail-key">Region</span><span class="detail-val">eu-north-1</span></div>
+                <div class="detail-row"><span class="detail-key">Uptime</span><span class="detail-val">31d 4h</span></div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="stat-value"&gt;1 284&lt;/div&gt;&lt;div class="stat-label"&gt;requests&lt;/div&gt;
+&lt;div class="progress-bar"&gt;&lt;div class="progress-fill" style="width:72%"&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class="detail-row"&gt;&lt;span class="detail-key"&gt;Region&lt;/span&gt;&lt;span class="detail-val"&gt;eu-north-1&lt;/span&gt;&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- table ------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Responsive data table</h2>
+          <p class="doc-text">
+            <code>.toolbar</code> is the light controls row above a panel or list -
+            search left, actions right - and <code>.input--sm</code> the compact
+            field that matches <code>.btn-sm</code>. <code>.table-toolbar</code> is
+            the table-sized variant with labelled fields.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="toolbar">
+                <input class="input input--sm grow" type="search" placeholder="Search.." aria-label="Search rows">
+                <span class="muted">12 rows</span>
+                <span class="toolbar-end"><button class="btn btn-sm btn-ghost">Refresh</button></span>
+              </div>
+            </div>
+          </div>
+          <p class="doc-text">
+            Wrap the table in <code>.table-responsive</code>. Give every data cell a
+            <code>data-label</code>: below 768px the header row is hidden and each
+            row becomes a card where the label is rendered from the attribute.
+            Narrow the browser (or the phone demo in Chrome) to see it collapse.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Name</th><th>State</th><th>Schedule</th><th class="data-table-actions">Actions</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Name">nightly-backup</td>
+                      <td data-label="State"><span class="badge success">enabled</span></td>
+                      <td data-label="Schedule" class="mono">0 3 * * *</td>
+                      <td data-label="Actions" class="data-table-actions">
+                        <button class="btn btn-sm">Run</button><button class="btn btn-sm btn-danger">Stop</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td data-label="Name">digest-mailer</td>
+                      <td data-label="State"><span class="badge">disabled</span></td>
+                      <td data-label="Schedule" class="mono">0 8 * * 1</td>
+                      <td data-label="Actions" class="data-table-actions">
+                        <button class="btn btn-sm">Run</button><button class="btn btn-sm btn-danger">Stop</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="table-responsive"&gt;
+  &lt;table class="data-table"&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th class="data-table-actions"&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td data-label="Name"&gt;nightly-backup&lt;/td&gt;
+        &lt;td data-label="Actions" class="data-table-actions"&gt;
+          &lt;button class="btn btn-sm"&gt;Run&lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+
+          <div class="demo">
+            <div class="demo-body">
+              <div class="table-toolbar">
+                <div class="table-filters">
+                  <label class="field">
+                    <span class="field-label">State</span>
+                    <select class="select">
+                      <option>Any</option>
+                      <option>enabled</option>
+                      <option>disabled</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Owner</span>
+                    <input class="input" placeholder="team or person">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Name</span>
+                    <input class="input" placeholder="starts with">
+                  </label>
+                </div>
+                <div class="table-toolbar-end">
+                  <button class="btn btn-sm">Clear</button>
+                  <button class="btn btn-sm btn-primary">Apply</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead><tr><th>Name</th><th>State</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Name">nightly-backup</td>
+                      <td data-label="State"><span class="badge success">enabled</span></td>
+                    </tr>
+                    <tr>
+                      <td data-label="Name">digest-mailer</td>
+                      <td data-label="State"><span class="badge">disabled</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span class="table-count">Showing 1-2 of 24</span>
+                <div class="pagination">
+                  <button class="btn btn-sm" disabled>Previous</button>
+                  <span class="pagination-page">Page 1 of 12</span>
+                  <button class="btn btn-sm">Next</button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="table-toolbar"&gt;
+  &lt;div class="table-filters"&gt;
+    &lt;label class="field"&gt;
+      &lt;span class="field-label"&gt;State&lt;/span&gt;
+      &lt;select class="select"&gt;...&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;label class="field"&gt;
+      &lt;span class="field-label"&gt;Owner&lt;/span&gt;
+      &lt;input class="input"&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="table-toolbar-end"&gt;
+    &lt;button class="btn btn-sm"&gt;Clear&lt;/button&gt;
+    &lt;button class="btn btn-sm btn-primary"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="table-responsive"&gt;...&lt;/div&gt;
+&lt;div class="table-footer"&gt;
+  &lt;span class="table-count"&gt;Showing 1-2 of 24&lt;/span&gt;
+  &lt;div class="pagination"&gt;
+    &lt;button class="btn btn-sm" disabled&gt;Previous&lt;/button&gt;
+    &lt;span class="pagination-page"&gt;Page 1 of 12&lt;/span&gt;
+    &lt;button class="btn btn-sm"&gt;Next&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- forms ------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Forms</h2>
+          <p class="doc-text">
+            <code>.field</code> stacks label, control and hint/error. Controls are
+            <code>.input</code>, <code>.textarea</code> and <code>.select</code>
+            (with its own caret; <code>.select--sm</code> for a toolbar row).
+            Booleans use <code>.toggle</code> (switch) or
+            <code>.checkbox-row</code> (native checkbox).
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="form-section">
+                <div class="field">
+                  <label class="field-label" for="c-name">Display name</label>
+                  <input class="input" id="c-name" value="Nimbus console">
+                  <span class="field-hint">Shown in the header and the page title.</span>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="c-region">Region</label>
+                    <select class="select" id="c-region"><option>eu-north-1</option><option>us-east-1</option></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="c-key">API key</label>
+                    <input class="input" id="c-key" type="password" value="secret">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="c-note">Note</label>
+                  <textarea class="textarea" id="c-note" rows="2">Keep it short.</textarea>
+                  <span class="field-error">This field is required.</span>
+                </div>
+                <div class="row" style="gap:.5rem">
+                  <span class="doc-text">Toolbar picker:</span>
+                  <select class="select select--sm"><option>Last 24h</option><option>Last 7d</option></select>
+                </div>
+                <label class="checkbox-row"><input type="checkbox" checked> Notify on failure</label>
+                <label class="row" style="gap:.5rem">
+                  <span class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></span>
+                  <span class="doc-text">Retry with backoff</span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary">Save</button>
+                <button class="btn">Cancel</button>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="field"&gt;
+  &lt;label class="field-label" for="name"&gt;Display name&lt;/label&gt;
+  &lt;input class="input" id="name"&gt;
+  &lt;span class="field-hint"&gt;Shown in the header.&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="field-row"&gt;
+  &lt;div class="field"&gt;&lt;select class="select"&gt;...&lt;/select&gt;&lt;/div&gt;
+  &lt;div class="field"&gt;&lt;textarea class="textarea"&gt;&lt;/textarea&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;select class="select select--sm"&gt;...&lt;/select&gt;  &lt;!-- toolbar row --&gt;
+
+&lt;label class="checkbox-row"&gt;&lt;input type="checkbox"&gt; Notify&lt;/label&gt;
+
+&lt;label class="toggle"&gt;
+  &lt;input type="checkbox"&gt;&lt;span class="toggle-slider"&gt;&lt;/span&gt;
+&lt;/label&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- dropdown ----------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Dropdown menu</h2>
+          <p class="doc-text">
+            Right aligned by default; <code>.dropdown-menu--left</code> flips it.
+            <code>aurora.js</code> toggles <code>.is-open</code> and closes on
+            outside click or <span class="kbd">Esc</span>. For a menu that must stay
+            open while you tick boxes - column pickers, filters - use the
+            <code>&lt;details class="menu"&gt;</code> below instead: it is a form
+            control, so the last button in this row is it.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row" data-canvas="page">
+              <div class="dropdown">
+                <button class="btn dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+                  Actions <span aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="dropdown-menu">
+                  <span class="dropdown-label">Record</span>
+                  <button class="dropdown-item">Open</button>
+                  <button class="dropdown-item">Duplicate</button>
+                  <div class="dropdown-sep"></div>
+                  <button class="dropdown-item">Delete <span class="badge danger">!</span></button>
+                </div>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-sm dropdown-toggle" data-dropdown-toggle aria-expanded="false">
+                  Filters <span aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu--left">
+                  <button class="dropdown-item is-active">All</button>
+                  <button class="dropdown-item">Running</button>
+                  <button class="dropdown-item">Idle</button>
+                </div>
+              </div>
+              <details class="menu">
+                <summary class="btn btn-sm">Columns <span aria-hidden="true">&#9662;</span></summary>
+                <div class="menu-panel">
+                  <label class="menu-item"><input type="checkbox" checked> Name</label>
+                  <label class="menu-item"><input type="checkbox" checked> State</label>
+                  <label class="menu-item"><input type="checkbox"> Owner</label>
+                  <label class="menu-item"><input type="checkbox"> Schedule</label>
+                </div>
+              </details>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="dropdown"&gt;
+  &lt;button class="btn dropdown-toggle" data-dropdown-toggle aria-expanded="false"&gt;Actions&lt;/button&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;span class="dropdown-label"&gt;Record&lt;/span&gt;
+    &lt;button class="dropdown-item"&gt;Open&lt;/button&gt;
+    &lt;div class="dropdown-sep"&gt;&lt;/div&gt;
+    &lt;button class="dropdown-item"&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- stays open while you tick boxes --&gt;
+&lt;details class="menu menu--right"&gt;
+  &lt;summary class="btn btn-sm"&gt;Columns&lt;/summary&gt;
+  &lt;div class="menu-panel"&gt;
+    &lt;label class="menu-item"&gt;&lt;input type="checkbox" checked&gt; Name&lt;/label&gt;
+    &lt;label class="menu-item"&gt;&lt;input type="checkbox"&gt; Owner&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Typeahead</h2>
+          <p class="doc-text">
+            An input that filters a list as you type. Options are written as
+            <code>.typeahead-option</code> children - the text is the value unless
+            <code>data-value</code> says otherwise - or come from
+            <code>data-typeahead-url</code>, which <code>aurora.js</code> fetches with
+            <code>?q=&lt;query&gt;</code> - rename the parameter with
+            <code>data-typeahead-param</code> - 150 ms after the last keystroke and
+            once <code>data-typeahead-min</code> characters are typed. A spinner
+            fills the menu while the request runs, and starting a new search aborts
+            the one it replaced. Arrow keys move, <span class="kbd">Enter</span>
+            picks, <span class="kbd">Esc</span> closes.
+          </p>
+          <p class="doc-text">
+            <code>data-multi</code> turns picks into removable
+            <code>.typeahead-token</code> chips; clicking a selected option again
+            removes it and <span class="kbd">Backspace</span> removes the last one.
+            <code>data-typeahead-name</code> adds hidden inputs for form posts, and
+            every change fires <code>typeahead:change</code> with
+            <code>detail.values</code> / <code>detail.labels</code>. The remote
+            variant below loads <code>assets/typeahead-demo.json</code>;
+            <code>.typeahead--sm</code> is the compact toolbar picker.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row">
+              <div class="field" style="min-width:13rem">
+                <span class="field-label">Single, options inline</span>
+                <div class="typeahead" data-typeahead>
+                  <div class="typeahead-control">
+                    <input class="typeahead-input" placeholder="Job name" aria-label="Job name">
+                  </div>
+                  <div class="typeahead-menu" role="listbox">
+                    <button type="button" class="typeahead-option">nightly-backup</button>
+                    <button type="button" class="typeahead-option">digest-mailer</button>
+                    <button type="button" class="typeahead-option">metrics-collector</button>
+                    <button type="button" class="typeahead-option">log-rotator</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="min-width:11rem">
+                <span class="field-label">Small (<code>.typeahead--sm</code>)</span>
+                <div class="typeahead typeahead--sm" data-typeahead>
+                  <div class="typeahead-control">
+                    <input class="typeahead-input" placeholder="Model" aria-label="Model">
+                  </div>
+                  <div class="typeahead-menu" role="listbox">
+                    <button type="button" class="typeahead-option" data-value="p/glm">
+                      glm-5.3-flash<span class="typeahead-option-hint">provider</span>
+                    </button>
+                    <button type="button" class="typeahead-option" data-value="p/mimo">
+                      mimo-v2.3<span class="typeahead-option-hint">provider</span>
+                    </button>
+                    <button type="button" class="typeahead-option" data-value="p/long">
+                      a-very-long-model-name-that-wraps-in-a-small-picker<span class="typeahead-option-hint">provider</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="min-width:16rem">
+                <span class="field-label">Multi, loaded from a URL</span>
+                <div class="typeahead" data-typeahead data-multi data-typeahead-name="jobs"
+                     data-typeahead-min="1" data-typeahead-url="assets/typeahead-demo.json">
+                  <div class="typeahead-control">
+                    <input class="typeahead-input" placeholder="Add jobs" aria-label="Add jobs">
+                  </div>
+                  <div class="typeahead-menu" role="listbox"></div>
+                </div>
+                <span class="field-hint">GET assets/typeahead-demo.json?q=...</span>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="typeahead" data-typeahead&gt;
+  &lt;div class="typeahead-control"&gt;
+    &lt;input class="typeahead-input" placeholder="Job name"&gt;
+  &lt;/div&gt;
+  &lt;div class="typeahead-menu" role="listbox"&gt;
+    &lt;button type="button" class="typeahead-option"&gt;nightly-backup&lt;/button&gt;
+    &lt;button type="button" class="typeahead-option" data-value="42"&gt;digest-mailer&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- multi, options fetched --&gt;
+&lt;div class="typeahead" data-typeahead data-multi
+     data-typeahead-name="jobs" data-typeahead-min="1"
+     data-typeahead-url="/api/jobs"&gt;
+  &lt;div class="typeahead-control"&gt;&lt;input class="typeahead-input"&gt;&lt;/div&gt;
+  &lt;div class="typeahead-menu" role="listbox"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  el.addEventListener('typeahead:change', (e) =&gt; console.log(e.detail.values));
+  aurora.typeaheadLoad('/api/jobs', { query: 'api' });   // [{value, label}]
+&lt;/script&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- tabs --------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Tabs</h2>
+          <p class="doc-text">
+            In-content tabs (the primary nav in the chrome has its own
+            <code>.chrome-tab</code>). <code>.tabs--pills</code> is the boxed variant.
+            With <code>data-tabs</code>, <code>aurora.js</code> moves the active state.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="tabs" data-tabs role="tablist">
+                <button class="tab is-active" aria-selected="true">Info</button>
+                <button class="tab" aria-selected="false">Chart</button>
+                <button class="tab" aria-selected="false">Configuration</button>
+              </div>
+              <div class="tabs tabs--pills" data-tabs>
+                <button class="tab is-active">All</button>
+                <button class="tab">Warnings <span class="badge warning">2</span></button>
+                <button class="tab">Errors</button>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="tabs" data-tabs&gt;
+  &lt;button class="tab is-active" aria-selected="true"&gt;Info&lt;/button&gt;
+  &lt;button class="tab" aria-selected="false"&gt;Chart&lt;/button&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- lists -------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Lists</h2>
+          <p class="doc-text">
+            <code>.list</code> for read-only rows - title, optional meta line and
+            optional actions; add <code>.is-active</code> or
+            <code>aria-selected="true"</code> to mark the current row.
+            <code>.sortable-list</code> is the editable version: drag handle, input
+            and remove button.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="stack-lg">
+                <div class="stack">
+                  <div class="eyebrow">plain</div>
+                  <ul class="list">
+                    <li class="list-item">
+                      <span class="list-item-main">
+                        <span class="list-item-title">Nightly backup</span>
+                        <span class="list-item-meta">02:00 &middot; finished in 14 min</span>
+                      </span>
+                    </li>
+                    <li class="list-item">
+                      <span class="list-item-main">
+                        <span class="list-item-title">Search index rebuild</span>
+                        <span class="list-item-meta">03:30 &middot; finished in 41 min</span>
+                      </span>
+                    </li>
+                    <li class="list-item">
+                      <span class="list-item-main">
+                        <span class="list-item-title">Log rotation</span>
+                        <span class="list-item-meta">04:00 &middot; finished in 2 min</span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stack">
+                  <div class="eyebrow">status and actions</div>
+                  <ul class="list">
+                    <li class="list-item" aria-selected="true">
+                      <span class="connection-dot dot-green"></span>
+                      <span class="list-item-main">
+                        <span class="list-item-title">api-gateway</span>
+                        <span class="list-item-meta">running &middot; 4 workers &middot; 4m</span>
+                      </span>
+                      <span class="list-item-actions"><button class="btn btn-sm">Open</button></span>
+                    </li>
+                    <li class="list-item">
+                      <span class="connection-dot dot-yellow"></span>
+                      <span class="list-item-main">
+                        <span class="list-item-title">search-index</span>
+                        <span class="list-item-meta">degraded &middot; 2 workers &middot; 12m</span>
+                      </span>
+                      <span class="list-item-actions"><button class="btn btn-sm">Open</button></span>
+                    </li>
+                    <li class="list-item">
+                      <span class="connection-dot dot-red"></span>
+                      <span class="list-item-main">
+                        <span class="list-item-title">billing-worker</span>
+                        <span class="list-item-meta">stopped &middot; 0 workers &middot; 1h</span>
+                      </span>
+                      <span class="list-item-actions"><button class="btn btn-sm">Restart</button></span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stack">
+                  <div class="eyebrow">row as a control, and a stacked row</div>
+                  <ul class="list">
+                    <li>
+                      <button type="button" class="list-item">
+                        <span class="connection-dot dot-green"></span>
+                        <span class="list-item-title grow">pi-9router-ext</span>
+                        <span class="list-item-actions">
+                          <span class="badge success">Connected</span>
+                          <i class="fa-solid fa-chevron-right faint" aria-hidden="true"></i>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="list-item list-item--stack">
+                      <button type="button" class="list-item-main">
+                        <span class="row">
+                          <span class="badge warning">modified</span>
+                          <span class="mono muted truncate">edit</span>
+                          <span class="list-item-meta row-end">14:02</span>
+                        </span>
+                      </button>
+                      <div class="pre">- old line
++ new line</div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="stack">
+                  <div class="eyebrow">editable</div>
+                  <div class="sortable-list">
+                    <div class="sortable-list-item">
+                      <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                      <input class="sortable-list-input" value="workdirs/one">
+                      <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                    </div>
+                    <div class="sortable-list-item">
+                      <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                      <input class="sortable-list-input" value="workdirs/two">
+                      <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                    </div>
+                    <div class="sortable-list-item">
+                      <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                      <input class="sortable-list-input" value="workdirs/three">
+                      <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                    </div>
+                    <div class="sortable-list-item">
+                      <span class="sortable-list-drag-handle" aria-hidden="true">&#8942;&#8942;</span>
+                      <input class="sortable-list-input" value="assets/build">
+                      <button class="sortable-list-remove" aria-label="Remove">&times;</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;!-- plain: title and meta only --&gt;
+&lt;ul class="list"&gt;
+  &lt;li class="list-item"&gt;
+    &lt;span class="list-item-main"&gt;
+      &lt;span class="list-item-title"&gt;Nightly backup&lt;/span&gt;
+      &lt;span class="list-item-meta"&gt;02:00 &amp;middot; 14 min&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- status dot, actions, current row --&gt;
+&lt;li class="list-item" aria-selected="true"&gt;
+  &lt;span class="connection-dot dot-green"&gt;&lt;/span&gt;
+  &lt;span class="list-item-main"&gt;...&lt;/span&gt;
+  &lt;span class="list-item-actions"&gt;&lt;button class="btn btn-sm"&gt;Open&lt;/button&gt;&lt;/span&gt;
+&lt;/li&gt;
+
+&lt;!-- editable rows --&gt;
+&lt;div class="sortable-list"&gt;
+  &lt;div class="sortable-list-item"&gt;
+    &lt;span class="sortable-list-drag-handle"&gt;&amp;#8942;&amp;#8942;&lt;/span&gt;
+    &lt;input class="sortable-list-input" value="workdirs/one"&gt;
+    &lt;button class="sortable-list-remove"&gt;&amp;times;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- modal -------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Toast</h2>
+          <p class="doc-text">
+            Transient feedback, fixed to the bottom-right corner. Call
+            <code>aurora.toast('Saved', { variant: 'success' })</code>: the first
+            call creates the <code>.toast-stack</code> (with
+            <code>aria-live="polite"</code>) and every toast fades out after
+            <code>timeout</code> ms, or stays until dismissed with
+            <code>timeout: 0</code>. Each toast carries a close button. A toast
+            takes the same anatomy as an alert - severity icon, title, body - and
+            the icon follows <code>variant</code>. The stack never blocks the page
+            underneath - only the toasts themselves take clicks.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row" data-canvas="page">
+              <button class="btn btn-sm" data-demo-toast="success">Success</button>
+              <button class="btn btn-sm" data-demo-toast="danger">Danger</button>
+              <button class="btn btn-sm" data-demo-toast="warning">Warning</button>
+              <button class="btn btn-sm" data-demo-toast="info">Info</button>
+              <button class="btn btn-sm" data-demo-toast="sticky">Sticky</button>
+            </div>
+            <div class="demo-code">
+<pre class="pre">aurora.toast('Backup complete', { variant: 'success', title: 'Job saved' });
+aurora.toast('Kept until dismissed.', { variant: 'info', timeout: 0 });
+aurora.toast('Syncing 1 204 of 3 000', { icon: false });   // no icon</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Timeline</h2>
+          <p class="doc-text">
+            An ordered event history: <code>.timeline</code>,
+            <code>.timeline-item</code> (with the same colour names as everything
+            else), a <code>.timeline-head</code> carrying title and time, and an
+            optional <code>.timeline-body</code>. The dot is a pseudo element and the
+            connector is drawn down to the next item, so the markup stays a plain
+            list.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <ol class="timeline">
+                <li class="timeline-item success">
+                  <div class="timeline-head">
+                    <span class="timeline-title">Acknowledged</span>
+                    <span class="timeline-time">12:04</span>
+                  </div>
+                  <p class="timeline-body">ops&#64;example - "on it, rolling back the release".</p>
+                </li>
+                <li class="timeline-item warning">
+                  <div class="timeline-head">
+                    <span class="timeline-title">Rule matched</span>
+                    <span class="timeline-time">12:01</span>
+                  </div>
+                  <p class="timeline-body">cpu &gt; 90% for 5m on api-gateway-3.</p>
+                </li>
+                <li class="timeline-item info">
+                  <div class="timeline-head">
+                    <span class="timeline-title">Event received</span>
+                    <span class="timeline-time">12:00</span>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">Resolved</span>
+                    <span class="timeline-time">12:41</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;ol class="timeline"&gt;
+  &lt;li class="timeline-item success"&gt;
+    &lt;div class="timeline-head"&gt;
+      &lt;span class="timeline-title"&gt;Acknowledged&lt;/span&gt;
+      &lt;span class="timeline-time"&gt;12:04&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="timeline-body"&gt;ops&#64;example - on it.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Breadcrumbs</h2>
+          <p class="doc-text">
+            <code>.crumbs</code> is a plain row of links with a slash between them;
+            mark the last one <code>aria-current="page"</code>. In the chrome it sits
+            in the context row, above the title or in place of the description.
+          </p>
+          <div class="demo">
+            <div class="demo-body">
+              <nav class="crumbs" aria-label="Breadcrumb">
+                <a href="#">repositories</a>
+                <a href="#">maven-central</a>
+                <a href="#">org.example</a>
+                <span aria-current="page">lib 1.4.2</span>
+              </nav>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;nav class="crumbs" aria-label="Breadcrumb"&gt;
+  &lt;a href="/repositories"&gt;repositories&lt;/a&gt;
+  &lt;a href="/docs"&gt;markdown docs&lt;/a&gt;
+  &lt;span aria-current="page"&gt;chrome&lt;/span&gt;
+&lt;/nav&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Modal dialog</h2>
+          <p class="doc-text">
+            <code>.modal-overlay.open</code> shows the dialog. Sizes:
+            <code>.modal-sm</code>, <code>.modal-lg</code>, <code>.modal-xl</code>.
+            Open from anywhere with <code>data-modal-open="&lt;id&gt;"</code>.
+          </p>
+          <div class="demo">
+            <div class="demo-body demo-body--row" data-canvas="page">
+              <button class="btn btn-primary" data-modal-open="demo-modal">Open dialog</button>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;button class="btn btn-primary" data-modal-open="my-modal"&gt;Open&lt;/button&gt;
+
+&lt;div class="modal-overlay" id="my-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h3&gt;Delete job&lt;/h3&gt;
+      &lt;button class="modal-close" data-modal-close aria-label="Close"&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;...&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;
+      &lt;button class="btn" data-modal-close&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-danger"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- chips / alerts ------------------------------------------------------ -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Chips and alerts</h2>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="chip-list">
+                <span class="chip">react <button class="chip-x" aria-label="Remove">&times;</button></span>
+                <span class="chip">sass <button class="chip-x" aria-label="Remove">&times;</button></span>
+                <span class="chip">+ add</span>
+              </div>
+              <div class="alert success">Settings saved.</div>
+              <div class="alert danger">
+                <span class="alert-icon" data-icon="danger" aria-hidden="true"></span>
+                <div class="alert-body">
+                  <span class="alert-title">Provider unreachable</span>
+                  Webhook delivery failed three times. Retrying in 30 s.
+                </div>
+              </div>
+              <div class="alert warning">
+                <span class="alert-icon" data-icon="warning" aria-hidden="true"></span>
+                <div class="alert-body">
+                  <span class="alert-title">Token expires tomorrow</span>
+                  Rotate the API token or deliveries start failing at 09:00.
+                </div>
+              </div>
+              <div class="alert info">
+                <span class="alert-icon" data-icon="info" aria-hidden="true"></span>
+                <div class="alert-body">
+                  <span class="alert-title">Three tasks are waiting</span>
+                  The queue is paused; resume it to run them now.
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;span class="chip"&gt;react &lt;button class="chip-x"&gt;&amp;times;&lt;/button&gt;&lt;/span&gt;
+
+&lt;div class="alert success"&gt;Settings saved.&lt;/div&gt;
+
+&lt;div class="alert danger"&gt;
+  &lt;span class="alert-icon" data-icon="danger"&gt;&lt;/span&gt;
+  &lt;div class="alert-body"&gt;
+    &lt;span class="alert-title"&gt;Provider unreachable&lt;/span&gt;
+    Webhook delivery failed three times.
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- misc --------------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Small pieces</h2>
+          <div class="demo">
+            <div class="demo-body">
+              <div class="doc-row">
+                <span class="spinner"></span>
+                <span class="spinner spinner--lg"></span>
+                <span class="tooltip-host" data-tooltip="Appears on hover and focus">hover me</span>
+                <span class="divider" style="height:1.5rem"></span>
+                <span class="kbd">Esc</span>
+                <code>npm run build</code>
+                <span class="badge">v0.1.0</span>
+              </div>
+              <div class="doc-row">
+                <span class="text-default">default</span>
+                <span class="text-muted">muted</span>
+                <span class="text-faint">faint</span>
+                <span class="text-success">success</span>
+                <span class="text-danger">danger</span>
+                <span class="text-warning">warning</span>
+                <span class="text-info">info</span>
+                <span class="text-live">live</span>
+              </div>
+              <div class="doc-row">
+                <span class="bg-default" style="padding:.35rem .55rem">default</span>
+                <span class="bg-success" style="padding:.35rem .55rem">success</span>
+                <span class="bg-danger" style="padding:.35rem .55rem">danger</span>
+                <span class="bg-warning" style="padding:.35rem .55rem">warning</span>
+                <span class="bg-info" style="padding:.35rem .55rem">info</span>
+                <span class="bg-live" style="padding:.35rem .55rem">live</span>
+              </div>
+              <div class="doc-row">
+                <span class="border-default" style="padding:.35rem .55rem">default</span>
+                <span class="border-success" style="padding:.35rem .55rem">success</span>
+                <span class="border-danger" style="padding:.35rem .55rem">danger</span>
+                <span class="border-warning" style="padding:.35rem .55rem">warning</span>
+                <span class="border-info" style="padding:.35rem .55rem">info</span>
+                <span class="border-live" style="padding:.35rem .55rem">live</span>
+              </div>
+              <pre class="pre">line one
+line two</pre>
+              <div class="empty">Nothing here yet.</div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;span class="spinner"&gt;&lt;/span&gt;
+&lt;span class="tooltip-host" data-tooltip="Appears on hover"&gt;hover me&lt;/span&gt;
+&lt;span class="divider"&gt;&lt;/span&gt;
+&lt;span class="kbd"&gt;Esc&lt;/span&gt;
+&lt;pre class="pre"&gt;...&lt;/pre&gt;
+&lt;div class="empty"&gt;Nothing here yet.&lt;/div&gt;
+
+&lt;span class="text-success"&gt;ok&lt;/span&gt;   &lt;!-- also -muted, -faint, -default, -danger, -warning, -info, -live --&gt;
+
+&lt;span class="bg-success"&gt;ok&lt;/span&gt;     &lt;!-- tint + the matching text colour, same names --&gt;
+
+&lt;div class="border-success"&gt;...&lt;/div&gt;   &lt;!-- also -danger, -warning, -info, -live, -default --&gt;</pre>
+            </div>
+          </div>
+          <p class="doc-text">
+            Utilities: <code>.row</code>, <code>.stack</code>, <code>.stack-lg</code>,
+            <code>.grow</code>, <code>.truncate</code>, <code>.mono</code>,
+            <code>.muted</code>, <code>.faint</code>, <code>.eyebrow</code>,
+            <code>.visually-hidden</code>. Colour utilities use the same names for
+            text (<code>.text-default|muted|faint|success|danger|warning|info|live</code>),
+            background (<code>.bg-...</code> - the state tint *and* its text colour,
+            so the element is readable on its own) and borders
+            (<code>.border-...</code> - 1px solid; <code>live</code> is the amber
+            token).
+          </p>
+        </section>
+
+        <!-- reference ---------------------------------------------------------- -->
+        <section class="doc-section">
+          <h2 class="doc-h2">Class reference</h2>
+          <div class="table-responsive">
+            <table class="data-table class-table">
+              <thead><tr><th>Class</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Class"><code>.badge</code> + <code>.success|danger|warning|info|pulse</code></td><td data-label="Role">Pill label; colour from <code>--badge-bg|-border|-fg</code>.</td></tr>
+                <tr><td data-label="Class"><code>.connection-dot</code> + <code>.dot-*</code></td><td data-label="Role">State dot.</td></tr>
+                <tr><td data-label="Class"><code>.status-badge</code> + <code>.status-*</code></td><td data-label="Role">Dot + label pill; colour from <code>--status-bg|-border|-fg</code>.</td></tr>
+                <tr><td data-label="Class"><code>.btn</code> + <code>.btn-primary|success|info|danger|warning|ghost</code></td><td data-label="Role">Button variants.</td></tr>
+                <tr><td data-label="Class"><code>.text-default|muted|faint|success|danger|warning|info|live</code></td><td data-label="Role">Text colour.</td></tr>
+                <tr><td data-label="Class"><code>.bg-default|success|danger|warning|info|live</code></td><td data-label="Role">Background tint + matching text colour.</td></tr>
+                <tr><td data-label="Class"><code>.border-default|success|danger|warning|info|live</code></td><td data-label="Role">Border colour on any element.</td></tr>
+                <tr><td data-label="Class"><code>.btn-sm|btn-lg|btn-block|btn-icon</code></td><td data-label="Role">Button sizes and shapes.</td></tr>
+                <tr><td data-label="Class"><code>.btn-group</code> (<code>--vertical</code>)</td><td data-label="Role">Button row / stack.</td></tr>
+                <tr><td data-label="Class"><code>.card</code>, <code>.card-header</code>, <code>.card-title</code>, <code>.card-actions</code>, <code>.card-body</code>, <code>.card-toggle</code></td><td data-label="Role">Card anatomy; <code>.collapsed</code> hides the body.</td></tr>
+                <tr><td data-label="Class"><code>.card-success|warning|danger|info|accent</code></td><td data-label="Role">State highlight: coloured border plus a faint tint.</td></tr>
+                <tr><td data-label="Class"><code>.cards-column</code>, <code>.grid-2</code>, <code>.grid-3</code>, <code>.grid-auto</code></td><td data-label="Role">Card layouts.</td></tr>
+                <tr><td data-label="Class"><code>.stat-value</code>, <code>.stat-label</code>, <code>.stat-grid</code></td><td data-label="Role">Big numbers.</td></tr>
+                <tr><td data-label="Class"><code>.progress-bar</code>, <code>.progress-fill</code></td><td data-label="Role">Progress meter.</td></tr>
+                <tr><td data-label="Class"><code>.table-responsive</code>, <code>.data-table</code>, <code>.data-table-actions</code></td><td data-label="Role">Record table with mobile card collapse.</td></tr>
+                <tr><td data-label="Class"><code>.field</code>, <code>.field-label</code>, <code>.field-hint</code>, <code>.field-error</code>, <code>.field-row</code></td><td data-label="Role">Form field wrapper.</td></tr>
+                <tr><td data-label="Class"><code>.input</code>, <code>.textarea</code>, <code>.select</code></td><td data-label="Role">Text controls.</td></tr>
+                <tr><td data-label="Class"><code>.toggle</code> + <code>.toggle-slider</code>, <code>.checkbox-row</code></td><td data-label="Role">Switch and checkbox.</td></tr>
+                <tr><td data-label="Class"><code>.form-section</code>, <code>.form-actions</code></td><td data-label="Role">Form sections and action row.</td></tr>
+                <tr><td data-label="Class"><code>.dropdown</code>, <code>.dropdown-toggle</code>, <code>.dropdown-menu</code>, <code>.dropdown-item</code>, <code>.dropdown-sep</code>, <code>.dropdown-label</code></td><td data-label="Role">Menu.</td></tr>
+                <tr><td data-label="Class"><code>.tabs</code>, <code>.tab</code> (<code>.tabs--pills</code>)</td><td data-label="Role">Tab bar.</td></tr>
+                <tr><td data-label="Class"><code>.list</code>, <code>.list-item*</code>, <code>.sortable-list*</code></td><td data-label="Role">Lists.</td></tr>
+                <tr><td data-label="Class"><code>.modal-overlay</code>, <code>.modal</code>, <code>.modal-header</code>, <code>.modal-body</code>, <code>.modal-footer</code>, <code>.modal-close</code></td><td data-label="Role">Dialog.</td></tr>
+                <tr><td data-label="Class"><code>.chip</code>, <code>.chip-x</code>, <code>.chip-list</code></td><td data-label="Role">Tags.</td></tr>
+                <tr><td data-label="Class"><code>.alert</code> + variant</td><td data-label="Role">Inline message; add <code>.alert-icon</code> + <code>.alert-body</code>/<code>.alert-title</code> for the full anatomy.</td></tr>
+                <tr><td data-label="Class"><code>.toast-stack</code>, <code>.toast</code></td><td data-label="Role">Transient message from <code>aurora.toast()</code>, same anatomy.</td></tr>
+                <tr><td data-label="Class"><code>.empty</code>, <code>.spinner</code>, <code>.loading-block</code></td><td data-label="Role">Empty and loading states.</td></tr>
+                <tr><td data-label="Class"><code>.code</code>, <code>.pre</code>, <code>.kbd</code>, <code>.divider</code>, <code>.tooltip-host</code></td><td data-label="Role">Text and helpers.</td></tr>
+                <tr><td data-label="Class"><code>.detail-row</code>, <code>.detail-key</code>, <code>.detail-val</code></td><td data-label="Role">Key/value rows.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>aurora 0.1.0</span>
+      <span class="chrome-footer-end">one css file &middot; one small script &middot; four themes</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+
+  <!-- demo dialog -->
+  <div class="modal-overlay" id="demo-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Delete job</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="doc-text">This removes the job and its history. It cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-modal-close>Cancel</button>
+        <button class="btn btn-danger" data-modal-close>Delete</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

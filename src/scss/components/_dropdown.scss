@@ -1,0 +1,138 @@
+// aurora - dropdown menus.
+// <div class="dropdown"><button data-dropdown-toggle>…</button>
+//   <div class="dropdown-menu">…</div></div>
+// .is-open on .dropdown shows the menu; chrome.js handles toggling and
+// outside clicks. Menus right-align by default, .dropdown-menu--left flips.
+.dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: var(--a-z-dropdown);
+  min-width: 9rem;
+  padding: 0.25rem;
+  flex-direction: column;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius);
+  box-shadow: 0 4px 16px var(--c-overlay-2);
+}
+
+.dropdown.is-open > .dropdown-menu { display: flex; }
+
+.dropdown-menu--left { right: auto; left: 0; }
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: var(--a-radius-sm);
+  background: none;
+  color: var(--c-muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { background: var(--c-surface-3); color: var(--c-text-muted); }
+
+  &[aria-current='page'], &.is-active {
+    background: var(--c-border);
+    color: var(--c-text);
+  }
+
+  .badge { margin-left: auto; }
+}
+
+.dropdown-sep {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--c-border);
+}
+
+.dropdown-label {
+  padding: 0.35rem 0.6rem 0.2rem;
+  font-size: var(--a-fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-text-dimmest);
+}
+
+// -- <details> menu -------------------------------------------------------------
+// A menu that stays open while its contents are used (checkbox lists, column
+// pickers, filters). .dropdown closes on the next click, which is wrong for
+// form controls; this one is CSS-only and is closed from aurora.js on an outside
+// click or Escape.
+// <details class="menu"><summary class="btn">Columns</summary>
+//   <div class="menu-panel"><label class="menu-item"><input type="checkbox">…</label></div>
+// </details>
+.menu {
+  position: relative;
+  display: inline-block;
+
+  > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  &[open] > summary { color: var(--c-text); }
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: var(--a-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 10rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.35rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius);
+  box-shadow: 0 4px 16px var(--c-overlay-2);
+  font-size: 0.75rem;
+}
+
+.menu--right > .menu-panel { left: auto; right: 0; }
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--a-radius-sm);
+  color: var(--c-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { background: var(--c-surface-3); color: var(--c-text-muted); }
+
+  input { margin: 0; accent-color: var(--c-accent); }
+}

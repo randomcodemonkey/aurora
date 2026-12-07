@@ -1,0 +1,1009 @@
+// aurora - chrome (application frame).
+// Rows: header / context / primary nav / content / footer.
+//   .chrome            primary nav as tabs (default)
+//   .chrome--sidebar   primary nav as a full-height rail; the context sits on
+//                      top of the rail instead of getting its own row
+// Below 768px both modes move header, context and nav into one drawer.
+// The rows are separated by small margins, not borders: the page image shows
+// through the gaps. All bar backgrounds are theme variables.
+
+@use '../tokens' as *;
+
+$bp-mobile: 768px;
+// The login page turns into its mobile sheet earlier than the rest of the UI:
+// a centred 20rem box still reads well past 768px.
+$bp-login: 600px;
+
+.chrome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'header'
+    'context'
+    'nav'
+    'main'
+    'footer';
+  // The frame is at least the viewport tall; the whole page scrolls, so the
+  // footer sits at the end of the document instead of being pinned. Opt into
+  // a pinned header with .chrome--sticky-header.
+  min-height: 100dvh;
+  background: transparent;
+  color: var(--c-text-2);
+}
+
+// Pinned frame: for apps that own an inner scroll area (a chat log with a fixed
+// input, a split view). The frame is exactly the viewport and neither it nor the
+// sheet scroll - the app's own region inside the sheet does.
+// Height comes from the `html`/`body` percentage chain, never from a viewport
+// unit: iOS reports 100dvh (and positions fixed boxes) inside the safe area, so
+// a frame sized that way stops short of the screen edge and leaves a band.
+// Every element between body and the frame must be full height as well, and the
+// document must not ask for viewport-fit=cover - with cover iOS lifts the page
+// under the status bar but keeps the height, so the bottom edge is lost.
+.chrome--pinned {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  .chrome-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+// Wrappers only exist so the drawer can stack the bars, and so the sidebar
+// can hold the context and the nav together.
+.chrome-top { display: contents; }
+.chrome-nav-region { display: contents; }
+
+// -- Header --------------------------------------------------------------------
+.chrome-header {
+  grid-area: header;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  min-height: var(--a-header-height);
+  padding: 0 var(--a-space-3);
+  background: var(--c-header-bg); // transparent by default
+  border: 0;
+}
+
+.chrome-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  min-width: 0;
+  margin-right: var(--a-space-2);
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: var(--a-fs-lg);
+  font-weight: 600;
+}
+
+.chrome-logo {
+  display: block;
+  height: 1.4rem;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.chrome-brand-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Optional secondary line under the brand text.
+.chrome-brand-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--a-fs-sm);
+  font-weight: 400;
+  color: var(--c-text-ghost-2);
+}
+
+.chrome-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-1);
+  margin-left: auto; // actions end, brand start
+  min-height: var(--a-header-height);
+}
+
+// One header / context item: a compact button (link, menu toggle, icon button).
+.chrome-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a-space-1);
+  min-height: 1.9rem;
+  padding: 0.25rem 0.65rem;
+  // A control centres its line box, not the ink inside it: the inherited 1.5
+  // leading leaves a label without descenders ~1px above the middle.
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--a-radius-sm);
+  background: var(--c-hover-tint-2); // slightly translucent over the page image
+  color: var(--c-text-muted);
+  font-family: inherit;
+  font-size: var(--a-fs-lg);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none; // links in the header never get an underline
+  cursor: pointer;
+  transition: background var(--a-transition), color var(--a-transition),
+    border-color var(--a-transition);
+
+  &:hover:not(:disabled),
+  &:focus-visible { background: var(--c-hover-tint-3); color: var(--c-text); }
+
+  &[aria-current='page'], &.is-active { background: var(--c-hover-tint-3); color: var(--c-text); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  svg, img { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+}
+
+// Open menu button stays highlighted while its menu is open.
+.dropdown.is-open > .dropdown-toggle {
+  background: var(--c-hover-tint-3);
+  border-color: var(--c-border);
+  color: var(--c-text);
+}
+
+// Square icon-only action.
+.chrome-action--icon {
+  width: 1.9rem;
+  min-height: 1.9rem;
+  padding: 0;
+}
+
+// -- Context row: title and description side by side (start), actions (end) ----
+.chrome-context {
+  grid-area: context;
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-3);
+  margin: var(--a-space-1) 1.25rem 0;
+  padding: 0.45rem 0.75rem;
+  background: var(--c-context-bg);
+  border-radius: var(--a-radius);
+}
+
+.chrome-context-main {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 auto;
+  gap: var(--a-space-2);
+  min-width: 0;
+}
+
+.chrome-context-title {
+  flex: 0 0 auto;
+  max-width: 60%;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrome-context-desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--a-fs-sm);
+  color: var(--c-text-ghost);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrome-context-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-1);
+  margin-left: auto;
+}
+
+// -- Primary navigation (tabs) -------------------------------------------------
+.chrome-nav {
+  grid-area: nav;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  margin: var(--a-space-1) 1.25rem 0;
+  padding: 0 var(--a-space-2);
+  background: var(--c-nav-bg);
+  border: 0;
+  border-radius: var(--a-radius);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.chrome-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--a-space-1);
+  padding: 0.75rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--c-muted);
+  font-family: inherit;
+  // Tabs are buttons: without this the rail's block tabs centre their text.
+  text-align: left;
+  line-height: 1.2;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--a-transition), background var(--a-transition);
+
+  &:hover { color: var(--c-text-muted); background: var(--c-hover-tint-7); }
+
+  // Indicator drawn as a pseudo element so it never shifts the label.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: transparent;
+  }
+
+  &[aria-current='page'], &.is-active {
+    color: var(--c-text);
+    &::after { background: var(--c-accent); }
+  }
+
+  .badge { margin-left: var(--a-space-1); }
+}
+
+// Label span for a tab or sub-item that carries other elements (a dot, an
+// icon, actions): the row keeps its layout and the text ellipsizes.
+.chrome-tab-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// -- second-level navigation ---------------------------------------------------
+// A .chrome-nav-group holds one .chrome-tab plus its .chrome-subnav. The second
+// level belongs to a vertical rail: the tab bar is one level deep, so there the
+// group dissolves into the row and its children stay hidden (that page has to be
+// reachable another way - as a tab, or from the page itself).
+.chrome-nav-group { display: contents; }
+
+.chrome--sidebar .chrome-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.chrome-subnav {
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 0 var(--a-space-1);
+  padding-left: var(--a-space-4);
+}
+
+.chrome-subnav-item {
+  display: block;
+  width: 100%;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: var(--a-radius-sm);
+  background: transparent;
+  color: var(--nav-item-fg, var(--c-muted));
+  font-family: inherit;
+  font-size: var(--a-fs-sm);
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover { background: var(--c-hover-tint); color: var(--c-text); }
+
+  &.is-active, &[aria-current='page'] {
+    background: var(--c-surface-3);
+    color: var(--c-text);
+  }
+}
+
+// Open means "marked .is-open" or "the current page lives inside the group".
+$group-open: ':is(.is-open, :has(.is-active), :has([aria-current="page"]))';
+
+.chrome--sidebar .chrome-nav-group#{$group-open} > .chrome-subnav { display: flex; }
+
+// -- Content area --------------------------------------------------------------
+.chrome-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  // The page image shows in the gaps around the content sheet; the side gap
+  // also keeps the content clear of a notch in landscape.
+  padding: var(--a-space-1) 1.25rem var(--a-space-2);
+}
+
+// Page content: the sheet that fills the main area.
+.chrome-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--a-space-4);
+  width: 100%;
+  // Same gutter as .chrome-main, .chrome-context and .chrome-nav.
+  padding: 1.25rem;
+  background: var(--c-content-bg);
+  border-radius: var(--a-radius);
+}
+
+.chrome-content--flush { padding: 0; }
+
+// A document view inside a pinned frame scrolls the whole sheet instead of
+// clipping: the card grows and the content area takes the scroll. Views that
+// are panes (chat, a split editor, a table with its own fixed header) keep the
+// default and scroll inside themselves. The second selector matches the
+// pinned frame's own `.chrome-content { overflow: hidden }`.
+.chrome-content--scroll,
+.chrome--pinned .chrome-content--scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+// -- Footer --------------------------------------------------------------------
+.chrome-footer {
+  grid-area: footer;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--a-space-3);
+  padding: var(--a-space-2) var(--a-space-4);
+  background: var(--c-footer-bg);
+  color: var(--c-text-ghost-2);
+  font-size: var(--a-fs-sm);
+}
+
+.chrome-footer-end { margin-left: auto; }
+
+// -- Mobile bar and drawer (hidden above the breakpoint) -----------------------
+.chrome-mobilebar { display: none; }
+.chrome-nav-resizer { display: none; }
+// Toggle and bar title exist for the mobile bar; above the breakpoint the
+// context row carries the title instead.
+.chrome-menu-btn { display: none; }
+.chrome-bar-title { display: none; }
+
+body.is-resizing { cursor: col-resize; user-select: none; }
+.chrome-scrim { display: none; }
+.chrome-drawer-close { display: none; }
+
+// ---- Standalone pages: login -------------------------------------------------
+// A page of its own: header + description centred above the form box, the box
+// centred in the viewport, the footer after it. Mobile: the box goes edge to
+// edge with a 1.25rem margin, the header stays above it.
+.login {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: var(--a-space-4) 1.25rem;
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--a-space-5);
+  padding: var(--a-space-4) 0;
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-1);
+  max-width: 24rem;
+  text-align: center;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.login-desc {
+  margin: 0;
+  font-size: var(--a-fs-md);
+  color: var(--c-text-ghost);
+}
+
+// Layout only: put `card` next to it for the surface.
+.login-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-3);
+  width: 100%;
+  max-width: 20rem;
+  padding: var(--a-space-5) var(--a-space-4);
+}
+
+.login-actions { display: flex; flex-direction: column; gap: var(--a-space-2); margin-top: var(--a-space-1); }
+
+.login-alt {
+  margin: 0;
+  text-align: center;
+  font-size: var(--a-fs-sm);
+  color: var(--c-text-ghost);
+}
+
+@media (max-width: $bp-login) {
+  // Full width minus the 1.25rem margins; the box keeps its natural height, so
+  // header and box stay centred as a group (the footer still ends the page).
+  .login-box { max-width: none; }
+}
+
+// ---- Nav mode 2: primary nav as a sidebar ------------------------------------
+@media (min-width: $bp-mobile + 1px) {
+  // The rail spans the page height (footer sits beside it, not under it) and
+  // the context travels at its top, above the nav tabs.
+  .chrome--sidebar {
+    position: relative;
+    grid-template-columns: var(--a-nav-width) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'header header'
+      'nav    main'
+      'nav    footer';
+  }
+
+  // Drag the right border to resize the rail (aurora.js); keyboard: arrows.
+  .chrome-nav-resizer {
+    display: block;
+    position: absolute;
+    top: var(--a-header-height); // never covers the header row
+    bottom: 0;
+    left: var(--a-nav-width);
+    width: 8px;
+    margin-left: -4px;
+    z-index: 5;
+    cursor: col-resize;
+    touch-action: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 3px;
+      background: transparent;
+      transition: background var(--a-transition);
+    }
+
+    &:hover::before,
+    &:focus-visible::before,
+    .is-resizing &::before { background: var(--c-accent); }
+  }
+
+  // Paints the rail column for the whole page; the region below only paints
+  // its items so it can stick and scroll on its own.
+  .chrome--sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--a-nav-width);
+    background: var(--c-sidebar-bg);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+    border-right: 1px solid var(--c-border);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .chrome--sidebar .chrome-nav-region {
+    grid-area: nav;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: calc(100dvh - var(--a-header-height));
+    padding: var(--a-space-2);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  // Context sits on top of the rail: no bar of its own.
+  .chrome--sidebar .chrome-context {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--a-space-2);
+    margin: 0 0 var(--a-space-3);
+    padding: 0 0 var(--a-space-3);
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  // The rail is narrow: title over description, each on one line.
+  .chrome--sidebar .chrome-context-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    width: 100%;
+  }
+
+  .chrome--sidebar .chrome-context-title {
+    max-width: 100%;
+    font-size: var(--a-fs-lg);
+  }
+
+  .chrome--sidebar .chrome-context-desc { width: 100%; }
+
+  // In the rail the actions stack and fill its width (the rail's own padding
+  // keeps them off the edges); their labels are a touch smaller than in a row.
+  .chrome--sidebar .chrome-context-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-left: 0;
+    gap: 2px;
+  }
+
+  .chrome--sidebar .chrome-context-actions > * {
+    justify-content: flex-start;
+    width: 100%;
+    font-size: var(--a-fs-sm);
+  }
+
+  .chrome--sidebar .chrome-nav {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .chrome--sidebar .chrome-tab {
+    // Block, not inline-flex: ellipsis needs block layout for the bare label.
+    display: block;
+    max-width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--a-radius-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::after { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; border-radius: 0 1px 1px 0; }
+
+    &[aria-current='page'], &.is-active {
+      background: var(--c-surface-3);
+      &::after { background: var(--c-accent); }
+    }
+  }
+
+  // Same as in the drawer: a row that carries elements lays them out inline
+  // instead of relying on the bare-text block ellipsis.
+  .chrome--sidebar :is(.chrome-tab, .chrome-subnav-item):has(> *) {
+    display: flex;
+    align-items: center;
+    gap: var(--a-space-1);
+    text-align: left;
+  }
+
+  // In a pinned frame the rail must not size itself against the viewport:
+  // the frame owns the height (and iOS reports dvh inside the safe area, which
+  // is why the pinned frame itself never uses one). It fills its grid area and
+  // scrolls its own overflow instead.
+  .chrome--pinned.chrome--sidebar .chrome-nav-region {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  // Opt-in: pin the header (and keep the rail below it).
+  .chrome--sticky-header .chrome-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--c-nav-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(10px) saturate(120%);
+  }
+
+  .chrome--sticky-header.chrome--sidebar .chrome-nav-region {
+    top: var(--a-header-height);
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .chrome {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'bar'
+      'main'
+      'footer';
+  }
+
+  .chrome-mobilebar {
+    grid-area: bar;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--a-space-2);
+    min-height: var(--a-header-height);
+    padding: 0 var(--a-space-2);
+    background: var(--c-nav-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    backdrop-filter: blur(10px) saturate(120%);
+    border-bottom: 1px solid var(--c-border);
+    z-index: 2;
+  }
+
+  .chrome-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0;
+    border-radius: var(--a-radius-sm);
+    background: transparent;
+    color: var(--c-text-2);
+    font-size: 1.1rem;
+    cursor: pointer;
+
+    &:hover { background: var(--c-hover-tint-2); }
+  }
+
+  .chrome-mobilebar-title {
+    font-size: var(--a-fs-lg);
+    font-weight: 600;
+    color: var(--c-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Header, context and nav travel together as the drawer.
+  .chrome-top {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--a-z-drawer);
+    width: min(var(--a-sidebar-width), 86vw);
+    background: var(--c-sidebar-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    border-right: 1px solid var(--c-border);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  // The drawer scrolls; its sections keep their height instead of being
+  // squeezed to fit (the nav region is display: contents, so target its parts).
+  .chrome-top > *,
+  .chrome-top .chrome-nav-region,
+  .chrome-top .chrome-context,
+  .chrome-top .chrome-nav { flex: 0 0 auto; }
+
+  .chrome.is-open .chrome-top {
+    transform: translateX(0);
+    box-shadow: 0 0 40px var(--c-overlay-3);
+  }
+
+  .chrome-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--a-z-drawer) - 1);
+    background: var(--c-overlay-3);
+  }
+
+  .chrome.is-open .chrome-scrim { display: block; }
+
+  // Inside the drawer the header items stack, then context, then the nav tabs.
+  .chrome-header {
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 0;
+    gap: var(--a-space-2);
+    padding: var(--a-space-3);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .chrome-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: var(--a-space-2);
+    right: var(--a-space-2);
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 0;
+    border-radius: var(--a-radius-sm);
+    background: transparent;
+    color: var(--c-text-ghost);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover { background: var(--c-hover-tint); color: var(--c-text); }
+  }
+
+  .chrome-top .chrome-header { position: relative; }
+
+  // The close button sits on the brand row, so only the brand reserves room:
+  // the stacked header buttons stay full width.
+  .chrome-top .chrome-brand { margin-right: 0; padding-right: 1.9rem; }
+
+  .chrome-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    gap: 2px;
+  }
+
+  .chrome-action {
+    justify-content: flex-start;
+    min-height: 2.2rem;
+    padding: 0 var(--a-space-2);
+  }
+
+  .chrome-action--icon { width: auto; justify-content: flex-start; }
+
+  .chrome-actions > .badge { align-self: flex-start; }
+
+  // Header dropdowns open inline inside the drawer instead of floating:
+  // toggle first, menu underneath, both full width.
+  .chrome-top .dropdown { display: block; }
+
+  .chrome-top .dropdown-toggle {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .chrome-top .dropdown-menu {
+    position: static;
+    min-width: 0;
+    margin: 0 0 var(--a-space-1);
+    box-shadow: none;
+  }
+
+  .chrome-context {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--a-space-2);
+    margin: 0;
+    padding: var(--a-space-3);
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .chrome-context-main { width: 100%; }
+
+  .chrome-context-title,
+  .chrome-context-desc { white-space: normal; }
+
+  .chrome-context-actions {
+    width: 100%;
+    margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  // The drawer is vertical as well, so groups can show their second level.
+  .chrome-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .chrome-nav-group#{$group-open} > .chrome-subnav { display: flex; }
+
+  .chrome-nav {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: var(--a-space-2) var(--a-space-3) var(--a-space-3);
+    border-top: 1px solid var(--c-border);
+    background: transparent;
+    border-radius: 0;
+    overflow-x: hidden;
+  }
+
+  // Tabs that carry elements (a dot, a badge, a label span) line up as a row;
+  // a bare-text tab stays block so its text can ellipsize.
+  .chrome-nav :is(.chrome-tab, .chrome-subnav-item):has(> *) {
+    display: flex;
+    align-items: center;
+    gap: var(--a-space-1);
+    text-align: left;
+  }
+
+  .chrome-tab {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--a-radius-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &::after { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; border-radius: 0 1px 1px 0; }
+
+    &[aria-current='page'], &.is-active { background: var(--c-surface-3); &::after { background: var(--c-accent); } }
+  }
+
+  // Opt-in (.chrome--mobile-header): the header stays in the bar instead of
+  // travelling in the drawer, so the app can keep a status pill or a menu
+  // there. Only the context and the nav become the drawer. The bar title is a
+  // flex item that ellipsizes, so long context text gives way to the actions.
+  .chrome--mobile-header {
+    .chrome-mobilebar { display: none; }
+
+    // The header is a row of the frame again, not part of the drawer.
+    .chrome-top { display: contents; }
+
+    .chrome-header {
+      grid-area: bar;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      flex-wrap: nowrap;
+      min-height: var(--a-header-height);
+      padding: 0 var(--a-space-2);
+      gap: var(--a-space-1);
+      background: var(--c-nav-bg);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      backdrop-filter: blur(10px) saturate(120%);
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .chrome-brand { margin-right: 0; padding-right: 0; }
+    .chrome-brand-text { display: none; }
+
+    .chrome-menu-btn { display: inline-flex; }
+
+    // The title takes the room the actions and the brand leave over.
+    .chrome-bar-title {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      font-size: var(--a-fs-lg);
+      font-weight: 600;
+      color: var(--c-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    // Actions stay a row of compact buttons - the drawer's stacked/100% form
+    // does not apply here.
+    .chrome-actions {
+      flex-direction: row;
+      align-items: center;
+      width: auto;
+      min-height: 0;
+      margin-left: auto;
+      gap: var(--a-space-1);
+    }
+
+    .chrome-actions > .badge { align-self: center; }
+
+    .chrome-action {
+      justify-content: center;
+      min-height: 0;
+      padding: 0 var(--a-space-1);
+    }
+
+    .chrome-action--icon { width: auto; }
+
+    // A status pill used as a control follows the same compact metrics as the
+    // other bar actions.
+    .status-badge--action {
+      min-height: 0;
+      padding: 0.1rem var(--a-space-1);
+      font-size: var(--a-fs-md);
+    }
+
+    // A dropdown in the bar floats like it does on desktop; only a dropdown
+    // inside the drawer opens inline.
+    .chrome-header {
+      .dropdown { display: inline-flex; }
+      .dropdown-toggle { width: auto; justify-content: center; }
+      .dropdown-menu {
+        position: absolute;
+        min-width: 9rem;
+        margin: 0;
+        box-shadow: 0 4px 16px var(--c-overlay-2);
+      }
+    }
+
+    // The close button belongs to the drawer, so the copy in the header (which
+    // is not in the drawer here) is not shown.
+    .chrome-header .chrome-drawer-close { display: none; }
+
+    // Context + nav travel as the drawer. It starts below the bar, so the bar
+    // and its actions stay visible (and the drawer is not pushed under them).
+    .chrome-nav-region {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: var(--a-header-height) auto 0 0;
+      z-index: var(--a-z-drawer);
+      width: min(var(--a-sidebar-width), 86vw);
+      background: var(--c-sidebar-bg);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+      border-right: 1px solid var(--c-border);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+
+      > * { flex: 0 0 auto; }
+    }
+
+    // Close button on its own row at the top of the drawer, not floating over
+    // the context text.
+    // The bar (and its menu button) stays visible above this drawer, so a close
+    // button would only spend a row: the bar toggle and the scrim already close it.
+    .chrome-nav-region .chrome-drawer-close { display: none; }
+
+    .chrome-scrim { top: var(--a-header-height); }
+
+    &.is-open .chrome-nav-region {
+      transform: translateX(0);
+      box-shadow: 0 0 40px var(--c-overlay-3);
+    }
+  }
+
+  // A phone has no room to spare: the frame margins and the sheet gutter shrink.
+  .chrome-main {
+    padding: var(--a-space-2) var(--a-space-1) var(--a-space-1);
+  }
+
+  .chrome-content {
+    padding: var(--a-space-2);
+    gap: var(--a-space-2);
+  }
+}

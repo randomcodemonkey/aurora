@@ -1,0 +1,88 @@
+// aurora - badges, status dots and state pills.
+// .badge = pill, .badge.success|danger|warning|info = colour, .badge.pulse = live.
+//
+// Both pills are tinted buttons: a variant's fallbacks are the .btn triple of
+// the same name, the neutral one included (--btn-bg drives its fill). The colours are read from --badge-* / --status-* with those
+// fallbacks and nothing declares the variables on the element, so a theme (or
+// one instance) can set them and win.
+@mixin pill($kind, $bg, $border, $fg) {
+  background: var(--#{$kind}-bg, #{$bg});
+  border-color: var(--#{$kind}-border, #{$border});
+  color: var(--#{$kind}-fg, #{$fg});
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid;
+  border-radius: var(--a-radius);
+  font-size: var(--a-fs-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  @include pill(badge, var(--btn-bg, var(--c-border)), var(--c-border-2), var(--c-text-2));
+
+  &.success { @include pill(badge, var(--c-success-bg), var(--c-success-border), var(--c-success)); }
+  &.danger  { @include pill(badge, var(--c-danger-bg), var(--c-danger-border), var(--c-danger)); }
+  &.warning { @include pill(badge, var(--c-gold-bg-3), var(--c-gold-border), var(--c-warning)); }
+  &.info    { @include pill(badge, var(--c-info-bg), var(--c-accent-border), var(--c-info)); }
+
+  &.pulse { animation: a-pulse 1.5s infinite; }
+}
+
+@keyframes a-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+// -- status dot ----------------------------------------------------------------
+.connection-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-green  { background: var(--c-success); }
+.dot-yellow { background: var(--c-warning); }
+.dot-gray   { background: var(--c-text-dimmer); }
+.dot-amber  { background: var(--c-amber); }
+.dot-blue   { background: var(--c-info); }
+.dot-red    { background: var(--c-danger); }
+
+// -- status pill (dot + label, state colours) ----------------------------------
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid;
+  border-radius: var(--a-radius);
+  font-size: var(--a-fs-xs);
+  font-weight: 500;
+  @include pill(status, var(--btn-bg, var(--c-border)), var(--c-border-2), var(--c-text-2));
+}
+
+// A status pill used as a control - it opens the status page, or filters a
+// list. Keeps the state colours and picks up the header-action metrics, so it
+// lines up with the buttons beside it instead of reading as a small tag.
+.status-badge--action {
+  min-height: 1.9rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--a-radius-sm);
+  font-family: inherit;
+  font-size: var(--a-fs-lg);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: filter var(--a-transition);
+
+  &:hover { filter: brightness(1.2); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.status-connected    { @include pill(status, var(--c-success-bg), var(--c-success-border), var(--c-success)); }
+.status-streaming    { @include pill(status, var(--c-gold-bg-3), var(--c-gold-border), var(--c-warning)); }
+.status-idle         { @include pill(status, var(--btn-bg, var(--c-border)), var(--c-border-2), var(--c-text-2)); }
+.status-loading      { @include pill(status, var(--c-info-bg), var(--c-accent-border), var(--c-info)); }
+.status-disconnected { @include pill(status, var(--c-danger-bg), var(--c-danger-border), var(--c-danger)); }

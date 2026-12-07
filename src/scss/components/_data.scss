@@ -1,0 +1,70 @@
+// aurora - stats, progress and small data displays.
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--c-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value--compact {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--c-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--c-text-faint);
+  margin-top: 0.25rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+// -- progress ------------------------------------------------------------------
+.progress-bar {
+  height: 0.5rem;
+  background: var(--c-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-text-faint), var(--c-text-2));
+  transition: width 0.3s ease;
+}
+
+.progress-bar--thin { height: 0.3rem; }
+
+.progress-fill--success { background: var(--c-success); }
+.progress-fill--warning { background: var(--c-warning); }
+.progress-fill--danger { background: var(--c-danger); }
+
+// -- definition rows (key/value detail lists) ----------------------------------
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--a-space-3);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--c-muted-bg);
+
+  &:last-child { border-bottom: none; }
+}
+
+.detail-key {
+  flex-shrink: 0;
+  color: var(--c-text-dimmer);
+}
+
+.detail-val {
+  color: var(--c-text-dim);
+  font-family: var(--a-font-mono);
+  font-size: var(--a-fs-sm);
+  text-align: right;
+  overflow-wrap: anywhere;
+}

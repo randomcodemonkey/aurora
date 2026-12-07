@@ -1,0 +1,382 @@
+// aurora - small building blocks: chips, alerts, empty states, spinners,
+// code blocks, dividers and tooltips.
+
+// -- chip / tag ----------------------------------------------------------------
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-pill);
+  background: var(--c-muted-bg);
+  font-size: 0.75rem;
+  color: var(--c-text-2);
+  white-space: nowrap;
+}
+
+.chip-x {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--c-text-ghost-2);
+  font: inherit;
+  font-size: var(--a-fs-sm);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { color: var(--c-danger); }
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+// -- inline alert --------------------------------------------------------------
+.alert {
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--a-radius);
+  font-size: 0.85rem;
+
+  &.success { background: var(--c-success-bg); border-color: var(--c-success-border); color: var(--c-success); }
+  &.danger  { background: var(--c-danger-bg);  border-color: var(--c-danger-border);  color: var(--c-danger); }
+  &.warning { background: var(--c-warning-bg); border-color: var(--c-gold-border);    color: var(--c-warning); }
+  &.info    { background: var(--c-info-bg);    border-color: var(--c-accent-border);  color: var(--c-info); }
+}
+
+// Full anatomy, shared by .alert and .toast: [icon] [title / body]. The icon slot
+// is a currentColor mask, so data-icon picks a built-in severity glyph and any
+// inline <svg> can replace it.
+.alert:has(.alert-icon) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0 var(--a-space-2);
+}
+
+:is(.alert-icon, .toast-icon) {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  background: currentColor;
+  mask: no-repeat center / contain;
+
+  &[data-icon='success'] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M8 12.3l2.7 2.7L16.3 9.4'/></svg>");
+  }
+  &[data-icon='danger'] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M9 9l6 6M15 9l-6 6'/></svg>");
+  }
+  &[data-icon='warning'] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.6L22 20.4H2z'/><path d='M12 9.6v4.6'/><path d='M12 17.1v.1'/></svg>");
+  }
+  &[data-icon='info'] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 11v6'/><path d='M12 7.4v.1'/></svg>");
+  }
+}
+
+.alert-body,
+.toast-body { min-width: 0; }
+
+.alert-title,
+.toast-title {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-weight: 600;
+}
+
+// -- empty state ---------------------------------------------------------------
+.empty {
+  padding: 1rem 0;
+  color: var(--c-text-dimmer);
+  font-size: var(--a-fs-md);
+  font-style: italic;
+  text-align: center;
+}
+
+// Centred in a panel with no content, optionally with an icon above the text.
+.empty--panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a-space-2);
+  padding: var(--a-space-3);
+  font-style: normal;
+
+  > i { font-size: 1.1rem; opacity: 0.6; }
+}
+
+// -- spinner -------------------------------------------------------------------
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--c-border-2);
+  border-top-color: var(--c-accent);
+  border-radius: 50%;
+  animation: a-spin 0.8s linear infinite;
+}
+
+.spinner--lg { width: 2.5rem; height: 2.5rem; border-width: 3px; }
+
+.loading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--a-space-2);
+  padding: 4rem 2rem;
+  color: var(--c-muted);
+  font-size: var(--a-fs-xl);
+  text-align: center;
+}
+
+@keyframes a-spin { to { transform: rotate(360deg); } }
+
+// -- code ----------------------------------------------------------------------
+code, .code {
+  font-family: var(--a-font-mono);
+  font-size: 0.9em;
+  color: var(--c-text);
+  background: var(--c-muted-bg);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+
+.pre {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-sm);
+  color: var(--c-text-dim);
+  font-family: var(--a-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 0 0.3em;
+  border: 1px solid var(--c-border-2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--c-surface-2);
+  color: var(--c-text-2);
+  font-family: var(--a-font-mono);
+  font-size: 0.85em;
+}
+
+// -- divider -------------------------------------------------------------------
+.divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--c-border);
+}
+
+.divider--horizontal {
+  width: auto;
+  height: 1px;
+  align-self: auto;
+}
+
+// -- tooltip (CSS only) --------------------------------------------------------
+// <span class="tooltip-host" data-tooltip="text">…</span>
+.tooltip-host {
+  position: relative;
+
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: var(--a-z-dropdown);
+    top: calc(100% + 0.35rem);
+    left: 50%;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 1rem));
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--c-border);
+    border-radius: 0.35rem;
+    background: var(--c-surface);
+    color: var(--c-text);
+    box-shadow: 0 4px 16px var(--c-overlay-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity var(--a-transition);
+  }
+
+  &:hover::after, &:focus-within::after { opacity: 1; }
+}
+
+// -- toast ----------------------------------------------------------------------
+// .toast-stack is fixed in the corner; aurora.toast(message, {variant, timeout})
+// appends .toast children. Inside the stack the toasts ignore pointer events
+// except themselves, so the page underneath stays clickable.
+.toast-stack {
+  position: fixed;
+  right: var(--a-space-4);
+  bottom: var(--a-space-4);
+  z-index: var(--a-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--a-space-2);
+  max-width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+// Top-centre: a status the user reads before the page has content of its own
+// (a loading notice), not a corner notice they can ignore.
+.toast-stack--top-center {
+  top: var(--a-space-4);
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a-space-2);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius);
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: var(--a-fs-sm);
+  box-shadow: 0 6px 18px var(--c-overlay-2);
+  pointer-events: auto;
+  animation: a-toast-in 0.18s ease-out;
+
+  &.success { background: var(--c-success-bg); border-color: var(--c-success-border); color: var(--c-success); }
+  &.danger  { background: var(--c-danger-bg);  border-color: var(--c-danger-border);  color: var(--c-danger); }
+  &.warning { background: var(--c-warning-bg); border-color: var(--c-gold-border);    color: var(--c-warning); }
+  &.info    { background: var(--c-info-bg);    border-color: var(--c-accent-border);  color: var(--c-info); }
+
+  &.is-hiding { animation: a-toast-out 0.18s ease-in forwards; }
+}
+
+.toast-body { flex: 1; min-width: 0; }
+
+.toast-close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { opacity: 0.65; }
+}
+
+@keyframes a-toast-in { from { opacity: 0; transform: translateY(0.4rem); } }
+@keyframes a-toast-out { to { opacity: 0; transform: translateY(0.4rem); } }
+
+// -- timeline -------------------------------------------------------------------
+// <ol class="timeline"><li class="timeline-item success">
+//   <div class="timeline-head"><span class="timeline-title">Acknowledged</span>
+//     <span class="timeline-time">12:04</span></div>
+//   <p class="timeline-body">…</p></li></ol>
+.timeline { margin: 0; padding: 0; list-style: none; }
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 var(--a-space-3) 1.25rem;
+
+  &:last-child { padding-bottom: 0; }
+
+  &::before {           // dot
+    content: '';
+    position: absolute;
+    top: 0.35rem;
+    left: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--c-border-2);
+  }
+
+  &::after {            // connector down to the next item
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: 0;
+    left: 0.22rem;
+    width: 1px;
+    background: var(--c-border);
+  }
+
+  &:last-child::after { display: none; }
+
+  &.success::before { background: var(--c-success); }
+  &.danger::before  { background: var(--c-danger); }
+  &.warning::before { background: var(--c-warning); }
+  &.info::before    { background: var(--c-info); }
+  &.accent::before  { background: var(--c-accent); }
+}
+
+.timeline-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--a-space-2);
+  flex-wrap: wrap;
+  font-size: var(--a-fs-sm);
+}
+
+.timeline-title { color: var(--c-text); font-size: var(--a-fs-md); font-weight: 500; }
+
+.timeline-time { margin-left: auto; color: var(--c-text-ghost); font-variant-numeric: tabular-nums; }
+
+.timeline-body { margin-top: 0.2rem; font-size: var(--a-fs-sm); color: var(--c-text-dim); }
+
+// -- breadcrumb -----------------------------------------------------------------
+// <nav class="crumbs" aria-label="Breadcrumb"><a href="/">repo</a>
+//   <span aria-current="page">artifact</span></nav>
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: var(--a-fs-sm);
+  color: var(--c-text-dim);
+
+  > * { white-space: nowrap; }
+
+  a {
+    color: var(--c-text-muted);
+    text-decoration: none;
+
+    &:hover { color: var(--c-text); text-decoration: underline; }
+  }
+
+  [aria-current='page'] { color: var(--c-text); }
+
+  > * + *::before {
+    content: '/';
+    margin-right: 0.35rem;
+    color: var(--c-text-dimmest);
+  }
+}
+
+// -- copy -----------------------------------------------------------------------
+// [data-copy] copies its value (or the text of [data-copy-target]) and shows
+// the copied state for a moment; aurora.js does the work.
+[data-copy].is-copied { color: var(--c-success); }

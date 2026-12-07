@@ -1,0 +1,42 @@
+// "Dusk" - neutral dark palette. Only overrides what differs; the rest is
+// inherited from the night :root defaults.
+html[data-theme='dusk'] {
+  color-scheme: dark;
+
+  --c-surface-deep: #181818;
+  --c-surface: #1a1a1a;
+  --c-surface-2: #222;
+  --c-surface-3: #252525;
+  --c-muted-bg: #222;
+  --c-panel-bg: var(--c-surface-2);
+  --c-input-bg: #2a2a2a;
+  --c-surface-tinted: #1d1d27;
+  --c-surface-tinted-2: #2a2a4e;
+
+  --c-border: #333;
+  --c-border-2: #444;
+
+  --c-text: #e0e0e0;
+  --c-text-2: #ddd;
+  --c-text-muted: #ccc;
+  --c-text-dim: #bbb;
+  --c-text-soft: #b4b4b4;
+  --c-text-faint: #adadad;
+  --c-text-ghost: #a6a6a6;
+  --c-text-ghost-2: #9f9f9f;
+  --c-text-dimmer: #979797;
+  --c-text-dimmest: #8f8f8f;
+
+  --c-link: #8ab4f8;
+
+  --c-header-bg: transparent;
+  --c-context-bg: rgba(34, 34, 34, 0.55);
+  --c-nav-bg: rgba(34, 34, 34, 0.62);
+  --c-sidebar-bg: rgba(26, 26, 26, 0.76);
+  --c-page-image: image-set(
+    url('bg/dusk.jpg') 1x,
+    url('bg/dusk@2x.jpg') 2x
+  );
+  --c-page-veil: rgba(24, 24, 24, 0.55);
+  --c-content-bg: rgba(24, 24, 24, 0.92);
+}

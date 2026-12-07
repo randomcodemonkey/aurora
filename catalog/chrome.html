@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora - chrome</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Aurora</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="index.html">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">aurora</span>
+          <span class="chrome-brand-sub">pattern library</span>
+        </a>
+        <div class="chrome-actions">
+          <button class="chrome-action" data-modal-open="about-modal">About</button>
+          <div class="dropdown chrome-theme-menu">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Theme: <span data-option-label>System</span> <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Theme</span>
+              <button class="dropdown-item" data-option="system">System</button>
+              <button class="dropdown-item" data-option="dawn">Dawn</button>
+              <button class="dropdown-item" data-option="day">Day</button>
+              <button class="dropdown-item" data-option="dusk">Dusk</button>
+              <button class="dropdown-item" data-option="night">Night</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">Chrome</h1>
+            <p class="chrome-context-desc">Frame, nav modes and the mobile drawer</p>
+          </div>
+          <div class="chrome-context-actions">
+            <a class="chrome-action" href="assets/aurora.css" download>Download CSS</a>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Catalog">
+          <a class="chrome-tab" href="index.html">Overview</a>
+          <a class="chrome-tab" href="chrome.html" aria-current="page">Chrome</a>
+          <a class="chrome-tab" href="components.html">Components</a>
+          <a class="chrome-tab" href="patterns.html">Patterns</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <section class="doc-section">
+          <span class="eyebrow">Chrome</span>
+          <h1 class="doc-h2">The application frame</h1>
+          <p class="doc-lead">
+            The chrome is the outer shell every page shares: a transparent
+            header, a context row (page title, a few words about it, page
+            actions), the primary navigation, the content sheet and a footer.
+            The whole page scrolls; the content sheet fills the height left over.
+            Rows are separated by small margins, not borders - the page image
+            shows in the gaps.
+          </p>
+          <div class="demo">
+            <div class="demo-head">anatomy</div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome"&gt;                      frame: at least 100dvh, the page scrolls
+  &lt;div class="chrome-mobilebar"&gt;           mobile only: hamburger + page title
+    &lt;button class="chrome-menu-btn" data-chrome-toggle&gt;&#9776;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="chrome-top"&gt;                  drawer wrapper (display: contents on desktop)
+    &lt;header class="chrome-header"&gt;          brand start | actions end, vertically centered
+      &lt;a class="chrome-brand"&gt;&lt;img class="chrome-logo"&gt;&lt;span class="chrome-brand-text"&gt;&lt;/a&gt;
+      &lt;div class="chrome-actions"&gt;...action items...&lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="chrome-nav-region"&gt;          context + nav travel together
+      &lt;div class="chrome-context"&gt;           title + description start, actions end
+        &lt;div class="chrome-context-main"&gt;
+          &lt;h1 class="chrome-context-title"&gt;Overview&lt;/h1&gt;
+          &lt;p class="chrome-context-desc"&gt;Workspace and running jobs&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="chrome-context-actions"&gt;...&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;nav class="chrome-nav"&gt;               the primary navigation tabs
+        &lt;a class="chrome-tab" aria-current="page"&gt;...&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;main class="chrome-main"&gt;                fills the remaining height
+    &lt;div class="chrome-content"&gt;...page...&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;footer class="chrome-footer"&gt;...&lt;/footer&gt;
+  &lt;div class="chrome-scrim" data-chrome-close&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <div class="page-split">
+          <div class="page-split-side" data-section-rail></div>
+          <div class="page-split-main">
+        <section class="doc-section">
+          <h2 class="doc-h2">Navigation mode 1 - tabs</h2>
+          <p class="doc-text">
+            Context row and primary navigation as horizontal bars under the
+            transparent header. This is the default: no modifier class needed.
+            Best for apps with a handful of top-level views.
+          </p>
+          <div class="demo">
+            <div class="demo-head">live preview <span class="badge info">desktop</span></div>
+            <iframe class="demo-frame" src="demo.html" title="Tabbed chrome preview"></iframe>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome"&gt;
+  &lt;div class="chrome-top"&gt;
+    &lt;header class="chrome-header"&gt;
+      &lt;a class="chrome-brand" href="/"&gt;
+        &lt;img class="chrome-logo" src="logo.svg" alt=""&gt;
+        &lt;span class="chrome-brand-text"&gt;Nimbus&lt;/span&gt;
+        &lt;span class="chrome-brand-sub"&gt;console&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div class="chrome-actions"&gt;
+        &lt;a class="chrome-action" href="/docs"&gt;Docs&lt;/a&gt;
+        &lt;button class="chrome-action chrome-action--icon" aria-label="Search"&gt;&amp;#9906;&lt;/button&gt;
+        &lt;span class="badge warning"&gt;3&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class="chrome-nav-region"&gt;
+      &lt;div class="chrome-context"&gt;
+        &lt;div class="chrome-context-main"&gt;
+          &lt;h1 class="chrome-context-title"&gt;Overview&lt;/h1&gt;
+          &lt;p class="chrome-context-desc"&gt;Workspace and running jobs&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="chrome-context-actions"&gt;
+          &lt;button class="chrome-action"&gt;Refresh&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;nav class="chrome-nav" aria-label="Primary"&gt;
+        &lt;a class="chrome-tab" href="/" aria-current="page"&gt;Overview&lt;/a&gt;
+        &lt;a class="chrome-tab" href="/jobs"&gt;Jobs&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;main class="chrome-main"&gt;&lt;div class="chrome-content"&gt;...&lt;/div&gt;&lt;/main&gt;
+  &lt;footer class="chrome-footer"&gt;...&lt;/footer&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Navigation mode 2 - sidebar</h2>
+          <p class="doc-text">
+            Same markup plus <code>chrome--sidebar</code> on the frame. The
+            context and the primary navigation move into a left rail that runs
+            the full page height, stays in view while the page scrolls and gets
+            its own scrollbar when it outgrows the viewport. The footer moves
+            into the content column, so it never runs under the rail. Drag the
+            rail's right border to resize it (arrow keys work on the handle too,
+            Home resets); the width persists and starts at
+            <code>--a-nav-width</code> (12.5rem). Best for many sections or deep
+            hierarchies - it is also the only mode that can show a second
+            navigation level.
+          </p>
+          <div class="demo">
+            <div class="demo-head">live preview <span class="badge info">desktop</span></div>
+            <iframe class="demo-frame" src="demo.html?layout=sidebar" title="Sidebar chrome preview"></iframe>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome chrome--sidebar"&gt;
+  ...
+  &lt;div class="chrome-top"&gt;
+    &lt;header class="chrome-header"&gt;...brand + actions...&lt;/header&gt;
+    &lt;div class="chrome-nav-region"&gt;
+      &lt;div class="chrome-context"&gt;...title, description, actions...&lt;/div&gt;
+      &lt;nav class="chrome-nav"&gt;
+        &lt;a class="chrome-tab" aria-current="page"&gt;Overview&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;main class="chrome-main"&gt;...&lt;/main&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Second-level navigation</h2>
+          <p class="doc-text">
+            Wrap a primary tab and its children in a <code>.chrome-nav-group</code>;
+            the children are <code>.chrome-subnav-item</code> links inside
+            <code>.chrome-subnav</code>. The second level only exists where the
+            navigation is vertical - sidebar mode and the mobile drawer. A group
+            opens when it carries <code>.is-open</code> or when the current page is
+            inside it, so the usual state needs no JavaScript.
+          </p>
+          <p class="doc-text">
+            <strong>The tab bar is one level deep.</strong> In tabs mode the group
+            dissolves into the row and the sub-items are hidden, so a page that
+            only exists at the second level has no way in - keep it reachable as a
+            tab, link it from the page, or use the sidebar. Both previews below are
+            the same markup.
+          </p>
+          <div class="demo">
+            <div class="demo-head">tabs - second level hidden <span class="badge warning">no sub-items</span></div>
+            <iframe class="demo-frame" src="demo.html" title="Tab bar: second level hidden"></iframe>
+            <div class="demo-head">sidebar - second level visible <span class="badge success">3 sub-items</span></div>
+            <iframe class="demo-frame" src="demo.html?layout=sidebar" title="Sidebar: second level visible"></iframe>
+            <div class="demo-code">
+<pre class="pre">&lt;nav class="chrome-nav" aria-label="Primary"&gt;
+  &lt;a class="chrome-tab" href="/"&gt;Overview&lt;/a&gt;
+  &lt;div class="chrome-nav-group is-open"&gt;
+    &lt;a class="chrome-tab is-active" href="/settings"&gt;Settings&lt;/a&gt;
+    &lt;div class="chrome-subnav"&gt;
+      &lt;a class="chrome-subnav-item" href="/settings/general"&gt;General&lt;/a&gt;
+      &lt;a class="chrome-subnav-item" href="/settings/integrations"
+         aria-current="page"&gt;Integrations&lt;/a&gt;
+      &lt;a class="chrome-subnav-item" href="/settings/notifications"&gt;Notifications&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;!-- sidebar only: --&gt;
+&lt;div class="chrome chrome--sidebar"&gt;...&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Header items</h2>
+          <p class="doc-text">
+            The header is one flex row: <code>.chrome-brand</code> (logo, optional
+            text, optional sub-line) sits at the start, <code>.chrome-actions</code>
+            at the end, both vertically centered. Any action item can be a link,
+            a button, an icon-only button, a dropdown or a badge. Items are
+            compact buttons with a slightly translucent background and the normal
+            button radius - not full-height blocks. An open menu keeps its button
+            highlighted.
+          </p>
+          <div class="demo">
+            <div class="demo-head">action items</div>
+            <div class="demo-body">
+              <div class="chrome" style="height:14rem; min-height:0">
+                <div class="chrome-top">
+                  <header class="chrome-header">
+                    <a class="chrome-brand" href="#">
+                      <img class="chrome-logo" src="assets/logo.svg" alt="">
+                      <span class="chrome-brand-text">Nimbus</span>
+                      <span class="chrome-brand-sub">console</span>
+                    </a>
+                    <div class="chrome-actions">
+                      <a class="chrome-action" href="#">Docs</a>
+                      <button class="chrome-action chrome-action--icon" aria-label="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                      <button class="chrome-action is-active">Activity</button>
+                      <div class="dropdown">
+                        <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false">
+                          Account <span aria-hidden="true">&#9662;</span>
+                        </button>
+                        <div class="dropdown-menu">
+                          <span class="dropdown-label">Signed in</span>
+                          <a class="dropdown-item" href="#">Profile</a>
+                          <a class="dropdown-item" href="#">Preferences</a>
+                          <div class="dropdown-sep"></div>
+                          <button class="dropdown-item">Sign out</button>
+                        </div>
+                      </div>
+                      <span class="badge warning">3</span>
+                    </div>
+                  </header>
+                  <div class="chrome-nav-region">
+                    <div class="chrome-context">
+                      <div class="chrome-context-main">
+                        <h1 class="chrome-context-title">Jobs</h1>
+                        <p class="chrome-context-desc">12 active &middot; 3 waiting</p>
+                      </div>
+                      <div class="chrome-context-actions">
+                        <button class="chrome-action">New job</button>
+                      </div>
+                    </div>
+                    <nav class="chrome-nav" data-demo-nav>
+                      <a class="chrome-tab is-active" href="#">Overview</a>
+                      <a class="chrome-tab" href="#">Jobs</a>
+                      <a class="chrome-tab" href="#">Settings</a>
+                    </nav>
+                  </div>
+                </div>
+                <main class="chrome-main"><div class="chrome-content"><p class="doc-text">The header stays a single row; each item is a compact translucent button, vertically centered.</p></div></main>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;header class="chrome-header"&gt;
+  &lt;a class="chrome-brand" href="/"&gt;
+    &lt;img class="chrome-logo" src="logo.svg" alt=""&gt;
+    &lt;span class="chrome-brand-text"&gt;Nimbus&lt;/span&gt;
+    &lt;span class="chrome-brand-sub"&gt;console&lt;/span&gt;   &lt;!-- optional --&gt;
+  &lt;/a&gt;
+  &lt;div class="chrome-actions"&gt;
+    &lt;a class="chrome-action" href="/docs"&gt;Docs&lt;/a&gt;
+    &lt;button class="chrome-action chrome-action--icon" aria-label="Search"&gt;...&lt;/button&gt;
+    &lt;button class="chrome-action is-active"&gt;Activity&lt;/button&gt;
+    &lt;div class="dropdown"&gt;
+      &lt;button class="chrome-action dropdown-toggle" data-dropdown-toggle&gt;Account &#9662;&lt;/button&gt;
+      &lt;div class="dropdown-menu"&gt;...&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;span class="badge warning"&gt;3&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Context row</h2>
+          <p class="doc-text">
+            One row for the page itself: the primary context (title) and a few
+            words of description side by side, baseline aligned and starting at
+            the same edge, with the context actions aligned to the end. The
+            actions use the same button vocabulary as the header. The row has
+            its own subtle translucent background; in nav mode 2 it moves into
+            the top of the rail (where the narrow column puts the title over the
+            description and stretches the actions across the rail), and on mobile
+            it moves into the drawer.
+          </p>
+          <div class="demo">
+            <div class="demo-head">context row <span class="badge info">themeable</span></div>
+            <div class="demo-body">
+              <div class="chrome-context" style="margin:0">
+                <div class="chrome-context-main">
+                  <h1 class="chrome-context-title">nightly-backup</h1>
+                  <p class="chrome-context-desc">Runs daily at 03:00 &middot; last run 4 minutes ago</p>
+                </div>
+                <div class="chrome-context-actions">
+                  <button class="chrome-action">Edit</button>
+                  <button class="chrome-action">Run now</button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome-context"&gt;
+  &lt;div class="chrome-context-main"&gt;
+    &lt;h1 class="chrome-context-title"&gt;nightly-backup&lt;/h1&gt;
+    &lt;p class="chrome-context-desc"&gt;Runs daily at 03:00&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="chrome-context-actions"&gt;
+    &lt;button class="chrome-action"&gt;Run now&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Mobile - the combined drawer</h2>
+          <p class="doc-text">
+            Below 768px the header, the context and the primary navigation
+            disappear and become one drawer: header items first, then the
+            context, then the nav tabs. A slim
+            mobile bar keeps the hamburger and the current page title. Both
+            nav modes collapse the same way, so the two frames below are the same
+            pages as above, only narrow.
+          </p>
+          <div class="phone-row">
+            <div class="phone">
+              <iframe class="phone-screen" src="demo.html" title="Tabbed chrome on mobile"></iframe>
+              <div class="phone-caption">tabbed &rarr; drawer</div>
+            </div>
+            <div class="phone">
+              <iframe class="phone-screen" src="demo.html?layout=sidebar" title="Sidebar chrome on mobile"></iframe>
+              <div class="phone-caption">sidebar &rarr; same drawer</div>
+            </div>
+          </div>
+          <p class="doc-text">
+            Tap the hamburger in either frame. The drawer closes on the scrim,
+            the close button, or <span class="kbd">Esc</span>; <code>aurora.js</code>
+            wires all three. If you write your own JS, just toggle
+            <code>.is-open</code> on the <code>.chrome</code> element.
+          </p>
+          <div class="demo">
+            <div class="demo-head">mobile bits</div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome"&gt;
+  &lt;div class="chrome-mobilebar"&gt;
+    &lt;button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false"&gt;&#9776;&lt;/button&gt;
+    &lt;span class="chrome-mobilebar-title"&gt;Nimbus&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="chrome-top"&gt;
+    &lt;header class="chrome-header"&gt;
+      &lt;button class="chrome-drawer-close" data-chrome-close aria-label="Close menu"&gt;&amp;times;&lt;/button&gt;
+      ...
+    &lt;/header&gt;
+    &lt;div class="chrome-nav-region"&gt;
+      &lt;div class="chrome-context"&gt;...&lt;/div&gt;
+      &lt;nav class="chrome-nav"&gt;...&lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  ...
+  &lt;div class="chrome-scrim" data-chrome-close&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Login page</h2>
+          <p class="doc-text">
+            A page of its own: the header and its description sit centred above
+            the form box, the box is centred in the viewport, and the footer
+            follows at the bottom. Put <code>card</code> next to
+            <code>login-box</code> for the surface. Below 768px the box goes edge
+            to edge with a 1.25rem margin on each side, keeping its natural height,
+            with the header above it and the footer below. It flips there at 600px, earlier than the chrome does, because a
+            centred 20rem box still reads well on a wide tablet. Theme, fields and buttons are the normal ones, so a login page
+            inherits the app's look.
+          </p>
+          <div class="demo">
+            <div class="demo-head">desktop and mobile</div>
+            <iframe class="demo-frame" src="login.html" title="Login page"></iframe>
+          </div>
+          <div class="phone-row">
+            <div class="phone">
+              <iframe class="phone-screen" src="login.html" title="Login page on mobile"></iframe>
+              <div class="phone-caption">box fills the width</div>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">markup <button class="btn btn-sm btn-ghost" data-copy>copy</button></div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="login"&gt;
+  &lt;main class="login-main"&gt;
+    &lt;header class="login-header"&gt;
+      &lt;h1 class="login-title"&gt;Sign in to Nimbus&lt;/h1&gt;
+      &lt;p class="login-desc"&gt;Use your workspace account.&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;form class="card login-box"&gt;
+      &lt;div class="field"&gt;
+        &lt;label class="field-label" for="email"&gt;Email&lt;/label&gt;
+        &lt;input class="input" id="email" type="email" autocomplete="username"&gt;
+      &lt;/div&gt;
+      &lt;div class="field"&gt;
+        &lt;label class="field-label" for="password"&gt;Password&lt;/label&gt;
+        &lt;input class="input" id="password" type="password" autocomplete="current-password"&gt;
+      &lt;/div&gt;
+      &lt;label class="checkbox-row"&gt;&lt;input type="checkbox" checked&gt; Keep me signed in&lt;/label&gt;
+      &lt;div class="login-actions"&gt;
+        &lt;button class="btn btn-primary btn-block"&gt;Sign in&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="chrome-footer"&gt;...&lt;/footer&gt;
+&lt;/div&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Scrolling and the sticky header</h2>
+          <p class="doc-text">
+            The frame is at least <code>100dvh</code> and the whole page scrolls:
+            the footer sits at the end of the document instead of being pinned, so
+            it is reached by scrolling. On short pages the content row still takes
+            the leftover height and the footer rests at the bottom edge.
+          </p>
+          <p class="doc-text">
+            A pinned header is opt-in: add <code>chrome--sticky-header</code> to the
+            frame. It then takes the nav background plus a backdrop blur so content
+            can pass underneath, and in sidebar mode the rail starts below it. On
+            mobile the slim bar with the menu button is always sticky, so the
+            drawer stays reachable.
+          </p>
+          <div class="demo">
+            <div class="demo-head">sticky header</div>
+            <div class="demo-code">
+<pre class="pre">&lt;div class="chrome chrome--sticky-header"&gt;...&lt;/div&gt;
+&lt;div class="chrome chrome--sidebar chrome--sticky-header"&gt;...&lt;/div&gt;</pre>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Footer and content</h2>
+          <div class="doc-grid">
+            <div class="card">
+              <div class="card-header"><span class="card-title">.chrome-footer</span></div>
+              <div class="card-body">
+                <p class="doc-text">Just text: no border, no background. Flex row that wraps on narrow screens; <code>.chrome-footer-end</code> pushes an item to the right edge.</p>
+                <code>&lt;footer class="chrome-footer"&gt;</code>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">.chrome-content</span></div>
+              <div class="card-body">
+                <p class="doc-text">Flex column that fills the width and grows with the page; <code>--flush</code> drops the padding.</p>
+                <code>&lt;div class="chrome-content"&gt;</code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Class reference</h2>
+          <div class="table-responsive card--flush">
+            <table class="data-table class-table">
+              <thead><tr><th>Class</th><th>Role</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Class"><code>.chrome</code></td><td data-label="Role">Frame. 100dvh grid; only the content scrolls.</td></tr>
+                <tr><td data-label="Class"><code>.chrome--sidebar</code></td><td data-label="Role">Nav mode: left rail, full page height, pinned on scroll, resizable (desktop only).</td></tr>
+                <tr><td data-label="Class"><code>.chrome-nav-resizer</code></td><td data-label="Role">Injected by <code>aurora.js</code>: drag the rail's right border; width = <code>--a-nav-width</code>, persisted.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-top</code></td><td data-label="Role">Header + nav wrapper; becomes the mobile drawer.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-header</code></td><td data-label="Role">Top bar: brand start, actions end, centered. Transparent, no border.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-brand</code></td><td data-label="Role">Logo link; holds <code>.chrome-logo</code>, <code>.chrome-brand-text</code>, <code>.chrome-brand-sub</code>.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-actions</code></td><td data-label="Role">Action item group, pushed to the end.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-action</code></td><td data-label="Role">One header item: compact translucent button; <code>--icon</code> for icon-only, <code>.is-active</code> for state, <code>.dropdown.is-open</code> highlights the open menu button.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-nav-region</code></td><td data-label="Role">Holds context + nav; becomes the sticky rail in sidebar mode.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-context</code></td><td data-label="Role">Context row: translucent surface above the tabs.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-context-main</code>, <code>.chrome-context-title</code>, <code>.chrome-context-desc</code></td><td data-label="Role">Title and short description side by side, baseline aligned.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-context-actions</code></td><td data-label="Role">Page actions, same vocabulary as the header, aligned to the end.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-nav</code></td><td data-label="Role">Primary navigation tabs bar (a vertical rail in nav mode 2); the active tab is marked by a 2px accent rule.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-tab</code></td><td data-label="Role">Primary navigation item; <code>aria-current="page"</code> marks the active one.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-nav-group</code></td><td data-label="Role">A tab plus its second-level list; <code>.is-open</code> opens it (also opens automatically when the current page is inside).</td></tr>
+                <tr><td data-label="Class"><code>.chrome-subnav</code>, <code>.chrome-subnav-item</code></td><td data-label="Role">Second navigation level - vertical navigation only (sidebar mode, mobile drawer); hidden in tabs mode.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-main</code></td><td data-label="Role">Content viewport: fills remaining height, scrolls.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-content</code></td><td data-label="Role">The page sheet: padding, vertical rhythm, rounded, borderless by default.</td></tr>
+                <tr><td data-label="Class"><code>.login</code>, <code>.login-main</code></td><td data-label="Role">Standalone page: viewport-tall column, form centred both ways, footer last.</td></tr>
+                <tr><td data-label="Class"><code>.login-header</code>, <code>.login-title</code>, <code>.login-desc</code></td><td data-label="Role">Centred header and description above the box.</td></tr>
+                <tr><td data-label="Class"><code>.login-box</code>, <code>.login-actions</code>, <code>.login-alt</code></td><td data-label="Role">Form box (add <code>card</code> for the surface); 20rem wide, full width minus 1.25rem on mobile.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-footer</code></td><td data-label="Role">Text at the end of the page (not pinned); borderless, content-width in sidebar mode.</td></tr>
+                <tr><td data-label="Class"><code>.chrome--sticky-header</code></td><td data-label="Role">Opt-in: pin the header while the page scrolls.</td></tr>
+                <tr><td data-label="Class"><code>.chrome-mobilebar</code> / <code>.chrome-menu-btn</code></td><td data-label="Role">Mobile bar and drawer trigger (hidden on desktop).</td></tr>
+                <tr><td data-label="Class"><code>.chrome-drawer-close</code> / <code>.chrome-scrim</code></td><td data-label="Role">Drawer close affordances (mobile only).</td></tr>
+                <tr><td data-label="Class"><code>.chrome.is-open</code></td><td data-label="Role">State: drawer open.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>aurora 0.1.0</span>
+      <span class="chrome-footer-end">one css file &middot; one small script &middot; four themes</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+</body>
+</html>

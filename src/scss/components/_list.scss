@@ -1,0 +1,171 @@
+// aurora - lists and editable (sortable) lists.
+// Read-only: .list > .list-item (+ .list-item-main/-meta/-actions).
+// Editable:  .sortable-list > .sortable-list-item with handle + input + remove.
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-2);
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-sm);
+  background: var(--c-surface);
+  min-width: 0;
+}
+
+// A row that is itself a control (opens a detail view, selects something):
+// keeps the row look, drops the UA button chrome.
+button.list-item-main,
+a.list-item-main {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+button.list-item,
+a.list-item {
+  width: 100%;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { background: var(--c-surface-2); }
+}
+
+// Row with content below the header line (a diff, a log tail).
+.list-item--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.list-item.is-active,
+.list-item[aria-selected='true'] {
+  border-color: var(--c-border-2);
+  background: var(--c-surface-2);
+}
+
+.list-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.list-item-title {
+  font-size: var(--a-fs-md);
+  font-weight: 500;
+  color: var(--c-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-item-meta {
+  font-size: var(--a-fs-sm);
+  color: var(--c-text-ghost);
+}
+
+.list-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-1);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+// -- editable list -------------------------------------------------------------
+.sortable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sortable-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.4rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--a-radius-sm);
+  transition: opacity var(--a-transition);
+
+  &:hover { border-color: var(--c-border-2); }
+  &.dragging { opacity: 0.4; }
+  &.drag-over { border-color: var(--c-info); box-shadow: 0 -2px 0 0 var(--c-info); }
+}
+
+.sortable-list-drag-handle {
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--c-text-dimmest);
+  font-size: var(--a-fs-lg);
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+
+  &:active { cursor: grabbing; }
+}
+
+.sortable-list-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-muted);
+  font-family: var(--a-font-mono);
+  font-size: var(--a-fs-md);
+  outline: none;
+
+  &:disabled { opacity: 0.5; }
+}
+
+.sortable-list-remove {
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  padding: 0.2rem;
+  color: var(--c-text-dimmer);
+  font-size: var(--a-fs-md);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { color: var(--c-danger); }
+  &:disabled { opacity: 0.3; cursor: default; }
+}
+
+.sortable-list-add {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+
+  .sortable-list-input {
+    width: 100%;
+    padding: 0.3rem 0.4rem;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--a-radius-sm);
+
+    &:focus { border-color: var(--c-info); }
+  }
+}

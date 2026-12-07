@@ -1,0 +1,51 @@
+{
+  "name": "@autere/aurora",
+  "version": "0.9.6",
+  "description": "Themeable UI pattern library: SCSS sources, one compiled CSS entry point and a dependency-free behaviour script.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/autere/aurora.git"
+  },
+  "keywords": [
+    "css",
+    "scss",
+    "ui",
+    "design-system",
+    "themes"
+  ],
+  "sideEffects": [
+    "*.css",
+    "catalog/assets/*.css",
+    "catalog/assets/aurora.js"
+  ],
+  "exports": {
+    ".": "./catalog/assets/aurora.js",
+    "./aurora.css": "./catalog/assets/aurora.css",
+    "./bg/*": "./catalog/assets/bg/*",
+    "./scss/*": "./src/scss/*",
+    "./fontawesome.css": "./catalog/assets/fontawesome.css"
+  },
+  "files": [
+    "catalog/assets/aurora.css",
+    "catalog/assets/aurora.js",
+    "catalog/assets/bg",
+    "src/scss",
+    "skills",
+    "LICENSE",
+    "README.md",
+    "catalog/assets/fontawesome.css",
+    "catalog/assets/fa"
+  ],
+  "scripts": {
+    "build": "./build.sh",
+    "prepack": "./build.sh",
+    "serve": "python3 -m http.server 38080 --directory catalog",
+    "start": "./build.sh && python3 -m http.server 38080 --directory catalog"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "sass": "^1.93.2"
+  }
+}

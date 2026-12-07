@@ -1,0 +1,132 @@
+// aurora - base reset and layout utilities.
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--c-surface-deep);
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  font-family: var(--a-font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--c-text-2);
+  background: transparent;
+  // The page image is a child of body, so body has to be the stacking context
+  // it lives in: the layer then paints above whatever background a consumer
+  // gives body and below the content. (On html it was painted underneath the
+  // body background and vanished as soon as an app set one.)
+  isolation: isolate;
+}
+
+// Theme background: a viewport-fixed layer behind everything. `background-
+// attachment: fixed` is unreliable (and ignored on iOS), a fixed element never
+// scrolls anywhere. The veil is painted with the image so text stays readable.
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--c-surface-deep);
+  background-image: linear-gradient(var(--c-page-veil), var(--c-page-veil)),
+    var(--c-page-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+h1, h2, h3, h4, p, figure, pre { margin: 0; }
+h1, h2, h3, h4 { font-size: inherit; font-weight: 600; color: var(--c-text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--c-link); }
+
+:focus-visible { outline: none; box-shadow: var(--a-focus-ring); }
+
+// An editable region (rich-text editor) sits inside a control that already
+// shows focus; a second ring around the text is noise.
+[contenteditable]:focus-visible { box-shadow: none; }
+
+// -- utilities -----------------------------------------------------------------
+.row { display: flex; align-items: center; gap: var(--a-space-2); }
+// A row of labelled fields with a trailing control: the label sits above the
+// control, so centre alignment puts a button beside the label. Bottom-align
+// instead, and give the button the control height of the inputs.
+.row--fields { align-items: flex-end; flex-wrap: wrap; }
+.row--fields > .btn { min-height: var(--a-control-height); }
+.row-end { margin-left: auto; }
+.stack { display: flex; flex-direction: column; gap: var(--a-space-2); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--a-space-4); }
+.grow { flex: 1; min-width: 0; min-height: 0; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: var(--a-font-mono); }
+.muted { color: var(--c-text-ghost); }
+.faint { color: var(--c-text-dimmest); }
+
+// Text colour, same names as the border utilities.
+.text-default { color: var(--c-text); }
+.text-muted   { color: var(--c-muted); }
+.text-faint   { color: var(--c-text-dimmest); }
+.text-success { color: var(--c-success); }
+.text-danger  { color: var(--c-danger); }
+.text-warning { color: var(--c-warning); }
+.text-info    { color: var(--c-info); }
+.text-live    { color: var(--c-amber); }
+
+// Background colour: the tint of the state plus the text colour that belongs to
+// it, so a .bg-* element is readable on its own in every theme.
+.bg-default { background: var(--c-border);     color: var(--c-text-2); }
+.bg-success { background: var(--c-success-bg); color: var(--c-success); }
+.bg-danger  { background: var(--c-danger-bg);  color: var(--c-danger); }
+.bg-warning { background: var(--c-gold-bg-3);  color: var(--c-warning); }
+.bg-info    { background: var(--c-info-bg);    color: var(--c-info); }
+.bg-live    { background: var(--c-gold-bg);    color: var(--c-amber); }
+
+// Border colour on any element: 1px solid in the state palette.
+.border-default { border: 1px solid var(--c-border-2); }
+.border-success { border: 1px solid var(--c-success); }
+.border-danger  { border: 1px solid var(--c-danger); }
+.border-warning { border: 1px solid var(--c-warning); }
+.border-info    { border: 1px solid var(--c-info); }
+.border-live    { border: 1px solid var(--c-amber); }
+
+// Small uppercase section label, used above fields and list groups.
+.eyebrow {
+  font-size: var(--a-fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-text-ghost-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Font Awesome draws every glyph on the baseline inside a 1em box, so flex
+// centring lands the ink about 0.09em below the middle of the row. Nudge glyphs
+// back up wherever an icon sits beside a label. The em is the icon's own font
+// size, which is what the offset scales with.
+// Icon-only controls are sized to the glyph, so their box centring is already
+// right - the nudge is for an icon that sits beside a label.
+:is(.btn, .chrome-action, .chrome-tab, .chrome-subnav-item, .dropdown-item, .menu-item, .typeahead-option, .tab)
+  > i[class*='fa-'] {
+  transform: translateY(-0.09em);
+}
+
+:is(.btn-icon, .chrome-action--icon) > i[class*='fa-'] { transform: none; }

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora chrome demo</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+  <script>
+    // layout=sidebar switches to the side-rail chrome; default is the tab bar.
+    addEventListener('DOMContentLoaded', () => {
+      if (new URLSearchParams(location.search).get('layout') === 'sidebar') {
+        document.querySelector('.chrome').classList.add('chrome--sidebar');
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Nimbus</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="#">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">Nimbus</span>
+          <span class="chrome-brand-sub">console</span>
+        </a>
+        <div class="chrome-actions">
+          <a class="chrome-action" href="#">Docs</a>
+          <button class="chrome-action chrome-action--icon" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+          <div class="dropdown">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Account <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Signed in</span>
+              <a class="dropdown-item" href="#">Profile</a>
+              <a class="dropdown-item" href="#">Preferences</a>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item">Sign out</button>
+            </div>
+          </div>
+          <span class="badge warning">3</span>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">Nimbus workspace</h1>
+            <p class="chrome-context-desc">eu-north-1 &middot; all systems normal</p>
+          </div>
+          <div class="chrome-context-actions">
+            <button class="chrome-action">Refresh</button>
+            <button class="chrome-action">New job</button>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Primary" data-demo-nav>
+          <a class="chrome-tab" href="#">Overview</a>
+          <a class="chrome-tab" href="#">Jobs <span class="badge">12</span></a>
+          <div class="chrome-nav-group is-open">
+            <a class="chrome-tab is-active" href="#">Settings</a>
+            <div class="chrome-subnav">
+              <a class="chrome-subnav-item" href="#">General</a>
+              <a class="chrome-subnav-item is-active" href="#" aria-current="page">Integrations</a>
+              <a class="chrome-subnav-item" href="#">Notifications</a>
+            </div>
+          </div>
+          <a class="chrome-tab" href="#">Docs</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <div class="row">
+          <h2>Overview</h2>
+          <div class="row-end btn-group">
+            <button class="btn btn-sm">Refresh</button>
+            <button class="btn btn-sm btn-primary">New job</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-header">
+              <span class="card-title">Status <span class="badge success">live</span></span>
+            </div>
+            <div class="card-body">
+              <div class="row"><span class="connection-dot dot-green"></span> <span class="stat-value stat-value--compact">3</span>
+                <span class="muted">running jobs</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+              <span class="stat-label">62% of the daily budget</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <span class="card-title">Recent activity</span>
+              <div class="card-actions"><button class="btn btn-sm">View all</button></div>
+            </div>
+            <div class="card-body">
+              <ul class="list">
+                <li class="list-item">
+                  <span class="connection-dot dot-yellow"></span>
+                  <span class="list-item-main">
+                    <span class="list-item-title">nightly ledger import</span>
+                    <span class="list-item-meta">running &middot; 4m</span>
+                  </span>
+                </li>
+                <li class="list-item">
+                  <span class="connection-dot dot-gray"></span>
+                  <span class="list-item-main">
+                    <span class="list-item-title">search index rebuild</span>
+                    <span class="list-item-meta">queued &middot; 1h</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <section class="card card--flush">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th>Name</th><th>State</th><th>Owner</th><th class="data-table-actions">Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Name">api-gateway-review</td>
+                  <td data-label="State"><span class="badge success">running</span></td>
+                  <td data-label="Owner" class="mono">team-platform</td>
+                  <td data-label="Actions" class="data-table-actions"><button class="btn btn-sm">Open</button></td>
+                </tr>
+                <tr>
+                  <td data-label="Name">migrate-search-index</td>
+                  <td data-label="State"><span class="badge warning">queued</span></td>
+                  <td data-label="Owner" class="mono">team-search</td>
+                  <td data-label="Actions" class="data-table-actions"><button class="btn btn-sm">Open</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>Nimbus console</span>
+      <span class="chrome-footer-end">aurora chrome demo</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+</body>
+</html>

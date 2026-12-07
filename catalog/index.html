@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora - pattern library</title>
+  <link rel="stylesheet" href="assets/aurora.css">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Aurora</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="index.html">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">aurora</span>
+          <span class="chrome-brand-sub">pattern library</span>
+        </a>
+        <div class="chrome-actions">
+          <button class="chrome-action" data-modal-open="about-modal">About</button>
+          <div class="dropdown chrome-theme-menu">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Theme: <span data-option-label>System</span> <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Theme</span>
+              <button class="dropdown-item" data-option="system">System</button>
+              <button class="dropdown-item" data-option="dawn">Dawn</button>
+              <button class="dropdown-item" data-option="day">Day</button>
+              <button class="dropdown-item" data-option="dusk">Dusk</button>
+              <button class="dropdown-item" data-option="night">Night</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">Overview</h1>
+            <p class="chrome-context-desc">A small, themeable UI pattern library</p>
+          </div>
+          <div class="chrome-context-actions">
+            <a class="chrome-action" href="assets/aurora.css" download>Download CSS</a>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Catalog">
+          <a class="chrome-tab" href="index.html" aria-current="page">Overview</a>
+          <a class="chrome-tab" href="chrome.html">Chrome</a>
+          <a class="chrome-tab" href="components.html">Components</a>
+          <a class="chrome-tab" href="patterns.html">Patterns</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <section class="hero">
+          <span class="eyebrow">v0.1.0</span>
+          <h1>aurora</h1>
+          <p class="doc-lead">
+            A small, themeable UI pattern library: one CSS file, one optional
+            behaviour script, four themes and a system default. It is organised into identifiable
+            components (<code>.card</code>, <code>.badge</code>,
+            <code>.data-table</code> ...) and the patterns built from them.
+          </p>
+          <div class="row">
+            <a class="btn btn-primary" href="chrome.html">Explore the chrome</a>
+            <a class="btn" href="components.html">Components</a>
+            <a class="btn btn-ghost" href="patterns.html">Patterns</a>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Quick start</h2>
+          <ol class="doc-list">
+            <li>Copy <code>src/scss</code> (SCSS) or <code>catalog/assets/aurora.css</code> (built CSS) into your app.</li>
+            <li>Add the chrome frame: <code>.chrome</code> around header, context, nav, main and footer.</li>
+            <li>Use the component classes inside <code>.chrome-content</code>.</li>
+            <li>Load <code>aurora.js</code> if you want the drawer, dropdown, modal and tabs to work without your own JS.</li>
+          </ol>
+          <div class="demo">
+            <div class="demo-head">page shell <button class="btn btn-sm btn-ghost" data-copy>copy</button></div>
+            <div class="demo-code">
+<pre class="pre">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="aurora.css"&gt;
+  &lt;script src="aurora.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="chrome"&gt;
+    &lt;div class="chrome-mobilebar"&gt;...hamburger + title...&lt;/div&gt;
+    &lt;div class="chrome-top"&gt;
+      &lt;header class="chrome-header"&gt;...logo, actions...&lt;/header&gt;
+      &lt;div class="chrome-nav-region"&gt;
+        &lt;div class="chrome-context"&gt;...title, description, actions...&lt;/div&gt;
+        &lt;nav class="chrome-nav"&gt;...chrome-tab items...&lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;main class="chrome-main"&gt;
+      &lt;div class="chrome-content"&gt;...cards, tables, forms...&lt;/div&gt;
+    &lt;/main&gt;
+    &lt;footer class="chrome-footer"&gt;...&lt;/footer&gt;
+    &lt;div class="chrome-scrim" data-chrome-close&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+          </div>
+          <p class="doc-text">
+            The frame is at least <code>100dvh</code>: the content sheet takes every
+            remaining pixel, so short pages still fill the browser height. The whole
+            page scrolls and the footer sits at the end of the document. The header
+            is transparent and the rows are separated by small margins, so the page
+            image shows between the context, the tabs and the content;
+            <code>.chrome--sticky-header</code> opts into a pinned header.
+          </p>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Navigation modes</h2>
+          <div class="doc-grid">
+            <div class="card">
+              <div class="card-header"><span class="card-title">Primary nav as tabs</span><span class="badge info">default</span></div>
+              <div class="card-body">
+                <p class="doc-text">Header on top, primary navigation as a horizontal tab bar underneath, content, footer.</p>
+                <code>.chrome</code>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><span class="card-title">Primary nav as sidebar</span></div>
+              <div class="card-body">
+                <p class="doc-text">Same header and footer, primary navigation as a left rail that runs the full page height, stays in view and scrolls on its own. The footer sits beside it.</p>
+                <code>.chrome.chrome--sidebar</code>
+              </div>
+            </div>
+          </div>
+          <p class="doc-text">
+            Below 768px both modes collapse the header and the primary nav into
+            one drawer: header items first, then the nav tabs. See
+            <a href="chrome.html">Chrome</a> for live previews, including phone frames.
+          </p>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Theming</h2>
+          <p class="doc-text">
+            Every component reads CSS variables. Themes only swap the palette;
+            structure, radii and spacing live in <code>--a-*</code> tokens.
+            Four palettes ship - <code>dawn</code>, <code>day</code>,
+            <code>dusk</code>, <code>night</code> - and with no
+            <code>data-theme</code> set the page follows the OS
+            (<code>prefers-color-scheme</code>: day on light, night on dark).
+            Set <code>data-theme</code> on <code>&lt;html&gt;</code>, or redefine
+            the variables for your own theme. Each theme also brings a subtle
+            fixed background image (<code>--c-page-image</code>, veiled by
+            <code>--c-page-veil</code>) that the translucent header, tabs and
+            sidebar show through. The switcher in the header is live.
+          </p>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-surface-deep)"></div><div class="swatch-label">--c-surface-deep</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-surface)"></div><div class="swatch-label">--c-surface</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-surface-2)"></div><div class="swatch-label">--c-surface-2</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-border)"></div><div class="swatch-label">--c-border</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-text)"></div><div class="swatch-label">--c-text</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-accent)"></div><div class="swatch-label">--c-accent</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-success)"></div><div class="swatch-label">--c-success</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-warning)"></div><div class="swatch-label">--c-warning</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-danger)"></div><div class="swatch-label">--c-danger</div></div>
+            <div class="swatch"><div class="swatch-color" style="background:var(--c-info)"></div><div class="swatch-label">--c-info</div></div>
+          </div>
+          <div class="demo">
+            <div class="demo-head">custom theme</div>
+            <div class="demo-code">
+<pre class="pre">html[data-theme='mint'] {
+  --c-surface-deep: #0f1f1a;
+  --c-surface:      #14261f;
+  --c-surface-2:    #1b3128;
+  --c-border:       #2b4a3c;
+  --c-border-2:     #3a6350;
+  --c-text:         #e6f5ec;
+  --c-text-2:       #d6ecdf;
+  --c-text-ghost:   #87a595;
+  --c-accent:       #4fd1a5;
+  --c-accent-ring:  rgba(79, 209, 165, 0.35);
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">What is in the box</h2>
+          <ul class="doc-list">
+            <li><strong>Chrome</strong> - the app frame with two primary-nav modes, mobile drawer included.</li>
+            <li><strong>23 components</strong> - buttons, badges, cards, tables, modals, forms, dropdowns, tabs, lists, stats, progress, chips, alerts, empty states, spinners, code, dividers, tooltips, status dots.</li>
+            <li><strong>7 patterns</strong> - card dashboard, responsive record table, split page, master/detail, dialog form, editable list, alerts and toasts.</li>
+            <li><strong>4 themes + system</strong> - dawn, day, dusk, night; follows the OS by default.</li>
+            <li><strong>Markdown docs</strong> - the same documentation in <code>skills/aurora/</code>.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>aurora 0.1.0</span>
+      <span class="chrome-footer-end">one css file &middot; one small script &middot; four themes</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+</body>
+</html>
