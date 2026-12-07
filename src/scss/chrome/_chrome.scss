@@ -867,7 +867,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
     margin-left: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    gap: var(--a-context-actions-gap);
   }
 
   // The drawer is vertical as well, so groups can show their second level.

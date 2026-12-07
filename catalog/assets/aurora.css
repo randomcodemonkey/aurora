@@ -1421,7 +1421,7 @@ body.is-resizing {
     margin-left: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
+    gap: var(--a-context-actions-gap);
   }
   .chrome-nav-group {
     display: flex;
