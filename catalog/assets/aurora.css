@@ -2164,6 +2164,12 @@ body.is-resizing {
   left: 0;
 }
 
+.dropdown-menu--scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .dropdown-item {
   display: flex;
   align-items: center;

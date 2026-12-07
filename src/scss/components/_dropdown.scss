@@ -33,6 +33,10 @@
 
 .dropdown-menu--left { right: auto; left: 0; }
 
+// Long lists (models, sessions): the panel scrolls instead of running off the
+// viewport.
+.dropdown-menu--scroll { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+
 .dropdown-item {
   display: flex;
   align-items: center;

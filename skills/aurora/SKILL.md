@@ -42,6 +42,30 @@ npm run serve   # python3 -m http.server 38080 --directory catalog
 The build also copies Font Awesome Free out of `node_modules`, so run
 `npm install` once in the repo; nothing else in the repo needs node_modules.
 
+## Versions and the local dev loop
+
+**Do not bump the version for a fix.** The number in `package.json` moves only
+when a batch of fixes is being released - that is a decision for the user, made
+when the change is committed/pushed, not after every small edit.
+
+A consumer that installs the release tarball (autere does) still has to pick up
+your local build. Reinstall the **same** version into its `node_modules` - npm
+will not do it by version number alone, so replace the directory:
+
+```sh
+cd ~/code/aurora && ./build.sh && npm pack            # same version, new tarball
+cd ~/code/autere
+rm -rf node_modules/@randomcodemonkey/aurora
+mkdir -p node_modules/@randomcodemonkey/aurora
+tar -xzf ~/code/aurora/randomcodemonkey-aurora-<version>.tgz \
+  --strip-components=1 -C node_modules/@randomcodemonkey/aurora
+```
+
+`package.json` keeps pointing at the published release URL, so nothing else has
+to change and the tree stays consistent for `npm ci` and the image build. A
+symlink (`ln -s ~/code/aurora node_modules/@randomcodemonkey/aurora`) works the
+same way if you prefer live source over a packed copy.
+
 ## What is in the box
 
 | Layer | Classes | Docs |

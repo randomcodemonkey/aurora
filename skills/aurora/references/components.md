@@ -262,7 +262,9 @@ pill that opens a page or filters a list.
 ```
 
 Right aligned by default; `.dropdown-menu--left` aligns to the left edge.
-State is `.is-open` on the `.dropdown` element.
+`.dropdown-menu--scroll` caps the panel at 60vh and scrolls it - use it for a
+list that can grow (models, sessions). State is `.is-open` on the `.dropdown`
+element.
 
 A `.dropdown` closes on the next click, which is wrong for a form control. For
 checkbox lists - column pickers, multi-select filters - use the `<details>` menu
