@@ -188,38 +188,33 @@ code, .code {
   align-self: auto;
 }
 
-// -- tooltip (CSS only) --------------------------------------------------------
-// <span class="tooltip-host" data-tooltip="text">…</span>
-.tooltip-host {
-  position: relative;
+// -- tooltip ------------------------------------------------------------------
+// Any element with a data-tooltip shows it. aurora.js owns one fixed element
+// and places it inside the viewport, so an ancestor with overflow (a scrolling
+// rail or pane) cannot clip it and it never leaves the window.
+.tooltip-pop {
+  position: fixed;
+  z-index: var(--a-z-tooltip);
+  top: 0;
+  left: 0;
+  max-width: min(24rem, calc(100vw - 1rem));
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.35rem;
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: 0 4px 16px var(--c-overlay-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--a-transition);
 
-  &::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    z-index: var(--a-z-dropdown);
-    top: calc(100% + 0.35rem);
-    left: 50%;
-    width: max-content;
-    max-width: min(24rem, calc(100vw - 1rem));
-    padding: 0.45rem 0.65rem;
-    border: 1px solid var(--c-border);
-    border-radius: 0.35rem;
-    background: var(--c-surface);
-    color: var(--c-text);
-    box-shadow: 0 4px 16px var(--c-overlay-2);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.35;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-50%);
-    transition: opacity var(--a-transition);
-  }
-
-  &:hover::after, &:focus-within::after { opacity: 1; }
+  &.is-visible { opacity: 1; }
 }
 
 // -- toast ----------------------------------------------------------------------

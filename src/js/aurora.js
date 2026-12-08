@@ -11,6 +11,8 @@
 // Copy:    [data-copy] copies its value, or [data-copy-target]'s text.
 // Toast:   aurora.toast(message, {variant, title, timeout}) stacks a toast with
 //          the variant's severity icon (!icon: false to drop it).
+// Tooltip: any [data-tooltip] element shows one fixed tooltip, placed inside
+//          the viewport (flipped above the host when there is no room below).
 // Typeahead: [data-typeahead] filters its option children (or a URL) as you
 //          type; data-multi turns it into a token picker. Url lookups debounce
 //          150ms, send data-typeahead-param=<value> and abort the request they
@@ -653,6 +655,80 @@
     stack.appendChild(el);
     return el;
   };
+
+  // Tooltips: one fixed element for every [data-tooltip]. Fixed keeps it out
+  // of any scrolling ancestor's clip; the placement clamps it into the viewport
+  // and flips it above the host when there is no room below.
+  const tooltipEl = document.createElement('div');
+  tooltipEl.className = 'tooltip-pop';
+  tooltipEl.setAttribute('role', 'tooltip');
+  document.body.appendChild(tooltipEl);
+  let tooltipHost = null;
+
+  const hideTooltip = () => {
+    tooltipHost = null;
+    tooltipEl.classList.remove('is-visible');
+  };
+
+  const placeTooltip = (host) => {
+    const text = host.dataset.tooltip || '';
+    if (!text) { hideTooltip(); return; }
+    if (tooltipEl.textContent !== text) tooltipEl.textContent = text;
+    tooltipEl.classList.add('is-visible');
+    const pad = 8;
+    const gap = 8;
+    const r = host.getBoundingClientRect();
+    const t = tooltipEl.getBoundingClientRect();
+    let top = r.bottom + gap;
+    if (top + t.height > window.innerHeight - pad) top = r.top - gap - t.height;
+    top = Math.max(pad, Math.min(top, window.innerHeight - t.height - pad));
+    const left = Math.max(pad, Math.min(r.left + r.width / 2 - t.width / 2, window.innerWidth - t.width - pad));
+    tooltipEl.style.top = `${Math.round(top)}px`;
+    tooltipEl.style.left = `${Math.round(left)}px`;
+  };
+
+  const showTooltip = (host) => {
+    if (!host.dataset.tooltip) { hideTooltip(); return; }
+    tooltipHost = host;
+    placeTooltip(host);
+  };
+
+  // A visible tooltip follows its host: fixed positioning means it has to be
+  // repositioned on scroll and resize rather than moving with the content.
+  let tooltipFrame = 0;
+  const followTooltip = () => {
+    if (!tooltipHost || tooltipFrame) return;
+    tooltipFrame = requestAnimationFrame(() => {
+      tooltipFrame = 0;
+      if (tooltipHost) placeTooltip(tooltipHost);
+    });
+  };
+
+  const tooltipHostOf = (node) => (node instanceof Element ? node.closest('[data-tooltip]') : null);
+
+  document.addEventListener('pointerover', (e) => {
+    const host = tooltipHostOf(e.target);
+    if (host) {
+      if (host !== tooltipHost) showTooltip(host);
+    } else if (tooltipHost) {
+      hideTooltip();
+    }
+  });
+
+  document.addEventListener('pointerout', (e) => {
+    const host = tooltipHostOf(e.target);
+    if (host && !host.contains(e.relatedTarget)) hideTooltip();
+  });
+
+  document.addEventListener('focusin', (e) => {
+    const host = tooltipHostOf(e.target);
+    if (host) showTooltip(host);
+  });
+
+  document.addEventListener('focusout', hideTooltip);
+  document.addEventListener('pointerdown', hideTooltip);
+  document.addEventListener('scroll', followTooltip, true);
+  window.addEventListener('resize', followTooltip);
 
   window.aurora = Object.assign(window.aurora || {}, {
     toast,

@@ -494,13 +494,19 @@ body scroll, closes on overlay click and Escape.
 <div class="loading-block"><span class="spinner spinner--lg"></span>Loading...</div>
 <div class="empty">Nothing here yet.</div>
 
-<span class="tooltip-host" data-tooltip="Appears on hover">hover me</span>
+<span data-tooltip="Appears on hover">hover me</span>
 <span class="divider"></span>            <!-- vertical rule, stretches -->
 <span class="divider divider--horizontal"></span>
 <code>npm run build</code>
 <pre class="pre">...</pre>
 <span class="kbd">Esc</span>
 ```
+
+Anything with `data-tooltip` shows a tooltip on hover or keyboard focus.
+aurora.js keeps one fixed element for it, so a scrolling rail or pane cannot
+clip it: the tooltip is clamped into the viewport and flips above the host when
+there is no room below. No class is needed; `.tooltip-host` is a no-op kept for
+old markup.
 
 `.empty` centers italic muted text. `.pre` wraps long lines
 (`white-space: pre-wrap`) and never scrolls on its own — the page scrolls.

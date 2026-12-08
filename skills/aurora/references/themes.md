@@ -23,6 +23,7 @@ Two layers:
 | `--a-z-dropdown` | 100 | menus |
 | `--a-z-drawer` | 900 | mobile drawer (scrim = 899) |
 | `--a-z-modal` | 1000 | dialogs |
+| `--a-z-tooltip` | 1200 | tooltips (always on top) |
 | `--a-transition` | 0.15s | hover/colour transitions |
 | `--a-focus-ring` | `0 0 0 2px var(--c-accent-ring)` | `:focus-visible` |
 

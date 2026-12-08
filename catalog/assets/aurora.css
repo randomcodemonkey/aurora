@@ -26,6 +26,7 @@
   --a-z-drawer: 900;
   --a-z-modal: 1000;
   --a-z-toast: 1100;
+  --a-z-tooltip: 1200;
   --a-transition: 0.15s;
   --a-focus-ring: 0 0 0 2px var(--c-accent-ring);
   --c-muted: var(--c-text-ghost);
@@ -2843,16 +2844,11 @@ code, .code {
   align-self: auto;
 }
 
-.tooltip-host {
-  position: relative;
-}
-.tooltip-host::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  z-index: var(--a-z-dropdown);
-  top: calc(100% + 0.35rem);
-  left: 50%;
-  width: max-content;
+.tooltip-pop {
+  position: fixed;
+  z-index: var(--a-z-tooltip);
+  top: 0;
+  left: 0;
   max-width: min(24rem, 100vw - 1rem);
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--c-border);
@@ -2868,10 +2864,9 @@ code, .code {
   overflow-wrap: anywhere;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-50%);
   transition: opacity var(--a-transition);
 }
-.tooltip-host:hover::after, .tooltip-host:focus-within::after {
+.tooltip-pop.is-visible {
   opacity: 1;
 }
 
