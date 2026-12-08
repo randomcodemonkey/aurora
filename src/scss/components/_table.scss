@@ -2,6 +2,8 @@
 // Markup: .table-responsive > table.data-table > thead th + tbody td[data-label].
 // Below 768px the header row disappears and every row becomes a labeled card;
 // data-label renders as the field name, so every td needs one.
+@use '../breakpoints' as *;
+
 .table-responsive {
   overflow-x: auto;
   margin-top: 0.35rem;
@@ -45,7 +47,7 @@
     &:hover, &:focus-within { background: var(--c-hover-tint); }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: $bp-mobile) {
     border-collapse: separate;
 
     thead { display: none; }
@@ -116,7 +118,7 @@
 // onto a second line before they widen the table. Buttons are inline-level, so
 // the cell needs no display override: a td that is not a table-cell loses the
 // row's height and its border stops matching the neighbouring cells.
-@media (min-width: 769px) {
+@media (min-width: #{$bp-mobile + 1px}) {
   .data-table th.data-table-actions {
     text-align: right;
     white-space: nowrap;

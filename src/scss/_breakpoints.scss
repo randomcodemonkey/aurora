@@ -1,0 +1,7 @@
+// Shared breakpoints. Mobile styles use max-width: $bp-mobile; desktop-only
+// styles start at $bp-mobile + 1px.
+
+$bp-mobile: 768px;
+// The login page turns into its mobile sheet earlier than the rest of the UI:
+// a centred 20rem box still reads well past 768px.
+$bp-login: 600px;

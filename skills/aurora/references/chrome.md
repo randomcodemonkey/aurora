@@ -276,10 +276,10 @@ sidebar.
   that scroll inside themselves (a chat transcript, a split editor, a table
   with a pinned header) leave it off.
 - `.chrome-content`: the sheet, full width inside the frame margins, rounded
-  surface with vertical gaps and **no padding**. What sits in it owns its own
-  edges: a card, a table or a pane fills the sheet edge to edge, so a view needs
-  no negative margins and the sheet is never a second frame. Loose content (a
-  heading over cards, a form) adds its own padding.
+  surface with vertical gaps. In tab mode it carries the page gutter
+  (`--a-space-4`, `--a-space-2` on phones); sidebar mode stays flush on desktop
+  because the rail already separates the content. Phones use the standard gutter
+  in both modes. Remove the gutter for a full-bleed view.
 - `.chrome-footer`: flex row that wraps; `.chrome-footer-end` pushes an item
   right. Just text: no border, no background. Not pinned: it sits after the
   content and is reached by scrolling.

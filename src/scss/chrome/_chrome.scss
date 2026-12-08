@@ -7,12 +7,8 @@
 // The rows are separated by small margins, not borders: the page image shows
 // through the gaps. All bar backgrounds are theme variables.
 
+@use '../breakpoints' as *;
 @use '../tokens' as *;
-
-$bp-mobile: 768px;
-// The login page turns into its mobile sheet earlier than the rest of the UI:
-// a centred 20rem box still reads well past 768px.
-$bp-login: 600px;
 
 .chrome {
   display: grid;
@@ -348,9 +344,10 @@ $group-open: ':is(.is-open, :has(.is-active), :has([aria-current="page"]))';
   padding: var(--a-space-1) 1.25rem var(--a-space-2);
 }
 
-// Page content: the sheet that fills the main area. It is a surface, not a
-// padded box: what sits in it (a card, a table, a pane) owns its own edges, so
-// a view that should fill the sheet needs no negative margins.
+// Page content: the sheet that fills the main area. Tab mode carries the page
+// gutter (smaller on phones); sidebar mode stays flush because its rail already
+// separates the content from the frame. Phones use the standard gutter in both
+// modes: a consumer that wants full bleed removes it itself.
 .chrome-content {
   display: flex;
   flex-direction: column;
@@ -362,8 +359,7 @@ $group-open: ':is(.is-open, :has(.is-active), :has([aria-current="page"]))';
 }
 
 // Tab navigation puts the sheet edge right against the view, so the sheet keeps
-// a standard padding and nothing touches its border. The sidebar keeps the
-// flush surface: its rail already separates the content from the frame.
+// a standard padding and nothing touches its border.
 @media (min-width: #{$bp-mobile + 1px}) {
   .chrome:not(.chrome--sidebar) .chrome-content {
     padding: var(--a-space-4);
@@ -1043,6 +1039,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   }
 
   .chrome-content {
+    padding: var(--a-space-2);
     gap: var(--a-space-2);
   }
 }

@@ -1586,6 +1586,7 @@ body.is-resizing {
     padding: var(--a-space-2) var(--a-space-1) var(--a-space-1);
   }
   .chrome-content {
+    padding: var(--a-space-2);
     gap: var(--a-space-2);
   }
 }

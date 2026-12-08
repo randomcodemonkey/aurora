@@ -1,5 +1,6 @@
 // aurora - layout patterns composed from the components.
 // Docs: skills/aurora/references/patterns.md
+@use '../breakpoints' as *;
 
 // -- page with a section rail (settings-style) ---------------------------------
 .page-split {
@@ -75,7 +76,7 @@
   overflow-y: auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: $bp-mobile) {
   .page-split { flex-direction: column; align-items: stretch; }
 
   .page-split-side {
@@ -129,7 +130,7 @@
   overflow: auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: $bp-mobile) {
   .split-pane { flex-direction: column; }
   .split-pane-side { width: 100%; max-width: none; max-height: 40%; border-right: 0; border-bottom: 1px solid var(--c-border); }
 }
