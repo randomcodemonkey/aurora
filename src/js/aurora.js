@@ -139,7 +139,12 @@
     if (chrome.dataset.railReady || !qs('.chrome-nav-region', chrome)) return;
     chrome.dataset.railReady = '1';
 
-    const region = qs('.chrome-nav-region', chrome);
+    // The region is often display: contents (the rail is a grid column), so it
+    // has no box of its own: measure the rail column instead.
+    const railWidth = () => {
+      const col = parseFloat(getComputedStyle(chrome).gridTemplateColumns);
+      return Number.isFinite(col) && col > 0 ? col : 200;
+    };
     const clamp = (w) => Math.max(180, Math.min(w, 480));
     const set = (w) => chrome.style.setProperty('--a-nav-width', Math.round(clamp(w)) + 'px');
     const remember = (w) => localStorage.setItem(WIDTH_KEY, String(Math.round(clamp(w))));
@@ -161,7 +166,7 @@
 
     handle.addEventListener('pointerdown', (e) => {
       startX = e.clientX;
-      startW = width = region.getBoundingClientRect().width;
+      startW = width = railWidth();
       handle.setPointerCapture(e.pointerId);
       document.body.classList.add('is-resizing');
       e.preventDefault();
@@ -184,7 +189,7 @@
 
     handle.addEventListener('keydown', (e) => {
       const step = e.shiftKey ? 40 : 16;
-      const current = region.getBoundingClientRect().width;
+      const current = railWidth();
       if (e.key === 'ArrowLeft') set((width = current - step));
       else if (e.key === 'ArrowRight') set((width = current + step));
       else if (e.key === 'Home') set((width = 180));
