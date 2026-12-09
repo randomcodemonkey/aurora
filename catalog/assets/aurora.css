@@ -487,7 +487,8 @@ a {
   flex-wrap: wrap;
 }
 
-.row--fields > .btn {
+.row--fields > .btn,
+.row--fields > .checkbox-row {
   min-height: var(--a-control-height);
 }
 

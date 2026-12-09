@@ -95,11 +95,14 @@ a { color: var(--c-link); }
   gap: var(--a-space-2);
   margin-left: auto;
 }
-// A row of labelled fields with a trailing control: the label sits above the
-// control, so centre alignment puts a button beside the label. Bottom-align
-// instead, and give the button the control height of the inputs.
+// A row of labelled fields with a trailing control (use as `row row--fields`):
+// the label sits above the control, so centre alignment puts a button beside
+// the label. Bottom-align instead, and give every trailing control the control
+// height of the inputs - a bare checkbox or a button is shorter than a field,
+// and would otherwise hang off the input's line.
 .row--fields { align-items: flex-end; flex-wrap: wrap; }
-.row--fields > .btn { min-height: var(--a-control-height); }
+.row--fields > .btn,
+.row--fields > .checkbox-row { min-height: var(--a-control-height); }
 .row-end { margin-left: auto; }
 .stack { display: flex; flex-direction: column; gap: var(--a-space-2); }
 .stack-lg { display: flex; flex-direction: column; gap: var(--a-space-4); }

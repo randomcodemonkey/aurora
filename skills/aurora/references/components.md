@@ -605,7 +605,7 @@ marks the button `.is-copied` for 1.5s.
 | Class | Effect |
 | --- | --- |
 | `.row` | flex row, centered, gap |
-| `.row--fields` | `.row` for labelled fields plus a trailing button: bottom-aligned, wrapping |
+| `.row--fields` | `.row` for labelled fields plus trailing controls (a button, a bare `.checkbox-row`): bottom-aligned so the controls share the inputs' line, wrapping |
 | `.row-end` | `margin-left: auto` (push to the row end) |
 | `.stack`, `.stack-lg` | flex column with small / large gap |
 | `.grow` | `flex: 1; min-width: 0; min-height: 0` |
