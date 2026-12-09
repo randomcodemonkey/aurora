@@ -40,6 +40,9 @@
   border: 1px solid transparent;
   border-radius: var(--a-radius);
   font-size: 0.85rem;
+  // Messages carry ids, urls and stack traces: an unbroken token must wrap
+  // instead of running out of the alert (and out of a modal body).
+  overflow-wrap: anywhere;
 
   &.success { background: var(--c-success-bg); border-color: var(--c-success-border); color: var(--c-success); }
   &.danger  { background: var(--c-danger-bg);  border-color: var(--c-danger-border);  color: var(--c-danger); }
@@ -80,7 +83,7 @@
 }
 
 .alert-body,
-.toast-body { min-width: 0; }
+.toast-body { min-width: 0; overflow-wrap: anywhere; }
 
 .alert-title,
 .toast-title {

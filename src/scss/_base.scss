@@ -46,7 +46,10 @@ body::before {
 h1, h2, h3, h4, p, figure, pre { margin: 0; }
 h1, h2, h3, h4 { font-size: inherit; font-weight: 600; color: var(--c-text); }
 button, input, select, textarea { font: inherit; color: inherit; }
-a { color: var(--c-link); }
+a {
+  color: var(--c-link);
+  text-decoration: none;
+}
 
 :focus-visible { outline: none; box-shadow: var(--a-focus-ring); }
 

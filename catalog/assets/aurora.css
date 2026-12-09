@@ -433,6 +433,7 @@ button, input, select, textarea {
 
 a {
   color: var(--c-link);
+  text-decoration: none;
 }
 
 :focus-visible {
@@ -2688,6 +2689,7 @@ a.list-item:hover {
   border: 1px solid transparent;
   border-radius: var(--a-radius);
   font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 .alert.success {
   background: var(--c-success-bg);
@@ -2741,6 +2743,7 @@ a.list-item:hover {
 .alert-body,
 .toast-body {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .alert-title,
