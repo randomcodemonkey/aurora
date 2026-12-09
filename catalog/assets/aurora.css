@@ -163,6 +163,9 @@ html[data-theme=day] {
   --c-text-ghost-2: #8f98ad;
   --c-text-dimmer: #9ca5b6;
   --c-text-dimmest: #b8bec9;
+  --c-brand-sub: #636b7b;
+  --c-context-desc: #626b7d;
+  --c-tab: #626b7d;
   --c-overlay-dark: rgba(15, 18, 28, 0.72);
   --c-overlay: rgba(15, 18, 28, 0.4);
   --c-overlay-2: rgba(15, 18, 28, 0.32);
@@ -238,6 +241,9 @@ html[data-theme=day] {
     --c-text-ghost-2: #8f98ad;
     --c-text-dimmer: #9ca5b6;
     --c-text-dimmest: #b8bec9;
+    --c-brand-sub: #636b7b;
+    --c-context-desc: #626b7d;
+    --c-tab: #626b7d;
     --c-overlay-dark: rgba(15, 18, 28, 0.72);
     --c-overlay: rgba(15, 18, 28, 0.4);
     --c-overlay-2: rgba(15, 18, 28, 0.32);
@@ -717,7 +723,7 @@ a {
   white-space: nowrap;
   font-size: var(--a-fs-sm);
   font-weight: 400;
-  color: var(--c-text-ghost-2);
+  color: var(--c-brand-sub, var(--c-text-ghost-2));
 }
 
 .chrome-actions {
@@ -812,7 +818,7 @@ a {
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--a-fs-sm);
-  color: var(--c-text-ghost);
+  color: var(--c-context-desc, var(--c-text-ghost));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -847,7 +853,7 @@ a {
   padding: 0.75rem 0.8rem;
   border: 0;
   background: transparent;
-  color: var(--c-muted);
+  color: var(--c-tab, var(--c-muted));
   font-family: inherit;
   text-align: left;
   line-height: 1.2;

@@ -106,7 +106,7 @@
   white-space: nowrap;
   font-size: var(--a-fs-sm);
   font-weight: 400;
-  color: var(--c-text-ghost-2);
+  color: var(--c-brand-sub, var(--c-text-ghost-2));
 }
 
 .chrome-actions {
@@ -199,7 +199,7 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--a-fs-sm);
-  color: var(--c-text-ghost);
+  color: var(--c-context-desc, var(--c-text-ghost));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -235,7 +235,7 @@
   padding: 0.75rem 0.8rem;
   border: 0;
   background: transparent;
-  color: var(--c-muted);
+  color: var(--c-tab, var(--c-muted));
   font-family: inherit;
   // Tabs are buttons: without this the rail's block tabs centre their text.
   text-align: left;
