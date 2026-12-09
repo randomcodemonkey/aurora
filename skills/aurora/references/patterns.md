@@ -7,7 +7,9 @@ markup below is the whole recipe.
 
 Title on the left, actions on the right. The strip is one control tall with or
 without actions, so a page without any lines up with one that has them; it has
-the container inset and the bottom margin built in.
+the container inset and the bottom margin built in. Inside a spaced container
+(`.stack`, `.stack-lg`, `.chrome-content`) the bottom margin is dropped - the
+gap already spaces the page.
 
 ```html
 <div class="header-row">

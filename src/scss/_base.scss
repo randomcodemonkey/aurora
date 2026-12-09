@@ -72,10 +72,11 @@ a { color: var(--c-link); }
   margin-bottom: var(--a-space-3);
 }
 
-// Inside a spaced stack the gap is the spacing: a header row's own bottom margin
-// would double it.
+// Inside a spaced container the gap is the spacing: a header row's own bottom
+// margin would double it.
 .stack-lg > .header-row,
-.stack > .header-row {
+.stack > .header-row,
+.chrome-content > .header-row {
   margin-bottom: 0;
 }
 
