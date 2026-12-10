@@ -530,7 +530,7 @@ a {
 }
 
 .faint {
-  color: var(--c-text-dimmest);
+  color: var(--c-text-faint);
 }
 
 .text-default {
@@ -542,7 +542,7 @@ a {
 }
 
 .text-faint {
-  color: var(--c-text-dimmest);
+  color: var(--c-text-faint);
 }
 
 .text-success {

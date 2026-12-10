@@ -114,12 +114,12 @@ a {
 // A utility, so it beats a component's own font: `.textarea.mono` is mono.
 .mono { font-family: var(--a-font-mono) !important; }
 .muted { color: var(--c-text-ghost); }
-.faint { color: var(--c-text-dimmest); }
+.faint { color: var(--c-text-faint); }
 
 // Text colour, same names as the border utilities.
 .text-default { color: var(--c-text); }
 .text-muted   { color: var(--c-muted); }
-.text-faint   { color: var(--c-text-dimmest); }
+.text-faint   { color: var(--c-text-faint); }
 .text-success { color: var(--c-success); }
 .text-danger  { color: var(--c-danger); }
 .text-warning { color: var(--c-warning); }
