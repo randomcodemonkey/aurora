@@ -4,6 +4,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+// The UA [hidden] rule loses to any component that sets its own display (an
+// .alert with an icon is a grid), so hidden has to win outright.
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

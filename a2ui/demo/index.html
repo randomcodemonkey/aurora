@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aurora-a2ui demo</title>
+  <link rel="stylesheet" href="../../catalog/assets/aurora.css">
+  <link rel="stylesheet" href="../../catalog/assets/fontawesome.css">
+  <link rel="stylesheet" href="../a2ui.css">
+  <script src="../../catalog/assets/aurora.js" defer></script>
+  <script type="module">
+    import { createAuroraA2ui } from '../src/index.js';
+
+    const actions = document.createElement('pre');
+    actions.className = 'pre';
+    actions.id = 'actions';
+    const target = document.createElement('div');
+    target.id = 'agent-ui';
+    document.body.append(target, actions);
+
+    const a2ui = createAuroraA2ui({
+      target,
+      onAction: (message) => {
+        actions.textContent += JSON.stringify(message.action, null, 2) + '\n';
+        if (message.action.name === 'refresh') {
+          a2ui.handleEvent({
+            type: 'ACTIVITY_SNAPSHOT',
+            messageId: 'demo',
+            activityType: 'a2ui-surface',
+            replace: true,
+            content: {
+              a2ui_operations: [
+                { version: '1.0', updateDataModel: { surfaceId: 'app', path: '/refreshed', value: new Date().toISOString() } },
+              ],
+            },
+          });
+        }
+      },
+    });
+    window.a2ui = a2ui;
+
+    const t = (text, variant) => ({ component: 'Text', text, ...(variant ? { variant } : {}) });
+    const b = (label, variant, action) => ({ component: 'Button', label, variant, ...(action ? { action: { event: { name: action } } } : {}) });
+
+    const components = [
+      { id: 'root', component: 'Chrome', brand: 'Nimbus', brandSub: 'console', brandHref: '#',
+        logo: '../../catalog/assets/logo.svg', title: 'Overview', description: 'Workspace and running jobs',
+        crumbs: [{ label: 'repositories', href: '#' }, { label: 'aurora' }],
+        actions: ['header-badge', 'header-menu', 'header-button'],
+        contextActions: ['refresh'],
+        nav: [
+          { label: 'Overview', href: '#', active: true },
+          { label: 'Jobs', href: '#', badge: '12' },
+          { label: 'Settings', href: '#', items: [{ label: 'General', href: '#', active: true }, { label: 'Integrations', href: '#', dot: 'green' }] },
+        ],
+        footer: 'Nimbus console', footerEnd: 'v1.4.0',
+        children: ['page'] },
+      { id: 'header-badge', component: 'Badge', label: '3', variant: 'warning' },
+      { id: 'header-menu', component: 'Dropdown', label: 'Account', items: [{ label: 'Profile' }, { label: 'Sign out' }] },
+      { id: 'header-button', component: 'Button', label: 'Docs', variant: 'chrome' },
+      { id: 'refresh', component: 'Button', label: 'Refresh', variant: 'chrome', action: { event: { name: 'refresh' } } },
+
+      { id: 'page', component: 'Column', gap: 'lg', children: ['header-row', 'grid', 'table-card', 'split', 'form-card', 'misc-card', 'tabs-card', 'modal-host', 'toasts'] },
+      { id: 'header-row', component: 'HeaderRow', title: 'Stacks', actions: ['new-stack'] },
+      { id: 'new-stack', component: 'Button', label: 'New stack', variant: 'primary', action: { event: { name: 'new-stack', context: { source: 'header' } } } },
+
+      { id: 'grid', component: 'Grid', columns: '3', children: ['card-stat', 'card-progress', 'card-detail'] },
+      { id: 'card-stat', component: 'Card', title: 'Status', badge: 'live', badgeVariant: 'success', children: ['dot-row', 'stat'] },
+      { id: 'dot-row', component: 'Row', children: ['dot', 'connected'] },
+      { id: 'dot', component: 'Badge', label: 'connected', variant: 'success', pulse: true },
+      { id: 'connected', component: 'Text', text: 'worker-a', variant: 'mono' },
+      { id: 'stat', component: 'Stat', value: { '@call': 'formatNumber', args: { value: 1284 } }, label: 'running jobs' },
+      { id: 'card-progress', component: 'Card', title: 'Quota', actions: ['refresh-small'], children: ['progress'] },
+      { id: 'refresh-small', component: 'Button', label: 'Refresh', size: 'sm', action: { event: { name: 'refresh' } } },
+      { id: 'progress', component: 'Progress', value: 72, variant: 'warning' },
+      { id: 'card-detail', component: 'Card', title: 'Region', children: ['detail-1', 'divider-h', 'detail-2'] },
+      { id: 'detail-1', component: 'DetailRow', key: 'Region', value: 'eu-north-1' },
+      { id: 'divider-h', component: 'Divider' },
+      { id: 'detail-2', component: 'DetailRow', key: 'Build', value: '0.10.0' },
+
+      { id: 'table-card', component: 'Card', title: 'Jobs', flush: true, actions: ['table-menu'], children: ['table'] },
+      { id: 'table-menu', component: 'Menu', label: 'Columns', right: true, items: [{ label: 'Name', active: true }, { label: 'Owner' }] },
+      { id: 'table', component: 'Table',
+        columns: [
+          { label: 'Name', key: 'name', format: 'mono' },
+          { label: 'State', key: 'state', format: 'badge' },
+          { label: 'Actions', key: 'actions', format: 'actions' },
+        ],
+        rows: { '@path': '/jobs' },
+        toolbar: ['table-toolbar'],
+        footer: ['table-footer'],
+        empty: 'No jobs yet.' },
+      { id: 'table-toolbar', component: 'Toolbar', children: ['search'], end: ['clear'] },
+      { id: 'search', component: 'TextField', label: 'Filter', value: { '@path': '/filter' }, placeholder: 'name' },
+      { id: 'clear', component: 'Button', label: 'Clear', size: 'sm', action: { event: { name: 'clear' } } },
+      { id: 'table-footer', component: 'Text', text: 'Showing 1-3 of 24', variant: 'caption' },
+
+      { id: 'split', component: 'PageSplit', sections: [ { id: 'general', title: 'General', child: 'split-general' }, { id: 'integrations', title: 'Integrations', child: 'split-integrations' } ] },
+      { id: 'split-general', component: 'Card', title: 'General', children: ['split-note'] },
+      { id: 'split-note', component: 'Text', text: 'Deep-linked section.' },
+      { id: 'split-integrations', component: 'List', children: { componentId: 'job-row', path: '/jobs' } },
+      { id: 'job-row', component: 'ListItem', title: { '@path': 'name' }, meta: { '@path': 'state' }, dot: 'green', badge: { '@path': 'state' }, badgeVariant: 'success' },
+
+      { id: 'form-card', component: 'Card', title: 'Form', children: ['form'] },
+      { id: 'form', component: 'FormSection', title: 'General', actions: ['add'], children: ['name-field', 'long-field', 'row-fields', 'pick', 'slider', 'date', 'typeahead'] },
+      { id: 'add', component: 'Button', label: 'Add', size: 'sm', action: { event: { name: 'add' } } },
+      { id: 'name-field', component: 'TextField', label: 'Display name', value: { '@path': '/form/name' }, hint: 'Shown in the header.', '@checks': [{ condition: { '@call': 'required', args: { value: { '@path': '/form/name' } } }, message: 'Name is required' }] },
+      { id: 'long-field', component: 'TextField', label: 'Note', value: { '@path': '/form/note' }, variant: 'longText' },
+      { id: 'row-fields', component: 'Row', children: ['check', 'toggle'] },
+      { id: 'check', component: 'CheckBox', label: 'Notify on failure', value: { '@path': '/form/notify' } },
+      { id: 'toggle', component: 'Toggle', label: 'Enabled', value: { '@path': '/form/enabled' } },
+      { id: 'pick', component: 'ChoicePicker', label: 'Mode', options: [{ label: 'Fast', value: 'fast' }, { label: 'Safe', value: 'safe' }], value: { '@path': '/form/mode' }, display: 'radio' },
+      { id: 'slider', component: 'Slider', label: 'Replicas', value: { '@path': '/form/replicas' }, min: 1, max: 10 },
+      { id: 'date', component: 'DateTimeInput', label: 'Start', value: { '@path': '/form/start' } },
+      { id: 'typeahead', component: 'Typeahead', label: 'Owner', value: { '@path': '/form/owner' }, options: [{ label: 'alice', value: 'alice' }, { label: 'bob', value: 'bob' }] },
+
+      { id: 'misc-card', component: 'Card', title: 'Pieces', children: ['misc-column'] },
+      { id: 'misc-column', component: 'Column', children: ['alerts', 'buttons', 'timeline', 'crumbs', 'icons', 'loading', 'empty', 'spinners'] },
+      { id: 'alerts', component: 'Column', children: ['alert-danger', 'alert-info'] },
+      { id: 'alert-danger', component: 'Alert', variant: 'danger', title: 'Provider unreachable', text: 'Retrying in 30 s.' },
+      { id: 'alert-info', component: 'Alert', variant: 'info', text: 'Read-only mode.' },
+      { id: 'buttons', component: 'Row', children: ['btn-primary', 'btn-ghost', 'btn-danger', 'btn-copy', 'dropdown'] },
+      { id: 'btn-primary', component: 'Button', label: 'Primary', variant: 'primary' },
+      { id: 'btn-ghost', component: 'Button', label: 'Ghost', variant: 'ghost' },
+      { id: 'btn-danger', component: 'Button', label: 'Danger', variant: 'danger', action: { functionCall: { '@call': 'openUrl', args: { url: 'https://example.org' } } } },
+      { id: 'btn-copy', component: 'Button', label: 'Copy', size: 'sm', copy: 'npm i aurora' },
+      { id: 'dropdown', component: 'Dropdown', label: 'Actions', items: [{ label: 'Open' }, { label: 'Delete', badge: '!', badgeVariant: 'danger' }] },
+      { id: 'timeline', component: 'Timeline', items: [{ title: 'Acknowledged', time: '12:04', text: 'ops@example - on it.' }, { title: 'Resolved', variant: 'success' }] },
+      { id: 'crumbs', component: 'Crumbs', items: [{ label: 'repositories', href: '#' }, { label: 'aurora' }] },
+      { id: 'icons', component: 'Row', children: ['icon'] },
+      { id: 'icon', component: 'Icon', name: 'gear', '@accessibility': { label: 'Settings' } },
+      { id: 'loading', component: 'Progress', value: 40, thin: true },
+      { id: 'empty', component: 'Empty', text: 'Nothing here yet.' },
+      { id: 'spinners', component: 'Spinner', large: true, label: 'Loading...' },
+
+      { id: 'tabs-card', component: 'Card', title: 'Tabs', children: ['tabs'] },
+      { id: 'tabs', component: 'Tabs', tabs: [{ title: 'Info', child: 'tab-info' }, { title: 'Chart', child: 'tab-chart' }] },
+      { id: 'tab-info', component: 'Text', text: 'Info panel' },
+      { id: 'tab-chart', component: 'SplitPane', side: ['job-row'], children: ['chart-text'] },
+      { id: 'chart-text', component: 'Text', text: 'Main pane', variant: 'mono' },
+
+      { id: 'modal-host', component: 'Modal', title: 'New task', trigger: 'modal-trigger', content: 'modal-content', footer: ['modal-cancel', 'modal-create'] },
+      { id: 'modal-trigger', component: 'Button', label: 'New task', variant: 'primary' },
+      { id: 'modal-content', component: 'Column', children: ['modal-field'] },
+      { id: 'modal-field', component: 'TextField', label: 'Name', value: { '@path': '/form/task' } },
+      { id: 'modal-cancel', component: 'Button', label: 'Cancel' },
+      { id: 'modal-create', component: 'Button', label: 'Create', variant: 'primary', action: { event: { name: 'create-task' } } },
+
+      { id: 'toasts', component: 'Column', children: ['toast-success', 'editable'] },
+      { id: 'toast-success', component: 'Toast', variant: 'success', title: 'Job saved', text: 'Backup completed.' },
+      { id: 'editable', component: 'EditableList', items: { '@path': '/paths' }, placeholder: 'Add a path', addLabel: 'Add' },
+      { id: 'image', component: 'Image', url: '../../catalog/assets/logo.svg', description: 'aurora logo' },
+    ];
+
+    const loginComponents = [
+      { id: 'root', component: 'Login', title: 'Sign in to Nimbus', description: 'Use your workspace account.', alt: 'No account yet? Ask your admin.', footer: 'Nimbus console',
+        children: ['email', 'password', 'keep', 'signin'] },
+      { id: 'email', component: 'TextField', label: 'Email', value: { '@path': '/login/email' }, variant: 'email' },
+      { id: 'password', component: 'TextField', label: 'Password', value: { '@path': '/login/password' }, variant: 'obscured' },
+      { id: 'keep', component: 'CheckBox', label: 'Keep me signed in', value: { '@path': '/login/keep' } },
+      { id: 'signin', component: 'Button', label: 'Sign in', variant: 'primary', block: true, action: { event: { name: 'signin' } } },
+    ];
+
+    a2ui.handleEvent({
+      type: 'ACTIVITY_SNAPSHOT',
+      messageId: 'demo',
+      activityType: 'a2ui-surface',
+      replace: true,
+      content: {
+        a2ui_operations: [
+          {
+            version: '1.0',
+            createSurface: {
+              surfaceId: 'app',
+              catalogId: 'https://aurora.randomcodemonkey.dev/a2ui/1.0/catalog.json',
+              dataModel: {
+                jobs: [
+                  { name: 'nightly-backup', state: 'on', actions: [{ label: 'Run' }, { label: 'Stop', variant: 'danger' }] },
+                  { name: 'digest-mailer', state: 'paused', actions: [{ label: 'Run' }] },
+                  { name: 'cleanup', state: 'on', actions: [{ label: 'Run' }] },
+                ],
+                form: { name: 'Nimbus', note: '', notify: true, enabled: true, mode: 'safe', replicas: 3, start: '2026-01-16', owner: 'alice', task: '' },
+                paths: ['/work/alpha', '/work/beta'],
+                filter: '',
+                refreshed: '',
+              },
+              components,
+            },
+          },
+          { version: '1.0', createSurface: { surfaceId: 'login', components: loginComponents, dataModel: { login: { email: '', password: '', keep: true } } } },
+        ],
+      },
+    });
+  </script>
+</head>
+<body></body>
+</html>

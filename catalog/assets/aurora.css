@@ -385,6 +385,10 @@ html[data-theme=dawn] .chrome-footer {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -1923,6 +1927,15 @@ body.is-resizing {
 
 .card--flush {
   padding: 0;
+}
+
+.card--flush > .card-header {
+  padding: 0.5rem 0.625rem 0.4rem;
+  margin-bottom: 0;
+}
+
+.card--flush > .card-footer {
+  padding: 0.5rem 0.625rem;
 }
 
 .card--scroll {

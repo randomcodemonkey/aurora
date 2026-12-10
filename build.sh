@@ -28,4 +28,10 @@ else
   echo "font-awesome not installed - run npm install" >&2
 fi
 
-echo "built catalog/assets/aurora.css + aurora.js + bg/ + fontawesome.css"
+# A2UI (the optional aurora-a2ui package): the catalog site serves its modules
+# and catalog under catalog/a2ui/ so the A2UI page works without a bundler.
+rm -rf catalog/a2ui
+mkdir -p catalog/a2ui
+cp -r a2ui/src a2ui/catalog.json a2ui/a2ui.css catalog/a2ui/
+
+echo "built catalog/assets/aurora.css + aurora.js + bg/ + fontawesome.css + a2ui/"

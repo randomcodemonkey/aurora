@@ -26,8 +26,16 @@
   }
 }
 
-// No padding: tables, split panes and edge-to-edge lists.
+// No padding: tables, split panes and edge-to-edge lists. The header and
+// footer carry their own inset so a flush card with a title still lines up.
 .card--flush { padding: 0; }
+.card--flush > .card-header {
+  padding: 0.5rem 0.625rem 0.4rem;
+  margin-bottom: 0;
+}
+.card--flush > .card-footer {
+  padding: 0.5rem 0.625rem;
+}
 
 // Scrolls its own content instead of the page.
 .card--scroll { overflow-y: auto; min-height: 0; }

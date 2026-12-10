@@ -1,6 +1,6 @@
 name: release
 
-# Tag vX.Y.Z -> build, pack, and attach the tarball to the GitHub release.
+# Tag vX.Y.Z -> build, pack, and attach both tarballs to the GitHub release.
 # Installable without a registry:
 #   npm i https://github.com/randomcodemonkey/aurora/releases/download/vX.Y.Z/randomcodemonkey-aurora-X.Y.Z.tgz
 on:
@@ -21,22 +21,31 @@ jobs:
           node-version: 22
 
       # A tarball named X.Y.Z published from a vX.Y.(Z+1) tag cannot be resolved later.
+      # aurora-a2ui is released from the same tag and tracks aurora's version.
       - name: Tag matches package.json
         run: |
-          version="$(node -p 'require("./package.json").version')"
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"
-            exit 1
-          fi
+          for pkg in package.json a2ui/package.json; do
+            version="$(node -p "require('./$pkg').version")"
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "::error::$pkg version $version does not match $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+
+      - name: Check
+        run: node a2ui/check.js
 
       - name: Build and pack
         run: |
-          npm install --no-save sass@1
+          npm ci
           SASS=./node_modules/.bin/sass npm pack
-          ls -l *.tgz
+          (cd a2ui && node build.js && npm pack)
+          ls -l *.tgz a2ui/*.tgz
 
-      - name: Attach the tarball
+      - name: Attach the tarballs
         uses: softprops/action-gh-release@v2
         with:
-          files: '*.tgz'
+          files: |
+            *.tgz
+            a2ui/*.tgz
           generate_release_notes: true

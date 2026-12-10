@@ -1,0 +1,41 @@
+{
+  "name": "@randomcodemonkey/aurora-a2ui",
+  "version": "0.10.0",
+  "description": "A2UI catalog and renderer for aurora: agent-generated surfaces over AG-UI, rendered with aurora components, chrome and patterns.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/randomcodemonkey/aurora.git",
+    "directory": "a2ui"
+  },
+  "keywords": [
+    "a2ui",
+    "ag-ui",
+    "generative-ui",
+    "aurora",
+    "renderer"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./catalog.json": "./catalog.json",
+    "./a2ui.css": "./a2ui.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "src",
+    "catalog.json",
+    "a2ui.css",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@randomcodemonkey/aurora": ">=0.10.0"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "prepack": "node build.js",
+    "check": "node check.js"
+  }
+}

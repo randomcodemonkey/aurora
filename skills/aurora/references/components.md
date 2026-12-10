@@ -91,7 +91,8 @@ badge and status pill inherit the same value.
 - `.card-toggle` flips `.collapsed` on the card (aurora.js does this and keeps
   `aria-expanded` in sync); `.collapsed` hides everything but the header.
 - `.card-subtitle` is the inline, normal-case name after the section label.
-- `.card--flush` removes padding (tables, split panes).
+- `.card--flush` removes padding (tables, split panes); the header and footer
+  keep their own inset.
 - Cards never nest: a `.card` inside a `.card-body` doubles the frame and the
   padding without adding meaning. Cut the body into sections instead, or use
   `.page-split` when the parts need their own rail.
@@ -629,8 +630,9 @@ package for the consumer:
 <i class="fa-solid fa-bars" aria-hidden="true"></i>
 ```
 
-Use `<i>` icons with `aria-hidden="true"`; if the icon is the only content of a
-button, give the button an `aria-label`. Icon size follows `font-size` (icons are
+Font Awesome is the preferred icon set: use these `<i>` icons rather than
+unicode glyphs, emoji or inline SVG. Icons are `aria-hidden="true"`; if the icon
+is the only content of a button, give the button an `aria-label`. Icon size follows `font-size` (icons are
 `1em`), so a button that already sets a font size needs no icon rule. Reach for
 `fa-bars`, `fa-xmark`, `fa-chevron-down`, `fa-magnifying-glass`, `fa-thumbtack`,
 `fa-check`, `fa-circle-info` rather than drawing an SVG.

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Aurora - A2UI</title>
+  <link rel="stylesheet" href="assets/aurora.css?v=2026-12-10">
+  <link rel="stylesheet" href="assets/fontawesome.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="stylesheet" href="a2ui/a2ui.css?v=2026-12-10g">
+  <script src="assets/aurora.js" defer></script>
+  <script src="assets/catalog.js" defer></script>
+</head>
+<body>
+  <div class="chrome">
+    <div class="chrome-mobilebar">
+      <button class="chrome-menu-btn" data-chrome-toggle aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <span class="chrome-mobilebar-title">Aurora</span>
+    </div>
+
+    <div class="chrome-top">
+      <header class="chrome-header">
+        <button class="chrome-drawer-close" data-chrome-close aria-label="Close menu">&times;</button>
+        <a class="chrome-brand" href="index.html">
+          <img class="chrome-logo" src="assets/logo.svg" alt="">
+          <span class="chrome-brand-text">aurora</span>
+          <span class="chrome-brand-sub">pattern library</span>
+        </a>
+        <div class="chrome-actions">
+          <button class="chrome-action" data-modal-open="about-modal">About</button>
+          <div class="dropdown chrome-theme-menu">
+            <button class="chrome-action dropdown-toggle" data-dropdown-toggle aria-expanded="false" aria-haspopup="true">
+              Theme: <span data-option-label>System</span> <span aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="dropdown-menu">
+              <span class="dropdown-label">Theme</span>
+              <button class="dropdown-item" data-option="system">System</button>
+              <button class="dropdown-item" data-option="dawn">Dawn</button>
+              <button class="dropdown-item" data-option="day">Day</button>
+              <button class="dropdown-item" data-option="dusk">Dusk</button>
+              <button class="dropdown-item" data-option="night">Night</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chrome-nav-region">
+        <div class="chrome-context">
+          <div class="chrome-context-main">
+            <h1 class="chrome-context-title">A2UI</h1>
+            <p class="chrome-context-desc">Agent-built UI over AG-UI</p>
+          </div>
+          <div class="chrome-context-actions">
+            <a class="chrome-action" href="a2ui/catalog.json" download>Download catalog</a>
+          </div>
+        </div>
+
+        <nav class="chrome-nav" aria-label="Catalog">
+          <a class="chrome-tab" href="index.html">Overview</a>
+          <a class="chrome-tab" href="chrome.html">Chrome</a>
+          <a class="chrome-tab" href="components.html">Components</a>
+          <a class="chrome-tab" href="patterns.html">Patterns</a>
+          <a class="chrome-tab" href="a2ui.html?v=2026-12-10g" aria-current="page">A2UI</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="chrome-main">
+      <div class="chrome-content">
+        <section class="doc-section">
+          <span class="eyebrow">aurora-a2ui</span>
+          <h1 class="doc-h2">Agent-built UI</h1>
+          <p class="doc-lead">
+            This page is an AG-UI client. Ask the agent for something and it
+            answers with an <strong>A2UI surface</strong>: a declarative component
+            tree streamed as JSON, rendered here with the same aurora classes as
+            the rest of this catalog. No HTML or JavaScript crosses the wire.
+          </p>
+          <div class="row">
+            <span class="badge info">createSurface</span>
+            <span class="badge info">updateComponents</span>
+            <span class="badge info">updateDataModel</span>
+            <span class="badge success">ACTIVITY_SNAPSHOT</span>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Live chat</h2>
+          <p class="doc-text">
+            Point the chat at any AG-UI run endpoint. The agent streams text and
+            A2UI surfaces; this page renders both with aurora.
+          </p>
+          <div class="row row--fields">
+            <label class="field grow">
+              <span class="field-label">AG-UI endpoint</span>
+              <input class="input" id="a2ui-endpoint" value="/agui/run" placeholder="/agui/run">
+            </label>
+            <button class="btn" id="a2ui-connect">Connect</button>
+          </div>
+          <div class="alert info" id="a2ui-offline" hidden>
+            <span class="alert-icon" data-icon="info" aria-hidden="true"></span>
+            <div class="alert-body">
+              <span class="alert-title">No AG-UI endpoint configured</span>
+              Set <code>AGUI_URL</code> (and <code>AGUI_TOKEN</code> if the
+              endpoint needs a bearer token) on the catalog container, or enter
+              an endpoint above and press Connect. The static example below
+              always renders.
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" data-prompt="Show a table of the five largest files in /tmp.">Table</button>
+            <button class="btn btn-sm" data-prompt="Build a small status dashboard for three services (api, worker, database), each with a state badge and a latency stat.">Dashboard</button>
+            <button class="btn btn-sm" data-prompt="A dialog form to create a scheduled task: name, a five-field cron schedule, and an enabled checkbox.">Dialog form</button>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">aurora-a2ui <span class="badge info">AG-UI</span></span>
+              <div class="card-actions">
+                <span class="status-badge status-idle" id="a2ui-status">offline</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="a2ui-chat" style="height: 34rem"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">Static surface</h2>
+          <p class="doc-text">
+            The same renderer with A2UI envelopes handed to it directly - no agent,
+            no network. This is what the agent's surfaces look like.
+          </p>
+          <div id="a2ui-static"></div>
+        </section>
+
+        <section class="doc-section">
+          <h2 class="doc-h2">How it works</h2>
+          <ol class="doc-list">
+            <li>The agent receives the A2UI catalog (<code>catalog.json</code>, a JSON Schema) and emits operations as AG-UI activity events.</li>
+            <li>AG-UI carries them as <code>ACTIVITY_SNAPSHOT</code> (or <code>ACTIVITY_DELTA</code>) events with <code>activityType: "a2ui-surface"</code> and <code>content.a2ui_operations</code>.</li>
+            <li><code>createAuroraChat</code> reads the run's SSE stream, renders text deltas, and hands each activity to <code>createAuroraA2ui</code> in the assistant message.</li>
+            <li>Clicking an A2UI button sends its <code>action</code> back as the next run's context, so the agent can update the surface.</li>
+          </ol>
+          <div class="demo">
+            <div class="demo-head">client <button class="btn btn-sm btn-ghost" data-copy>copy</button></div>
+            <div class="demo-code">
+<pre class="pre">import '@randomcodemonkey/aurora/aurora.css';
+import '@randomcodemonkey/aurora';
+import '@randomcodemonkey/aurora-a2ui/a2ui.css';
+import { createAuroraChat } from '@randomcodemonkey/aurora-a2ui';
+
+const chat = createAuroraChat({
+  target: document.querySelector('#agent-ui'),
+  endpoint: '/agui/run',          // AG-UI run endpoint (POST, SSE back)
+});
+chat.send('Show me a table of the running jobs');</pre>
+            </div>
+          </div>
+          <p class="doc-text">
+            The catalog file is served at <a href="a2ui/catalog.json"><code>a2ui/catalog.json</code></a>;
+            the agent-facing reference lives in the <code>aurora-a2ui</code> package
+            (<code>skills/aurora-a2ui/SKILL.md</code>).
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="chrome-footer">
+      <span>aurora - pattern library</span>
+      <span class="chrome-footer-end">A2UI + AG-UI</span>
+    </footer>
+
+    <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+
+  <div class="modal-overlay" id="about-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>aurora</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="doc-text">A small, themeable UI pattern library. The A2UI page is
+        rendered by <code>@randomcodemonkey/aurora-a2ui</code>, an optional package
+        in the same repository.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createAuroraA2ui } from './a2ui/src/index.js?v=2026-12-10g';
+    import { createAuroraChat } from './a2ui/src/chat.js?v=2026-12-10g';
+
+    const catalogId = 'https://aurora.randomcodemonkey.dev/a2ui/1.0/catalog.json';
+    const catalogUrl = new URL('a2ui/catalog.json', location.href).href;
+    let catalogText = '';
+    try {
+      const response = await fetch(catalogUrl);
+      if (response.ok) catalogText = await response.text();
+    } catch {
+      /* offline: the context falls back to the catalog url */
+    }
+
+    const context = [{
+      description: 'A2UI catalog',
+      value: [
+        'You are the agent behind the aurora A2UI catalog demo. The client is an AG-UI chat that renders A2UI surfaces inline.',
+        'When the user asks for UI (a table, cards, a dashboard, a form, a dialog, a status page), emit an A2UI surface as an AG-UI activity event: activityType "a2ui-surface" and content {"a2ui_operations": [...]}, using the activity tool your runtime exposes. Emit A2UI 1.0 envelopes: {"version":"1.0","createSurface":{"surfaceId":"...","components":[...],"dataModel":{...}}}; updateComponents and updateDataModel wrap the same way. Do not use the legacy flat {"type":"createSurface"} form. One snapshot may carry createSurface plus updateComponents or updateDataModel.',
+        `Use catalogId "${catalogId}". A surface is a flat component list with one component id "root"; children are referenced by id.`,
+        'Text is plain (no markdown or HTML). Use Table for tables, Card/Grid for panels. This surface is embedded in a chat message: never use Chrome or Login as the root - they render a full-page frame and an extra header bar. Use Card or Grid. Attach event actions to controls; the chat sends the clicked action back as context.',
+        'Answer in one or two short sentences of prose in addition to the surface.',
+        catalogText
+          ? `The A2UI catalog (JSON Schema; follow it exactly):\n${catalogText}`
+          : `Read the A2UI catalog at ${catalogUrl} before emitting a surface.`,
+      ].join('\n\n'),
+    }];
+
+    const target = document.querySelector('#a2ui-chat');
+    const endpointInput = document.querySelector('#a2ui-endpoint');
+    const statusBadge = document.querySelector('#a2ui-status');
+    const offlineNote = document.querySelector('#a2ui-offline');
+    let chat = null;
+
+    function connect(endpoint) {
+      if (chat) {
+        chat.destroy();
+        target.replaceChildren();
+      }
+      try {
+        chat = createAuroraChat({
+          target,
+          endpoint,
+          greeting: 'Ask me for UI. Try one of the buttons above, or type a request.',
+          context,
+        });
+        window.auroraChat = chat;
+        statusBadge.className = 'status-badge status-connected';
+        statusBadge.textContent = 'connected';
+        offlineNote.hidden = true;
+      } catch (error) {
+        target.textContent = `A2UI chat unavailable: ${error.message}`;
+        statusBadge.className = 'status-badge status-idle';
+        statusBadge.textContent = 'offline';
+      }
+    }
+
+    document.querySelectorAll('[data-prompt]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!chat) connect(endpointInput.value.trim() || '/agui/run');
+        chat?.send(button.dataset.prompt);
+      });
+    });
+    document.querySelector('#a2ui-connect').addEventListener('click', () => connect(endpointInput.value.trim() || '/agui/run'));
+
+    fetch('agui/config')
+      .then((response) => response.json())
+      .then((config) => {
+        if (config.endpoint) endpointInput.value = config.endpoint;
+        if (config.configured) connect(endpointInput.value);
+        else offlineNote.hidden = false;
+      })
+      .catch(() => {
+        offlineNote.hidden = false;
+      });
+
+    // Static example: A2UI envelopes straight into the renderer.
+    const staticTarget = document.querySelector('#a2ui-static');
+    const staticRenderer = createAuroraA2ui({ target: staticTarget });
+    staticRenderer.apply([
+      {
+        version: '1.0',
+        createSurface: {
+          surfaceId: 'static-example',
+          catalogId,
+          components: [
+            { id: 'root', component: 'Card', title: 'Deployments', badge: 'live', badgeVariant: 'success', flush: true, children: ['table'] },
+            {
+              id: 'table',
+              component: 'Table',
+              columns: [
+                { label: 'Service', key: 'service', format: 'mono' },
+                { label: 'State', key: 'state', format: 'badge' },
+                { label: 'Latency', key: 'latency' },
+                { label: 'Actions', key: 'actions', format: 'actions' },
+              ],
+              rows: { '@path': '/deployments' },
+              footer: ['count'],
+            },
+            { id: 'count', component: 'Text', text: 'Showing 3 of 3', variant: 'caption' },
+          ],
+          dataModel: {
+            deployments: [
+              { service: 'api-gateway', state: { label: 'healthy', variant: 'success' }, latency: '42 ms', actions: [{ label: 'Logs' }] },
+              { service: 'worker', state: { label: 'degraded', variant: 'warning' }, latency: '310 ms', actions: [{ label: 'Logs' }] },
+              { service: 'database', state: { label: 'healthy', variant: 'success' }, latency: '8 ms', actions: [{ label: 'Logs' }] },
+            ],
+          },
+        },
+      },
+    ]);
+  </script>
+</body>
+</html>

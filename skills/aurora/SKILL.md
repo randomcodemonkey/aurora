@@ -48,13 +48,13 @@ The build also copies Font Awesome Free out of `node_modules`, so run
 when a batch of fixes is being released - that is a decision for the user, made
 when the change is committed/pushed, not after every small edit.
 
-A consumer that installs the release tarball (autere does) still has to pick up
-your local build. Reinstall the **same** version into its `node_modules` - npm
-will not do it by version number alone, so replace the directory:
+A consumer that installs the release tarball still has to pick up your local
+build. Reinstall the **same** version into its `node_modules` - npm will not do
+it by version number alone, so replace the directory:
 
 ```sh
 cd ~/code/aurora && ./build.sh && npm pack            # same version, new tarball
-cd ~/code/autere
+cd /path/to/consumer
 rm -rf node_modules/@randomcodemonkey/aurora
 mkdir -p node_modules/@randomcodemonkey/aurora
 tar -xzf ~/code/aurora/randomcodemonkey-aurora-<version>.tgz \
@@ -74,8 +74,9 @@ same way if you prefer live source over a packed copy.
 | Login page | `.login`, `.login-main`, `.login-header`, `.login-title`, `.login-desc`, `.login-box`, `.login-actions`, `.login-alt` | `references/chrome.md` |
 | Components | `.btn`, `.badge`, `.card`, `.data-table` (+ `.table-toolbar`/`.table-footer`/`.pagination`), `.alert`/`.toast` (icon + title + body, `.toast-stack--top-center`), `.modal`, `.field`, `.dropdown`, `.menu` (`<details>`), `.tabs`, `.list`, `.timeline`, `.crumbs`, `.typeahead`, `[data-copy]`, ... | `references/components.md` |
 | Patterns | card dashboard, responsive table, split page (deep linked), master/detail, dialog form, editable list, alerts and toasts | `references/patterns.md` |
-| Icons | Font Awesome Free (solid), bundled: `@randomcodemonkey/aurora/fontawesome.css` | `references/components.md` |
+| Icons | Font Awesome Free (solid), bundled: `@randomcodemonkey/aurora/fontawesome.css`. Preferred over unicode glyphs, emoji and inline SVG | `references/components.md` |
 | Themes | `system` (default), `dawn`, `day`, `dusk`, `night` | `references/themes.md` |
+| A2UI renderer | separate package `@randomcodemonkey/aurora-a2ui` in `a2ui/`: an A2UI catalog + AG-UI transport that renders agent-built surfaces with every class above | `a2ui/skills/aurora-a2ui/SKILL.md` |
 
 ## Golden rules
 
@@ -107,6 +108,9 @@ same way if you prefer live source over a packed copy.
    `.page-split` when the parts need their own rail.
 10. A split page is deep linked: each section has an id and the open one is in
    the URL (`history.replaceState(null, '', '#' + id)`), restored on load.
+11. Icons are Font Awesome Free solid: `<i class="fa-solid fa-gear" aria-hidden="true"></i>`.
+   Prefer them over unicode glyphs, emoji or inline SVG; an icon-only button
+   still needs an `aria-label`.
 
 ## Naming
 

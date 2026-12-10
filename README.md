@@ -54,6 +54,27 @@ Override `--c-page-image` (or `--c-page-veil`) to bring your own backdrop.
 
 Sass consumers can import the sources instead: `@use '@randomcodemonkey/aurora/scss/aurora.scss'`.
 
+## A2UI (optional, separate package)
+
+`a2ui/` is `@randomcodemonkey/aurora-a2ui`: an
+[A2UI](https://a2ui.org) catalog and renderer that lets an agent build aurora UI
+over AG-UI. Every aurora component, chrome element and pattern is in the
+catalog; the agent's `ACTIVITY_SNAPSHOT` events render into a DOM target. It is
+packed as its own tarball and is **not** part of this package's distribution.
+
+```sh
+cd a2ui && node build.js && node check.js && npm pack
+```
+
+The catalog site has a live page at `catalog/a2ui.html` (`/a2ui.html` in the
+catalog image): a chat that streams from an AG-UI endpoint and renders the
+agent's A2UI surfaces. `./build.sh` copies the a2ui modules to
+`catalog/a2ui/`. The catalog container proxies `/agui/run` to `AGUI_URL`
+(with `AGUI_TOKEN` as a bearer token when set); without it the page shows a
+static example and an offline note.
+
+See `a2ui/README.md` and `a2ui/skills/aurora-a2ui/SKILL.md` (agent-facing).
+
 ## Build and view
 
 ```sh
@@ -81,6 +102,7 @@ src/img/bg/              background images per theme, 1x + @2x (copied on build)
 catalog/                 the catalog site (static HTML): components, chrome and
                          patterns each behind a section rail
 skills/aurora/           the same documentation as markdown
+a2ui/                    optional A2UI catalog + AG-UI renderer (own package)
 ```
 
 ## Usage
