@@ -474,6 +474,26 @@ Sizes: `.modal-sm` (360px), default (500px), `.modal-lg` (720px), `.modal-xl`
 (1000px). The overlay is `display: none` until `.open`; `aurora.js` also locks
 body scroll, closes on overlay click and Escape.
 
+### Full screen
+
+`data-fullscreen` on the dialog opts into a header toggle (injected by
+`aurora.js`, next to the close button) that switches `.is-fullscreen` on the
+dialog: `position: fixed; inset: 0`, no max size, no radius. Closing the dialog
+restores its normal size; a toggle's label and `aria-pressed` follow the state.
+
+```html
+<div class="modal modal-xl" data-fullscreen>
+  <div class="modal-header"><h3>Diagram</h3>
+    <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+  </div>
+  ...
+</div>
+```
+
+Dialogs rendered after page load (React and friends) need one call after mount:
+`aurora.mountModals(root)` — it is idempotent and only touches dialogs marked
+`data-fullscreen`.
+
 ## Chips, alerts, small pieces
 
 ```html

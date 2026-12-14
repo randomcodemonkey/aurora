@@ -3134,6 +3134,16 @@ code, .code {
   max-width: 1000px;
 }
 
+.modal.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+
 .modal-header {
   display: flex;
   align-items: center;
@@ -3146,12 +3156,14 @@ code, .code {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  margin-right: auto;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--c-text);
 }
 
-.modal-close {
+.modal-close,
+.modal-fullscreen-toggle {
   border: 0;
   background: none;
   padding: 0.2rem 0.4rem;
@@ -3160,8 +3172,13 @@ code, .code {
   line-height: 1;
   cursor: pointer;
 }
-.modal-close:hover {
+.modal-close:hover,
+.modal-fullscreen-toggle:hover {
   color: var(--c-text-2);
+}
+
+.modal-fullscreen-toggle {
+  font-size: 0.95rem;
 }
 
 .modal-body {

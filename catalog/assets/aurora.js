@@ -4,6 +4,8 @@
 // Dropdown:[data-dropdown-toggle] toggles .is-open on the closest .dropdown.
 // Modal:   [data-modal-open="<id>"] opens #<id>.modal-overlay;
 //          [data-modal-close] / overlay click / Escape close it.
+//          .modal[data-fullscreen] gets a header toggle for .is-fullscreen;
+//          dialog markup rendered after load is wired with aurora.mountModals().
 // Cards:   .card-toggle flips .collapsed on the closest .card.
 // Tabs:    clicking a .tab inside [data-tabs] moves .is-active and aria-selected.
 // Rail:    in .chrome--sidebar the resizer drags the rail width (persisted).
@@ -45,6 +47,46 @@
     if (!overlay) return;
     overlay.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    // a dialog that closes in full screen reopens at its normal size
+    if (!open) overlay.querySelectorAll('.modal.is-fullscreen').forEach((m) => setFullscreen(m, false));
+  };
+
+  // Full screen is opt-in per dialog: .modal[data-fullscreen] gets a toggle in
+  // its header (next to the close button), which switches .is-fullscreen on.
+  const setFullscreen = (modal, on) => {
+    if (!modal) return;
+    modal.classList.toggle('is-fullscreen', on);
+    const label = on ? 'Exit full screen' : 'Full screen';
+    const btn = modal.querySelector('[data-fullscreen-toggle]');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    const icon = btn.querySelector('i');
+    if (icon) icon.className = `fa-solid ${on ? 'fa-compress' : 'fa-expand'}`;
+  };
+
+  const mountFullscreenToggle = (modal) => {
+    if (!modal?.hasAttribute('data-fullscreen')) return;
+    if (modal.querySelector('[data-fullscreen-toggle]')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'modal-fullscreen-toggle';
+    btn.setAttribute('data-fullscreen-toggle', '');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Full screen');
+    btn.title = 'Full screen';
+    btn.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
+    const header = modal.querySelector(':scope > .modal-header');
+    const close = header?.querySelector('.modal-close');
+    if (close) header.insertBefore(btn, close);
+    else (header || modal).appendChild(btn);
+  };
+
+  // Dialogs added after load (frameworks) are wired by calling this again.
+  const mountModals = (root = document) => {
+    if (root.matches?.('.modal')) mountFullscreenToggle(root);
+    else root.querySelectorAll('.modal').forEach(mountFullscreenToggle);
   };
 
   document.addEventListener('click', (e) => {
@@ -94,6 +136,12 @@
     const closer = e.target.closest('[data-modal-close]');
     if (closer) {
       setModal(closer.closest('.modal-overlay'), false);
+      return;
+    }
+    const fullscreenToggle = e.target.closest('[data-fullscreen-toggle]');
+    if (fullscreenToggle) {
+      const modal = fullscreenToggle.closest('.modal');
+      setFullscreen(modal, !modal?.classList.contains('is-fullscreen'));
       return;
     }
     if (e.target.classList.contains('modal-overlay')) {
@@ -739,7 +787,10 @@
     toast,
     typeahead: typeaheadApi,
     typeaheadLoad,
+    mountModals,
   });
+
+  mountModals();
 
   syncSectionMenus();
   window.addEventListener('resize', syncSectionMenus);

@@ -955,16 +955,19 @@ aurora.toast('Syncing 1 204 of 3 000', { icon: false });   // no icon</pre>
             <code>.modal-overlay.open</code> shows the dialog. Sizes:
             <code>.modal-sm</code>, <code>.modal-lg</code>, <code>.modal-xl</code>.
             Open from anywhere with <code>data-modal-open="&lt;id&gt;"</code>.
+            <code>data-fullscreen</code> on the dialog adds a header toggle that
+            takes it over the whole viewport.
           </p>
           <div class="demo">
             <div class="demo-body demo-body--row" data-canvas="page">
               <button class="btn btn-primary" data-modal-open="demo-modal">Open dialog</button>
+              <button class="btn" data-modal-open="demo-fullscreen-modal">Open full screen</button>
             </div>
             <div class="demo-code">
 <pre class="pre">&lt;button class="btn btn-primary" data-modal-open="my-modal"&gt;Open&lt;/button&gt;
 
 &lt;div class="modal-overlay" id="my-modal"&gt;
-  &lt;div class="modal"&gt;
+  &lt;div class="modal" data-fullscreen&gt;
     &lt;div class="modal-header"&gt;
       &lt;h3&gt;Delete job&lt;/h3&gt;
       &lt;button class="modal-close" data-modal-close aria-label="Close"&gt;&amp;times;&lt;/button&gt;
@@ -1152,6 +1155,22 @@ line two</pre>
     </footer>
 
     <div class="chrome-scrim" data-chrome-close></div>
+  </div>
+
+  <!-- full screen dialog: aurora.js injects the header toggle -->
+  <div class="modal-overlay" id="demo-fullscreen-modal">
+    <div class="modal modal-lg" data-fullscreen>
+      <div class="modal-header">
+        <h3>Full screen dialog</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="doc-text">The expand button in the header covers the viewport; the same button restores the dialog size.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-modal-close>Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- demo dialog -->

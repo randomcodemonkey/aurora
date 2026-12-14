@@ -62,7 +62,9 @@ tar -xzf ~/code/aurora/randomcodemonkey-aurora-<version>.tgz \
 ```
 
 `package.json` keeps pointing at the published release URL, so nothing else has
-to change and the tree stays consistent for `npm ci` and the image build. A
+to change and the tree stays consistent for `npm ci` and the image build.
+A Vite consumer pre-bundles bare imports: delete its `node_modules/.vite` after
+replacing the package directory, or it keeps serving the previous build. A
 symlink (`ln -s ~/code/aurora node_modules/@randomcodemonkey/aurora`) works the
 same way if you prefer live source over a packed copy.
 
@@ -102,7 +104,8 @@ same way if you prefer live source over a packed copy.
    frame, header, nav or sidebar.
 8. Behaviour lives in `aurora.js` (drawer, dropdown, modal, tabs). Keep it
    dependency-free and DOM-hook based (`data-chrome-toggle`, `data-dropdown-toggle`,
-   `data-modal-open`, `data-tabs`).
+   `data-modal-open`, `data-tabs`). Markup that a framework renders after load is
+   wired by calling the exported entry point again (e.g. `aurora.mountModals(root)`).
 9. Cards never nest. A `.card` inside a `.card-body` doubles the frame and the
    padding without adding meaning: cut the body into sections, or use
    `.page-split` when the parts need their own rail.
