@@ -1,6 +1,6 @@
 {
   "name": "@randomcodemonkey/aurora-a2ui",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "A2UI catalog and renderer for aurora: agent-generated surfaces over AG-UI, rendered with aurora components, chrome and patterns.",
   "type": "module",
   "license": "MIT",
