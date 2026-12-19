@@ -63,7 +63,9 @@
     td {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      // Values are pushed to the end; when a long value wraps onto its own
+      // line (below the label), that line stays end-aligned too.
+      justify-content: flex-end;
       flex-wrap: wrap;
       gap: 0.5rem;
       min-width: 0;
@@ -77,6 +79,10 @@
       border-bottom: 1px solid var(--c-muted-bg);
 
       > * { min-width: 0; overflow-wrap: anywhere; }
+
+      // A value built from several lines (`.stack`: device, entity, badges)
+      // hugs the end line by line instead of leaving a ragged left-aligned edge.
+      > .stack { align-items: flex-end; }
 
       // .truncate is for the desktop grid, where a value gets one line and an
       // ellipsis. In a card that same nowrap line stretches the whole card and

@@ -3251,7 +3251,7 @@ code, .code {
   .data-table td {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: flex-end;
     flex-wrap: wrap;
     gap: 0.5rem;
     min-width: 0;
@@ -3263,6 +3263,9 @@ code, .code {
   .data-table td > * {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+  .data-table td > .stack {
+    align-items: flex-end;
   }
   .data-table td > .truncate {
     white-space: normal;
